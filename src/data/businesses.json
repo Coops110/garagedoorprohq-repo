@@ -20744,5 +20744,34 @@
     "licenceExpires": null,
     "licenceCheckedOn": null,
     "licenceMatchedOn": null
+  },
+  {
+    "id": "b32aa8e4-73f2-4cb1-8a0d-389fd7faaf18",
+    "name": "Above All Garage Doors",
+    "slug": "above-all-garage-doors",
+    "phone": "9139827210",
+    "website": "https://www.aboveallgarages.com/",
+    "street": "3129 Merriam Ln Ste B",
+    "city": "Kansas City",
+    "citySlug": "kansas-city",
+    "state": "Kansas",
+    "stateCode": "KS",
+    "stateSlug": "kansas",
+    "postalCode": "66106",
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "services": [
+      "Garage door service"
+    ],
+    "sourceCategory": "garage_door_service",
+    "metro": "kansas_city_ks",
+    "licenceNumber": null,
+    "licenceAuthority": null,
+    "licenceStatus": null,
+    "licenceClass": null,
+    "licenceExpires": null,
+    "licenceCheckedOn": null,
+    "licenceMatchedOn": null
   }
 ]

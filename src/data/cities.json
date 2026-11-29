@@ -1090,5 +1090,18 @@
   "withAddress": 1,
   "lat": 33.498131,
   "lng": -112.454704
+ },
+ {
+  "city": "Kansas City",
+  "citySlug": "kansas-city",
+  "state": "Kansas",
+  "stateCode": "KS",
+  "stateSlug": "kansas",
+  "count": 1,
+  "licensedCount": 0,
+  "withWebsite": 1,
+  "withAddress": 1,
+  "lat": null,
+  "lng": null
  }
 ]
