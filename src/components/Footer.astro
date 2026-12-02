@@ -1,9 +1,10 @@
 ---
-import { SITE, SISTER_SITES } from '../lib/site.js';
+import { SITE, SISTER_SITES, THIN_STATE_NOINDEX_MAX } from '../lib/site.js';
 import { getAllStates, getCitiesByState } from '../lib/data.js';
 import { guides } from '../lib/guides.js';
 
-const states = getAllStates();
+// Noindexed (thin) state hubs are left out: see THIN_STATE_NOINDEX_MAX.
+const states = getAllStates().filter((s) => s.count > THIN_STATE_NOINDEX_MAX);
 
 // Top cities from EVERY state, not just the largest one.
 //
@@ -80,6 +81,7 @@ const _sisterSitesIntentionallyNotLinkedHere = SISTER_SITES.disclose;
           <a href={`/garage-door-repair/${s.stateSlug}/`}>{s.state}</a>
         ))}
         <a href="/glossary/">Glossary</a>
+        <a href="/diagrams/">Free diagrams</a>
         <a href="/about/">About</a>
         <a href="/editorial-guidelines/">Editorial guidelines</a>
         <a href="/get-listed/">Get listed</a>

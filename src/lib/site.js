@@ -159,6 +159,15 @@ export const LEGAL = {
 //  default "noindex, nofollow". See the note in SEO.astro.
 export const THIN_CITY_NOINDEX_MAX = 3;
 
+//  The same rule one level up. A state hub with this many listings or fewer
+//  is published but noindexed, left out of the sitemap and left out of the
+//  footer. Added 2026-12-02 for Kansas: one listing, a hub page whose only
+//  city page was already noindexed, linked from the footer of all ~830
+//  pages. Sitewide linking is the strongest signal this site sends, and it
+//  was pointing at the thinnest hub it has. A state comes back automatically
+//  once it passes the threshold.
+export const THIN_STATE_NOINDEX_MAX = 3;
+
 export const CLAIMS = {
   // States where the trade itself is licensed and a badge is possible.
   licenceStates: ['CA', 'FL', 'AZ'],

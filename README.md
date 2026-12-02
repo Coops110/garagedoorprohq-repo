@@ -1,7 +1,7 @@
 # GarageDoorProHQ
 
 USA garage door contractor directory and cost guides, live at
-[garagedoorprohq.com](https://garagedoorprohq.com). Astro static site on Vercel.
+[garagedoorprohq.com](https://garagedoorprohq.com). Astro static site on Cloudflare Workers (see CLAUDE.md, "Deploying").
 
 Independent of AirProHQ and RigFloorHQ — they share a Vercel account, not a
 network. See the note at the bottom of this file.

@@ -24,20 +24,37 @@ belonging to *this* site, not copied from AirProHQ:
 
 ## Deploying
 
-The project is **not git-linked**. It was created by `vercel --prod` from disk, so
-`git push` deploys nothing — the repo has no remote and the branch is `master`.
-To restore the usual GitHub -> Vercel flow, create the repo and connect it in the
-Vercel dashboard.
+**The live site is Cloudflare Workers static assets** (worker `garagedoorprohq`,
+config in `wrangler.jsonc`), deployed by Workers Builds from `main` on GitHub
+(`Coops110/garagedoorprohq-repo`). Checked 2026-12-02: every response carries
+`server: cloudflare` and a `cf-ray`, none an `x-vercel-id`, and the CSP added
+to `public/_headers` on 11-18 is what the live site sends. `git push origin
+main` is the deploy.
 
-**Always deploy with `--archive=tgz`:**
+What Cloudflare reads, and Vercel did not:
 
-    npx vercel --prod --archive=tgz
+- `public/_headers` — the security and cache headers. `vercel.json` carries a
+  copy for rollback; keep the two in step (the CSP had drifted until 12-02).
+- `public/_redirects` — **generated** from `vercel.json` by
+  `scripts/write-cloudflare-redirects.mjs` in `prebuild`. Edit
+  `build-redirects.py`, never `_redirects`. Cloudflare caps static redirects
+  at 2,000 and the script fails the build past that; trimmed to the rules
+  with a real reason on 12-02.
+- Trailing slashes: `"html_handling": "auto-trailing-slash"` redirects
+  `/about` to `/about/` with a **307**, which Cloudflare does not let you
+  change. Canonicals and every internal link already use the slash, so only
+  a typed or external slash-less URL ever sees it.
+- `www` to apex is a **Cloudflare dashboard rule**, not anything in this repo
+  (the `/(.*)` rule in `vercel.json` only ever applied on Vercel). It works:
+  `www.garagedoorprohq.com/about/` 308s to the apex.
+- Workers Builds clones shallow, so `prebuild` runs `scripts/unshallow.mjs`
+  first; without full history `src/lib/git-dates.js` would date every static
+  page to the latest push. If the fetch fails, those pages get no lastmod.
 
-Without it the CLI uploads one request per file. It was picking up `dist/` too
-despite `.gitignore` listing it, so each deploy shipped ~976 built pages, and
-about ten deploys exhausted the free tier's 5000-file daily upload allowance —
-after which it refuses to deploy for 24 hours. `.vercelignore` now excludes
-`dist/` explicitly, and the archive flag sidesteps the file count entirely.
+The Vercel project and the `vercel --prod --archive=tgz` route are the
+fallback only. If you ever deploy there again, the archive flag still matters:
+without it the CLI uploads one request per file and about ten deploys exhaust
+the free tier's 5,000-file daily allowance.
 
 **Do not poll the live site in a loop after pushing.** On AirProHQ, repeated
 `curl` in an `until` loop tripped Vercel's bot mitigation and got every

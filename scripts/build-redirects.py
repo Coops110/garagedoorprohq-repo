@@ -55,17 +55,6 @@ term_slugs = from_node(
     "console.log(JSON.stringify(glossary.map(t=>t.slug)))"
 )
 
-# Guides that are planned but not published. Somebody linking to one, or an
-# assistant citing a URL it expects to exist, currently gets a 404 — on
-# AirProHQ exactly that happened, with a guide requested BEFORE it existed.
-# Send those to the guides hub, which is a real page and a useful answer,
-# rather than leaving them to fail. Each becomes a normal guide URL later,
-# at which point it drops out of this list automatically.
-planned_slugs = from_node(
-    "import {PLANNED} from './src/lib/guides.js';"
-    "console.log(JSON.stringify(PLANNED.map(g=>g.slug)))"
-)
-
 # Names people and assistants plausibly guess that are not our slugs. Seeded
 # from the obvious phrasings; once GA and Search Console have real 404 data,
 # add what actually appears rather than what we imagined.
@@ -94,8 +83,16 @@ ALIASES = {
 
 # Wrong parent directories. Expanded per known slug rather than wildcarded,
 # so an unknown slug still 404s honestly instead of redirecting into one.
-WRONG_PARENTS = ['cost-guides', 'cost-guide', 'guide', 'cost', 'costs',
-                 'blog', 'articles', 'resources']
+#
+# Cut from eight prefixes to two on 2026-12-02. Every prefix multiplies by
+# every guide and alias, and the other six (cost-guide, guide, cost, costs,
+# articles, resources) were guesses: Search Console has never recorded a URL
+# under any of them. They were taking the Cloudflare _redirects file to 1,732
+# of its 2,000-rule limit, and write-cloudflare-redirects.mjs fails the build
+# past that. /cost-guides/ is kept because the identical guess happened on
+# AirProHQ; /blog/ because it is the most common CMS default. Add a prefix
+# back only when a real 404 for it shows up.
+WRONG_PARENTS = ['cost-guides', 'blog']
 
 rules = []
 
@@ -167,22 +164,20 @@ targets.update({a: f'guides/{t}' for a, t in ALIASES.items()})
 for name, dest in targets.items():
     add(name, dest)                       # /garage-door-repair-cost
     add(f'{name}-guide', dest)            # /garage-door-repair-cost-guide
-    add(f'{name}-2026', dest)
     for parent in WRONG_PARENTS:
         add(f'{parent}/{name}', dest)     # /cost-guides/garage-door-repair-cost
     # Suffixed variants under /guides/ itself. On AirProHQ, Google had
     # /guides/<slug>-guide/ indexed and 404ing, so these are not theoretical.
     add(f'guides/{name}-guide', dest)
-    add(f'guides/{name}-2026', dest)
-    add(f'guides/{name}-cost', dest)
 
 for alias, real in ALIASES.items():
     add(f'guides/{alias}', f'guides/{real}')
 
-# Planned-but-unwritten guides go to the hub, not to a page that isn't there.
-for slug in planned_slugs:
-    add(f'guides/{slug}', 'guides')
-    add(slug, 'guides')
+# Planned-but-unwritten guides are NOT redirected any more (2026-12-02).
+# They used to 308 to /guides/, which Google treats as a soft 404, and a
+# browser caches a 308 permanently, so the redirect would keep firing for some
+# visitors after the real guide is published at that URL. An honest 404 until
+# the guide exists is the better answer.
 
 # ── glossary ──────────────────────────────────────────────
 for t in term_slugs:

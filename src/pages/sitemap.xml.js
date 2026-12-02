@@ -1,8 +1,9 @@
-import { SITE, THIN_CITY_NOINDEX_MAX } from '../lib/site.js';
+import { SITE, THIN_CITY_NOINDEX_MAX, THIN_STATE_NOINDEX_MAX } from '../lib/site.js';
 import { getAllStates, getAllCities, getAllBusinesses } from '../lib/data.js';
 import { guides } from '../lib/guides.js';
 import { glossary } from '../lib/glossary.js';
 import attribution from '../data/overture-attribution.json';
+import { lastCommitDate } from '../lib/git-dates.js';
 
 // Prerendered at build time, so this becomes a static /sitemap.xml — what
 // @astrojs/sitemap would produce, with no third-party dependency to break on
@@ -46,9 +47,12 @@ function staticRoutes() {
         .replace(/^\.\//, '')
         .replace(/\.astro$/, '')
         .replace(/(^|\/)index$/, '');
-      return path ? `/${path}/` : '/';
+      return {
+        route: path ? `/${path}/` : '/',
+        source: `src/pages/${file.replace(/^\.\//, '')}`,
+      };
     })
-    .sort((a, b) => a.length - b.length || a.localeCompare(b));
+    .sort((a, b) => a.route.length - b.route.length || a.route.localeCompare(b.route));
 }
 
 export async function GET() {
@@ -85,14 +89,15 @@ export async function GET() {
     byState.get(b.stateSlug).push(b);
   }
 
-  for (const route of staticRoutes()) {
+  for (const { route, source } of staticRoutes()) {
     // Content hubs age with the guides; the directory hub with the data;
-    // everything else with the build, which for a hand-written page is
-    // genuinely the best available answer.
+    // every other hand-written page with the last commit to its own source
+    // file. That was the build date until 2026-12-02, which told Google these
+    // pages changed on every deploy. No git history means no lastmod.
     const lastmod =
       route === '/' || route === '/guides/' ? latestGuideDate
       : route === '/garage-door-repair/' ? freshestIn(businesses)
-      : buildDate;
+      : lastCommitDate(source);
     entries.push(url(`${base}${route}`, lastmod));
   }
 
@@ -101,12 +106,14 @@ export async function GET() {
   }
 
   for (const t of glossary) {
-    // Glossary terms carry no date of their own. Definitions do not drift,
-    // so the build date is the honest answer rather than inventing one.
-    entries.push(url(`${base}/glossary/${t.slug}/`, buildDate));
+    // Glossary terms carry no date of their own, and all live in one file,
+    // so they share that file's last commit date. Coarser than per-term, but
+    // true, unlike the build date they carried until 2026-12-02.
+    entries.push(url(`${base}/glossary/${t.slug}/`, lastCommitDate('src/lib/glossary.js')));
   }
 
-  for (const s of getAllStates()) {
+  // Thin state hubs are noindexed (THIN_STATE_NOINDEX_MAX), so skipped here.
+  for (const s of getAllStates().filter((s) => s.count > THIN_STATE_NOINDEX_MAX)) {
     const mod = freshestIn(byState.get(s.stateSlug) || []);
     entries.push(url(`${base}/garage-door-repair/${s.stateSlug}/`, mod));
     if (s.cityCount > 1) {

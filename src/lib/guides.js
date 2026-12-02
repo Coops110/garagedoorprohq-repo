@@ -970,6 +970,13 @@ export function bodyWordCount(g) {
 //    · /guides/garage-door-openers/ + /guides/best-garage-door-opener-types/
 //      → kept as one buyer's guide. Two pages both answering "which opener
 //        should I buy" is the cannibalisation CLAUDE.md warns about.
+//    · /guides/garage-door-springs/ (pillar, "garage door springs") was
+//      dropped on 2026-12-02. Springs are already covered three ways:
+//      /glossary/torsion-spring/ ranks for "torsion spring",
+//      /guides/torsion-vs-extension-springs/ covers the types and
+//      /guides/garage-door-spring-replacement-cost/ the cost. A fourth page
+//      on the broad term would split those signals, not add to them. The
+//      lifespan guide moved under the repair-cost pillar.
 // ─────────────────────────────────────────────────────────────
 export const PLANNED = [
   { slug: 'garage-door-installation-cost', keyword: 'garage door installation cost', pillar: true, batch: 2 },
@@ -981,8 +988,7 @@ export const PLANNED = [
   { slug: 'garage-door-materials-types', keyword: 'garage door materials', pillar: true, batch: 3 },
   { slug: 'steel-vs-wood-garage-doors', keyword: 'steel vs wood garage door', parent: 'garage-door-materials-types', batch: 3 },
   { slug: 'vinyl-vs-aluminum-garage-doors', keyword: 'vinyl vs aluminum garage door', parent: 'garage-door-materials-types', batch: 3 },
-  { slug: 'garage-door-springs', keyword: 'garage door springs', pillar: true, batch: 3 },
-  { slug: 'garage-door-spring-lifespan', keyword: 'how long do garage door springs last', parent: 'garage-door-springs', batch: 3 },
+  { slug: 'garage-door-spring-lifespan', keyword: 'how long do garage door springs last', parent: 'garage-door-repair-cost', batch: 3 },
   { slug: 'garage-door-maintenance-checklist', keyword: 'garage door maintenance checklist', parent: 'garage-door-maintenance', batch: 3 },
   { slug: 'garage-door-wont-open-troubleshooting', keyword: 'garage door wont open', parent: 'garage-door-maintenance', batch: 3 },
   { slug: 'garage-door-off-track-repair-cost', keyword: 'garage door off track repair cost', parent: 'garage-door-repair-cost', batch: 2 },

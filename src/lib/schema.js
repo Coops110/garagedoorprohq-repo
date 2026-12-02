@@ -1,4 +1,4 @@
-import { SITE } from './site.js';
+import { SITE, LEGAL } from './site.js';
 import { e164Phone } from './data.js';
 import { licenceIsCurrent } from './licensing.js';
 
@@ -216,11 +216,17 @@ export function articleSchema({ title, description, url, datePublished, dateModi
     // its own unconnected publisher node under a name that disagreed with the
     // Organization's; these now resolve to the single entity.
     //
-    // Still an Organization author rather than a Person. That is the audit's
-    // E-E-A-T finding and it is not a markup fix: it needs a real named author
-    // with real credentials, which is Chris's call, not something to invent
-    // here. Left honest rather than papered over.
-    author: { '@id': ORG_ID },
+    // A Person author since 2026-12-02, on Chris's go-ahead: the guides are
+    // written by him and /about/ already says so by name. The node claims a
+    // name, a role and where to read about him, and nothing more. No
+    // jobTitle like "technician" and no credentials, because the about page
+    // says plainly that we are not garage door technicians.
+    author: {
+      '@type': 'Person',
+      name: LEGAL.founderName,
+      url: `${base}/about/#who-writes-it`,
+      worksFor: { '@id': ORG_ID },
+    },
     publisher: { '@id': ORG_ID },
   };
 }

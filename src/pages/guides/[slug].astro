@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { SITE } from '../../lib/site.js';
+import { SITE, LEGAL } from '../../lib/site.js';
 import { guides, getGuide, getClusters } from '../../lib/guides.js';
 import { getTerms } from '../../lib/glossary.js';
 import { getAllCities } from '../../lib/data.js';
@@ -147,7 +147,7 @@ const modified = new Date(g.dateModified || g.datePublished)
       <span class="eyebrow">{g.eyebrow || 'Guide'}</span>
       <h1 style="margin:.5rem 0 .75rem;">{g.h1}</h1>
       <p class="muted" style="font-size:.85rem;margin-bottom:1.5rem;">
-        Updated {modified} · {g.readTime} min read · Researched in-house by {SITE.name}
+        Updated {modified} · {g.readTime} min read · By <a href="/about/#who-writes-it">{LEGAL.founderName}</a>, {LEGAL.founderRole.toLowerCase()} of {SITE.name}
       </p>
 
       {/* Cluster pages announce their pillar in the intro, which is both the

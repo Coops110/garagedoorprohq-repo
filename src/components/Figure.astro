@@ -25,6 +25,12 @@ const {
   // Renders the legend as a plain list where the diagram has no numbering.
   unnumbered = false,
 } = Astro.props;
+
+// Every diagram links to /diagrams/, the page that releases them under CC BY.
+// That page is the one asset here built to be linked TO from other sites, and
+// until 2026-12-02 nothing on this site linked to it at all. Not on the
+// diagrams page itself, where it would point at the page being read.
+const showReuse = Astro.url.pathname !== '/diagrams/';
 ---
 <figure class="fig">
   <div class="fig-media">
@@ -45,5 +51,12 @@ const {
     </ul>
   )}
 
-  {caption && <figcaption>{caption}</figcaption>}
+  {(caption || showReuse) && (
+    <figcaption>
+      {caption}
+      {showReuse && (
+        <span class="fig-reuse">{caption ? ' ' : ''}<a href="/diagrams/">Free to reuse under CC BY</a></span>
+      )}
+    </figcaption>
+  )}
 </figure>

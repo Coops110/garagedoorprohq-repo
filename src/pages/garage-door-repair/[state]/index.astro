@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import { SITE, CLAIMS } from '../../../lib/site.js';
+import { SITE, CLAIMS, THIN_STATE_NOINDEX_MAX } from '../../../lib/site.js';
 import {
   getAllStates, getState, getCitiesByState, formatCount, stateFactsSummary,
   getBusinessesByState,
@@ -21,6 +21,8 @@ const s = getState(state);
 const cities = getCitiesByState(state);
 const lic = licenceInfo(s.stateCode);
 const facts = stateFactsSummary(s.stateCode);
+// Published, not indexed. See THIN_STATE_NOINDEX_MAX in site.js.
+const thinState = s.count <= THIN_STATE_NOINDEX_MAX;
 
 // The badged listings, as a group you can actually get to.
 //
@@ -88,6 +90,8 @@ const schemas = [
   image="/og/directory.png"
   imageAlt={`Garage door companies across ${s.state} on ${SITE.name}`}
   schemas={schemas}
+  noindex={thinState}
+  followLinks={true}
 >
   <div class="wrap">
     <Breadcrumbs items={crumbs} />
@@ -140,7 +144,7 @@ const schemas = [
       ))}
     </ul>
 
-    <section class="section">
+    <section class="section" id="licensing">
       <h2 style="font-size:1.3rem;">
         {lic ? `Garage door licensing in ${s.state}` : `Licensing in ${s.state}`}
       </h2>

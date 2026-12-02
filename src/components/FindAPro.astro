@@ -1,5 +1,7 @@
 ---
 import { getAllCities, getAllStates, formatCount } from '../lib/data.js';
+import { LICENCE_STATES } from '../lib/licensing.js';
+import { THIN_STATE_NOINDEX_MAX } from '../lib/site.js';
 
 // ─────────────────────────────────────────────────────────────
 //  FIND A PRO — the directory route out of a guide.
@@ -27,6 +29,14 @@ const { omitHiringLink = false } = Astro.props;
 
 const cities = getAllCities().slice(0, 4);
 const stateCount = getAllStates().length;
+
+// The licensing section of each state hub that has a register to check.
+// Added 2026-12-02: the guides linked to four city pages and no state hub, so
+// the licence lookup — the one thing this site checks — had no route in from
+// any guide. Only hubs that are indexed (see THIN_STATE_NOINDEX_MAX).
+const licenceHubs = getAllStates()
+  .filter((s) => LICENCE_STATES[s.stateCode] && s.count > THIN_STATE_NOINDEX_MAX)
+  .sort((a, b) => a.state.localeCompare(b.state));
 ---
 <div class="highlight-box">
   <h2>Find a garage door company near you</h2>
@@ -53,4 +63,15 @@ const stateCount = getAllStates().length;
       <>or read the <a href="/guides/hiring-a-garage-door-company/">hiring checklist</a> before you call around.</>
     )}
   </p>
+  {licenceHubs.length > 0 && (
+    <p class="mt-2">
+      Checking a contractor's license? See how in{' '}
+      {licenceHubs.map((s, i) => (
+        <>
+          {i > 0 && (i === licenceHubs.length - 1 ? ' or ' : ', ')}
+          <a href={`/garage-door-repair/${s.stateSlug}/#licensing`}>{s.state}</a>
+        </>
+      ))}.
+    </p>
+  )}
 </div>

@@ -26,7 +26,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.web3forms.com; frame-src https://maps.google.com https://www.google.com; form-action 'self' https://api.web3forms.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.web3forms.com; frame-src https://maps.google.com https://www.google.com; form-action 'self' https://api.web3forms.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"
         },
         {
           "key": "Permissions-Policy",
@@ -89,32 +89,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair-cost-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-repair-cost/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -124,27 +99,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-repair-cost-guide/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-repair-cost-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-repair-cost-cost/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -159,32 +114,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-spring-replacement-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-spring-replacement-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -194,27 +124,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-spring-replacement-cost-guide/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-replacement-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-replacement-cost-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -229,32 +139,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-opener-repair-cost-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-opener-repair-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-opener-repair-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-opener-repair-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-opener-repair-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-opener-repair-cost/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -264,27 +149,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-opener-repair-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-opener-repair-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-opener-repair-cost-guide/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-repair-cost-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-repair-cost-cost/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -299,32 +164,7 @@
       "permanent": true
     },
     {
-      "source": "/why-diy-spring-repair-is-dangerous-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/why-diy-spring-repair-is-dangerous/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/why-diy-spring-repair-is-dangerous/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/why-diy-spring-repair-is-dangerous/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/why-diy-spring-repair-is-dangerous/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/why-diy-spring-repair-is-dangerous/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -334,27 +174,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/why-diy-spring-repair-is-dangerous/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/why-diy-spring-repair-is-dangerous/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/guides/why-diy-spring-repair-is-dangerous-guide/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/why-diy-spring-repair-is-dangerous-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/why-diy-spring-repair-is-dangerous-cost/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -369,32 +189,7 @@
       "permanent": true
     },
     {
-      "source": "/hiring-a-garage-door-company-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/hiring-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/hiring-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/hiring-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/hiring-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/hiring-a-garage-door-company/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -404,27 +199,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/hiring-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/hiring-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/guides/hiring-a-garage-door-company-guide/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/hiring-a-garage-door-company-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/hiring-a-garage-door-company-cost/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -439,32 +214,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-opener-wont-work-2026/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-opener-wont-work/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-opener-wont-work/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-opener-wont-work/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-opener-wont-work/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-opener-wont-work/",
       "destination": "/guides/garage-door-opener-wont-work/",
       "permanent": true
     },
@@ -474,27 +224,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-opener-wont-work/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-opener-wont-work/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-opener-wont-work-guide/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-wont-work-2026/",
-      "destination": "/guides/garage-door-opener-wont-work/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-wont-work-cost/",
       "destination": "/guides/garage-door-opener-wont-work/",
       "permanent": true
     },
@@ -509,32 +239,7 @@
       "permanent": true
     },
     {
-      "source": "/torsion-vs-extension-springs-2026/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/torsion-vs-extension-springs/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/torsion-vs-extension-springs/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/torsion-vs-extension-springs/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/torsion-vs-extension-springs/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/torsion-vs-extension-springs/",
       "destination": "/guides/torsion-vs-extension-springs/",
       "permanent": true
     },
@@ -544,27 +249,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/torsion-vs-extension-springs/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/torsion-vs-extension-springs/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
       "source": "/guides/torsion-vs-extension-springs-guide/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/torsion-vs-extension-springs-2026/",
-      "destination": "/guides/torsion-vs-extension-springs/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/torsion-vs-extension-springs-cost/",
       "destination": "/guides/torsion-vs-extension-springs/",
       "permanent": true
     },
@@ -579,32 +264,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-maintenance-2026/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-maintenance/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-maintenance/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-maintenance/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-maintenance/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-maintenance/",
       "destination": "/guides/garage-door-maintenance/",
       "permanent": true
     },
@@ -614,27 +274,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-maintenance/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-maintenance/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-maintenance-guide/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-maintenance-2026/",
-      "destination": "/guides/garage-door-maintenance/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-maintenance-cost/",
       "destination": "/guides/garage-door-maintenance/",
       "permanent": true
     },
@@ -649,32 +289,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair-prices-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-repair-prices/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-repair-prices/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-repair-prices/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-repair-prices/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-repair-prices/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -684,27 +299,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-repair-prices/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-repair-prices/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-repair-prices-guide/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-repair-prices-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-repair-prices-cost/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -719,32 +314,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair-costs-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-repair-costs/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-repair-costs/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-repair-costs/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-repair-costs/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-repair-costs/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -754,27 +324,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-repair-costs/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-repair-costs/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-repair-costs-guide/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-repair-costs-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-repair-costs-cost/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -789,32 +339,7 @@
       "permanent": true
     },
     {
-      "source": "/how-much-does-garage-door-repair-cost-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/how-much-does-garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/how-much-does-garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/how-much-does-garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/how-much-does-garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/how-much-does-garage-door-repair-cost/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -824,27 +349,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/how-much-does-garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/how-much-does-garage-door-repair-cost/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/how-much-does-garage-door-repair-cost-guide/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-much-does-garage-door-repair-cost-2026/",
-      "destination": "/guides/garage-door-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-much-does-garage-door-repair-cost-cost/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
     },
@@ -859,32 +364,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-spring-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-spring-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-spring-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-spring-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-spring-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-spring-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -894,27 +374,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-spring-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-spring-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-spring-cost-guide/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-cost-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -929,32 +389,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-spring-repair-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-spring-repair-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-spring-repair-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-spring-repair-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-spring-repair-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-spring-repair-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -964,27 +399,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-spring-repair-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-spring-repair-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-spring-repair-cost-guide/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-repair-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-repair-cost-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -999,32 +414,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-spring-replacement-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-spring-replacement/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-spring-replacement/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-spring-replacement/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-spring-replacement/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-spring-replacement/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -1034,22 +424,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-spring-replacement/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-spring-replacement/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-spring-replacement-guide/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-replacement-2026/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -1064,32 +439,7 @@
       "permanent": true
     },
     {
-      "source": "/torsion-spring-replacement-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/torsion-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/torsion-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/torsion-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/torsion-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/torsion-spring-replacement-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -1099,27 +449,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/torsion-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/torsion-spring-replacement-cost/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/torsion-spring-replacement-cost-guide/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/torsion-spring-replacement-cost-2026/",
-      "destination": "/guides/garage-door-spring-replacement-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/torsion-spring-replacement-cost-cost/",
       "destination": "/guides/garage-door-spring-replacement-cost/",
       "permanent": true
     },
@@ -1134,32 +464,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-opener-cost-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-opener-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-opener-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-opener-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-opener-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-opener-cost/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -1169,27 +474,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-opener-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-opener-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-opener-cost-guide/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-cost-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-cost-cost/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -1204,32 +489,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-opener-replacement-cost-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-opener-replacement-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-opener-replacement-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-opener-replacement-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-opener-replacement-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-opener-replacement-cost/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -1239,27 +499,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-opener-replacement-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-opener-replacement-cost/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-opener-replacement-cost-guide/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-replacement-cost-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-replacement-cost-cost/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -1274,32 +514,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-opener-repair-2026/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-opener-repair/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-opener-repair/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-opener-repair/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-opener-repair/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-opener-repair/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -1309,22 +524,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-opener-repair/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-opener-repair/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-opener-repair-guide/",
-      "destination": "/guides/garage-door-opener-repair-cost/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-opener-repair-2026/",
       "destination": "/guides/garage-door-opener-repair-cost/",
       "permanent": true
     },
@@ -1339,32 +539,7 @@
       "permanent": true
     },
     {
-      "source": "/diy-garage-door-spring-repair-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/diy-garage-door-spring-repair/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/diy-garage-door-spring-repair/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/diy-garage-door-spring-repair/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/diy-garage-door-spring-repair/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/diy-garage-door-spring-repair/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -1374,27 +549,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/diy-garage-door-spring-repair/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/diy-garage-door-spring-repair/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/guides/diy-garage-door-spring-repair-guide/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/diy-garage-door-spring-repair-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/diy-garage-door-spring-repair-cost/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -1409,32 +564,7 @@
       "permanent": true
     },
     {
-      "source": "/can-i-replace-a-garage-door-spring-myself-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/can-i-replace-a-garage-door-spring-myself/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/can-i-replace-a-garage-door-spring-myself/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/can-i-replace-a-garage-door-spring-myself/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/can-i-replace-a-garage-door-spring-myself/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/can-i-replace-a-garage-door-spring-myself/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -1444,27 +574,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/can-i-replace-a-garage-door-spring-myself/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/can-i-replace-a-garage-door-spring-myself/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/guides/can-i-replace-a-garage-door-spring-myself-guide/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/can-i-replace-a-garage-door-spring-myself-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/can-i-replace-a-garage-door-spring-myself-cost/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -1479,32 +589,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-spring-safety-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-spring-safety/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-spring-safety/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-spring-safety/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-spring-safety/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-spring-safety/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -1514,27 +599,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-spring-safety/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-spring-safety/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-spring-safety-guide/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-safety-2026/",
-      "destination": "/guides/why-diy-spring-repair-is-dangerous/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-safety-cost/",
       "destination": "/guides/why-diy-spring-repair-is-dangerous/",
       "permanent": true
     },
@@ -1549,32 +614,7 @@
       "permanent": true
     },
     {
-      "source": "/hiring-a-garage-door-contractor-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/hiring-a-garage-door-contractor/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/hiring-a-garage-door-contractor/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/hiring-a-garage-door-contractor/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/hiring-a-garage-door-contractor/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/hiring-a-garage-door-contractor/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -1584,27 +624,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/hiring-a-garage-door-contractor/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/hiring-a-garage-door-contractor/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/guides/hiring-a-garage-door-contractor-guide/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/hiring-a-garage-door-contractor-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/hiring-a-garage-door-contractor-cost/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -1619,32 +639,7 @@
       "permanent": true
     },
     {
-      "source": "/how-to-hire-a-garage-door-company-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/how-to-hire-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/how-to-hire-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/how-to-hire-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/how-to-hire-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/how-to-hire-a-garage-door-company/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -1654,27 +649,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/how-to-hire-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/how-to-hire-a-garage-door-company/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/guides/how-to-hire-a-garage-door-company-guide/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-to-hire-a-garage-door-company-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-to-hire-a-garage-door-company-cost/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -1689,32 +664,7 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-contractor-checklist-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/cost-guides/garage-door-contractor-checklist/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost-guide/garage-door-contractor-checklist/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guide/garage-door-contractor-checklist/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/cost/garage-door-contractor-checklist/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/costs/garage-door-contractor-checklist/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -1724,27 +674,7 @@
       "permanent": true
     },
     {
-      "source": "/articles/garage-door-contractor-checklist/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/garage-door-contractor-checklist/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
       "source": "/guides/garage-door-contractor-checklist-guide/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-contractor-checklist-2026/",
-      "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-contractor-checklist-cost/",
       "destination": "/guides/hiring-a-garage-door-company/",
       "permanent": true
     },
@@ -1826,156 +756,6 @@
     {
       "source": "/guides/garage-door-contractor-checklist/",
       "destination": "/guides/hiring-a-garage-door-company/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-installation-cost/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-installation-cost/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-installation-what-to-expect/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-installation-what-to-expect/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-sizes-guide/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-sizes-guide/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/insulated-vs-non-insulated-garage-doors/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/insulated-vs-non-insulated-garage-doors/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-openers/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-openers/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/smart-garage-door-openers/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/smart-garage-door-openers/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-materials-types/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-materials-types/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/steel-vs-wood-garage-doors/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/steel-vs-wood-garage-doors/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/vinyl-vs-aluminum-garage-doors/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/vinyl-vs-aluminum-garage-doors/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-springs/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-springs/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-spring-lifespan/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-spring-lifespan/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-maintenance-checklist/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-maintenance-checklist/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-wont-open-troubleshooting/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-wont-open-troubleshooting/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-off-track-repair-cost/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-off-track-repair-cost/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/garage-door-panel-replacement-cost/",
-      "destination": "/guides/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-door-panel-replacement-cost/",
-      "destination": "/guides/",
       "permanent": true
     },
     {
@@ -2306,6 +1086,21 @@
     {
       "source": "/garage-doors/florida/",
       "destination": "/garage-door-repair/florida/",
+      "permanent": true
+    },
+    {
+      "source": "/kansas/",
+      "destination": "/garage-door-repair/kansas/",
+      "permanent": true
+    },
+    {
+      "source": "/kansas/garage-door-repair/",
+      "destination": "/garage-door-repair/kansas/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-doors/kansas/",
+      "destination": "/garage-door-repair/kansas/",
       "permanent": true
     },
     {
@@ -3576,6 +2371,21 @@
     {
       "source": "/arizona/goodyear/",
       "destination": "/garage-door-repair/arizona/goodyear/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/kansas-city/",
+      "destination": "/garage-door-repair/kansas/kansas-city/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-doors/kansas/kansas-city/",
+      "destination": "/garage-door-repair/kansas/kansas-city/",
+      "permanent": true
+    },
+    {
+      "source": "/kansas/kansas-city/",
+      "destination": "/garage-door-repair/kansas/kansas-city/",
       "permanent": true
     },
     {
