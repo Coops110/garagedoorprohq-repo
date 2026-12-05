@@ -1394,21 +1394,6 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair/gilbert/",
-      "destination": "/garage-door-repair/arizona/gilbert/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-doors/arizona/gilbert/",
-      "destination": "/garage-door-repair/arizona/gilbert/",
-      "permanent": true
-    },
-    {
-      "source": "/arizona/gilbert/",
-      "destination": "/garage-door-repair/arizona/gilbert/",
-      "permanent": true
-    },
-    {
       "source": "/garage-door-repair/league-city/",
       "destination": "/garage-door-repair/texas/league-city/",
       "permanent": true
@@ -1451,6 +1436,21 @@
     {
       "source": "/arizona/chandler/",
       "destination": "/garage-door-repair/arizona/chandler/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/gilbert/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-doors/arizona/gilbert/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
+      "permanent": true
+    },
+    {
+      "source": "/arizona/gilbert/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
       "permanent": true
     },
     {
@@ -2459,6 +2459,11 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-repair/arizona/gilbert/affordable-pet-doors/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair/arizona/gilbert/american-vision-windows/",
       "destination": "/garage-door-repair/arizona/gilbert/",
       "permanent": true
@@ -2519,12 +2524,22 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-repair/arizona/phoenix/desert-star-pet-doors/",
+      "destination": "/garage-door-repair/arizona/phoenix/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair/arizona/phoenix/garage-door-experts-team/",
       "destination": "/garage-door-repair/arizona/phoenix/",
       "permanent": true
     },
     {
       "source": "/garage-door-repair/arizona/phoenix/gcs-glass-mirror/",
+      "destination": "/garage-door-repair/arizona/phoenix/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/arizona/phoenix/pocket-door-frames-by-christner-woodworkers/",
       "destination": "/garage-door-repair/arizona/phoenix/",
       "permanent": true
     },
