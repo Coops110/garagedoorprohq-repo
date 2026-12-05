@@ -46,7 +46,7 @@ const crumbs = [
 // and the only reliable fix is one source of truth.
 const repair = getGuide('garage-door-repair-cost');
 const costRows = (repair?.costTable?.rows || []).filter(([job]) =>
-  /service call|torsion spring — pair|opener repair|off-track|panel replacement|opener replacement|after-hours/i.test(job));
+  /service call|torsion spring \(pair\)|opener repair|off-track|panel replacement|opener replacement|after-hours/i.test(job));
 
 // The after-hours premium is READ from the repair-cost guide, never restated.
 // It is quoted in the "door stuck" box below as well as in the table, and a
@@ -95,7 +95,7 @@ const licClause = !lic
   ? ''
   : c.licensedCount === 0
     ? lic.namesTheTrade
-      ? `, none of which has a license number matched to ${lic.article} ${lic.authorityShort} record yet — which means we have not matched one, not that they are unlicensed`
+      ? `, none of which has a license number matched to ${lic.article} ${lic.authorityShort} record yet, which means we have not matched one, not that they are unlicensed`
       : `, and none of them carries a license badge: ${lic.state} licenses the contractor rather than the trade, so the ${lic.authorityShort} register has no garage door classification for us to check a number against`
     : c.count === 1
       ? `, and it has a ${licMatched}`
@@ -134,7 +134,7 @@ const faqs = [
       ? `Are garage door companies in ${c.city} licensed?`
       : `Do garage door companies in ${c.city} need a license?`,
     a: lic
-      ? `${lic.licenceRule} Ask any company for its license number and check it on the ${lic.authorityShort} register yourself — it takes about a minute. ${CLAIMS.licenceMeaning}`
+      ? `${lic.licenceRule} Ask any company for its license number and check it on the ${lic.authorityShort} register yourself. It takes about a minute. ${CLAIMS.licenceMeaning}`
       : `${c.state} does not license garage door installation as a separate trade, so there is no state garage door register to check. Ask for a certificate of general liability insurance instead, and check whether your city requires a permit for the work.`,
   },
   {
@@ -200,7 +200,7 @@ const schemas = [
       Whether a spring has snapped and the door will not lift, or the opener has
       finally given up, this page gathers the garage door companies operating in
       {' '}{c.city} with their contact details in one place. Call two or three before
-      you book — and read our
+      you book, and read our
       {' '}<a href="/guides/hiring-a-garage-door-company/">hiring checklist</a>
       {' '}first so you know which four questions actually reveal a quote.
     </p>
@@ -354,7 +354,7 @@ const schemas = [
           a method nobody can reach from the number it explains is no better
           than no method at all. */}
       <p class="muted" style="font-size:.85rem;">
-        <a href="/how-we-price/">How we work these figures out</a> — what they are
+        <a href="/how-we-price/">How we work these figures out</a>: what they are
         based on, and what they are not.
       </p>
       <div class="table-scroll">
@@ -463,7 +463,7 @@ const schemas = [
 
     <section class="section-sm">
       <h2 style="font-size:1.3rem;">Before you call around</h2>
-      <p class="mt-2 mb-2">Know the fair price first — or work out what has actually failed.</p>
+      <p class="mt-2 mb-2">Know the fair price first, or work out what has actually failed.</p>
       {/* Three cost guides and nothing else, on all 84 city pages. The two
           troubleshooting guides and the maintenance pillar were reachable
           only from the guides hub, which is how they ended on 9, 7 and 5

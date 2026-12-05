@@ -59,7 +59,7 @@ const index = [
 
     <noscript>
       <p class="claim-note">
-        Search needs JavaScript. Everything is reachable without it —
+        Search needs JavaScript. Everything is reachable without it:
         {' '}<a href="/guides/">all guides</a>,
         {' '}<a href="/glossary/">the glossary</a> and
         {' '}<a href="/garage-door-repair/">the directory</a> are ordinary linked pages.
@@ -98,7 +98,7 @@ const index = [
 
     status.textContent = hits.length
       ? `${hits.length} result${hits.length === 1 ? '' : 's'} for “${q.trim()}”`
-      : `No results for “${q.trim()}”. Try a single word — “spring”, “opener”, “Houston”.`;
+      : `No results for “${q.trim()}”. Try a single word: “spring”, “opener”, “Houston”.`;
 
     for (const { item } of hits) {
       const li = document.createElement('li');

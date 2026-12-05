@@ -41,7 +41,7 @@ const OG_FALLBACK = '/og/default.png';
 const ogPath = image || OG_FALLBACK;
 const ogImage = ogPath.startsWith('http') ? ogPath : base + ogPath;
 const ogImageAlt = imageAlt
-  || `${SITE.name} — garage door cost guides and a directory of local companies`;
+  || `${SITE.name}: garage door cost guides and a directory of local companies`;
 
 // JSON.stringify does not escape "<", so a business name/address containing
 // "</script><script>" (this data comes from Overture/OSM, unauthenticated

@@ -16,7 +16,7 @@
 // leaving a stale number on the drawing.
 
 const ANCHORS = [
-  { key: 'springs', match: /torsion spring — pair/i, label: 'Torsion springs',
+  { key: 'springs', match: /torsion spring \(pair\)/i, label: 'Torsion springs',
     x: 320, y: 74, lx: 320, ly: 30, colour: 'var(--signal)',
     href: '/glossary/torsion-spring/' },
   { key: 'opener', match: /opener replacement/i, label: 'Opener',

@@ -94,7 +94,7 @@ They are the difference between describing it accurately and overstating it.
   against**, so a license badge is only ever possible in those three. Two of
   them license garage door work as its own classification. Arizona licenses
   the contractor rather than the trade and has no garage-door classification:
-${licenceStates.map(([code, s]) => `  - ${s.state} (${code}) — ${s.authority}, ${s.classification || 'NO garage-door classification exists; a license is required for any job over $1,000 or any job needing a permit'}, check at ${s.searchUrl}`).join('\n')}
+${licenceStates.map(([code, s]) => `  - ${s.state} (${code}): ${s.authority}, ${s.classification || 'NO garage-door classification exists; a license is required for any job over $1,000 or any job needing a permit'}, check at ${s.searchUrl}`).join('\n')}
   In the other 47 states the absence of a badge means there is no register to
   check, not that a check failed.
 - **${CLAIMS.listingMeaning}** We have not visited these businesses, inspected

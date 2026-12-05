@@ -56,7 +56,7 @@ const crumbs = [
 const faqs = [
   {
     q: `How many garage door companies are listed in ${s.state}?`,
-    a: `${CLAIMS.listingMeaning.replace(/\.$/, '')} — we list ${s.count} garage door ${s.count === 1 ? 'company' : 'companies'} across ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'} in ${s.state}${lic ? `, of which ${s.licensedCount} have a license number matched to an active record on the ${lic.authorityShort} register` : ''}.`,
+    a: `${CLAIMS.listingMeaning.replace(/\.$/, '')}. We list ${s.count} garage door ${s.count === 1 ? 'company' : 'companies'} across ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'} in ${s.state}${lic ? `, of which ${s.licensedCount} have a license number matched to an active record on the ${lic.authorityShort} register` : ''}.`,
   },
   {
     q: `Do garage door installers need a license in ${s.state}?`,
@@ -211,7 +211,7 @@ const schemas = [
           </div>
           <p class="claim-note">
             Everywhere else there is no state garage door register to check, so a
-            listing without a badge has not failed a check — there was nothing to
+            listing without a badge has not failed a check. There was nothing to
             check against. <a href="/guides/hiring-a-garage-door-company/">What to
             ask instead</a>.
           </p>

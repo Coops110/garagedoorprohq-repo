@@ -153,7 +153,7 @@ export function businessSchema(b, url) {
     '@type': 'WebPage',
     '@id': url,
     url,
-    name: `${b.name} — ${b.city}, ${b.stateCode}`,
+    name: `${b.name} in ${b.city}, ${b.stateCode}`,
     about: schema,
     isPartOf: { '@id': SITE_ID },
     publisher: { '@id': ORG_ID },

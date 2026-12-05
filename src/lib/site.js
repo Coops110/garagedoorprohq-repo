@@ -203,7 +203,7 @@ export const CLAIMS = {
   // this block says "says about itself" for the same reason: provenance in the
   // heading, not buried in a footnote nobody reads.
   siteFactsMeaning:
-    'Taken from the company’s own website. These are its claims about itself, not things we verified — we have not visited this business, inspected its work, or spoken to its customers.',
+    'Taken from the company’s own website. These are its claims about itself, not things we verified. We have not visited this business, inspected its work, or spoken to its customers.',
 
   placementMeaning:
     'Listing itself is free. We may sell advertising and sponsored positions, and anything paid for is labeled as advertising. Paying never changes what a listing says, whether it carries a license badge, or any figure in our guides.',

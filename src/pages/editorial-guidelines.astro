@@ -42,7 +42,7 @@ const states = Object.values(LICENCE_STATES);
           Being specific about the second half matters more than the first. Paying cannot
           buy a license badge, cannot change a cost figure in a guide, cannot alter what a
           listing says about a business, and cannot get a competitor removed from a city
-          page. Those are the editorial layer, and it is not for sale at any price — if it
+          page. Those are the editorial layer, and it is not for sale at any price: if it
           were, none of the rest of this page would be worth reading.
         </p>
         <p>
@@ -52,7 +52,7 @@ const states = Object.values(LICENCE_STATES);
           untrustworthy rather than merely commercial. This site has running costs and no
           revenue yet; the intended model is advertising and sponsored positions, and in
           future affiliate arrangements. We would rather say that plainly than imply it
-          runs on goodwill — or imply an income it does not have.
+          runs on goodwill, or imply an income it does not have.
         </p>
         <p>
           Listing is free, and <a href="/get-listed/">anyone can ask to be added</a>.
@@ -66,8 +66,8 @@ const states = Object.values(LICENCE_STATES);
         </p>
         <p>
           That choice is deliberate and it is a legal one. An Apache 2.0 licensed dataset
-          may lawfully be stored, republished and redistributed. Google Places data may not
-          — its terms forbid rehosting, and buying the same data from a scraper does not
+          may lawfully be stored, republished and redistributed. Google Places data may not:
+          its terms forbid rehosting, and buying the same data from a scraper does not
           change that, because the restriction follows the data rather than the method of
           acquisition. We do not use it, in any form, from any intermediary.
         </p>
@@ -93,7 +93,7 @@ const states = Object.values(LICENCE_STATES);
         <h2>The quality bar a listing must clear</h2>
         <p>A record is only published if all of the following are true:</p>
         <ul>
-          <li><strong>Identified by category, not by name.</strong> The business is categorized as a garage door service in the source data. A business matched only because its name contains "garage door" is quarantined for human review, never auto-published — a name search alone returns storage companies, car washes, a gas station and, in one case, a condominium.</li>
+          <li><strong>Identified by category, not by name.</strong> The business is categorized as a garage door service in the source data. A business matched only because its name contains "garage door" is quarantined for human review, never auto-published: a name search alone returns storage companies, car washes, a gas station and, in one case, a condominium.</li>
           <li><strong>Currently operating.</strong> The source marks the business as open. Closed records are dropped.</li>
           <li><strong>Contactable.</strong> A phone number is present. A listing nobody can ring does not do the one job it exists to do.</li>
           <li><strong>Locatable.</strong> A city is present, taken from the record's own address rather than inferred from a map bounding box.</li>
@@ -112,7 +112,7 @@ const states = Object.values(LICENCE_STATES);
         </p>
         <ul>
           {states.map((s) => (
-            <li><strong>{s.state}</strong> — {s.authority}, {s.classification || 'no garage-door classification; a license is required for any job over $1,000 or needing a permit'}</li>
+            <li><strong>{s.state}</strong>: {s.authority}, {s.classification || 'no garage-door classification; a license is required for any job over $1,000 or needing a permit'}</li>
           ))}
         </ul>
         <p>
@@ -124,7 +124,7 @@ const states = Object.values(LICENCE_STATES);
           <strong>{CLAIMS.licenceMeaning}</strong> We do not verify insurance, pricing,
           qualifications or the quality of anyone's work. We do not visit businesses. We do
           not re-check a license between data refreshes, which is why the check date is
-          published and why we tell you to check the number yourself — the register is free
+          published and why we tell you to check the number yourself: the register is free
           and takes about a minute.
         </p>
         <p>
@@ -136,9 +136,9 @@ const states = Object.values(LICENCE_STATES);
 
         <h2>How the cost guides are written</h2>
         <ul>
-          <li>Figures are national 2026 estimates researched in-house — <a href="/how-we-price/">how we work them out</a>, in full. They are ranges, not quotes, and every guide says so.</li>
+          <li>Figures are national 2026 estimates researched in-house: <a href="/how-we-price/">how we work them out</a>, in full. They are ranges, not quotes, and every guide says so.</li>
           <li>Every guide carries a visible last-updated date.</li>
-          <li><strong>Figures must agree across the site.</strong> A cost quoted on a city page or a business page is read from the guide that owns it, not retyped — so the two cannot drift apart. When a guide's figure changes, everywhere that quotes it changes with it.</li>
+          <li><strong>Figures must agree across the site.</strong> A cost quoted on a city page or a business page is read from the guide that owns it, not retyped, so the two cannot drift apart. When a guide's figure changes, everywhere that quotes it changes with it.</li>
           <li>We do not publish two pages targeting the same question. Two of our own pages competing for one search means the weaker one wins, which serves nobody.</li>
           <li>We publish a guide when it is finished, not as a stub. There are no placeholder pages on this site.</li>
         </ul>
@@ -160,7 +160,7 @@ const states = Object.values(LICENCE_STATES);
           its URL redirects to the city page rather than returning an error.
         </p>
         <p>
-          {SITE.name} is run by {LEGAL.founderName}, {LEGAL.founderRole} — see
+          {SITE.name} is run by {LEGAL.founderName}, {LEGAL.founderRole}: see
           {' '}<a href="/about/">about</a>.
         </p>
       </div>

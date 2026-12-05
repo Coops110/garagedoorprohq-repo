@@ -101,7 +101,7 @@ const schemas = [breadcrumbSchema(crumbs), businessSchema(b, base + path)];
 // Cost context from our own guides, same figures as everywhere else.
 const repair = getGuide('garage-door-repair-cost');
 const costRows = (repair?.costTable?.rows || []).filter(([job]) =>
-  /service call|torsion spring — pair|opener repair|opener replacement/i.test(job));
+  /service call|torsion spring \(pair\)|opener repair|opener replacement/i.test(job));
 
 // Map is embedded only when we actually have coordinates. An iframe pointing
 // at a query built from a partial address drops a pin in the wrong place,
@@ -114,10 +114,10 @@ const mapEmbed = b.lat != null && b.lng != null
   title={fitTitle(
     /* Disambiguated candidates first, and only for a name shared with
        another listing in the same city. See the note on `dq` above. */
-    ...(dq ? [`${b.name} — ${dq}`, `${b.name} — ${myStreet || b.postalCode}`] : []),
-    `${b.name} — Garage Doors in ${b.city}, ${b.stateCode}`,
-    `${b.name} — ${b.city}, ${b.stateCode}`,
-    `${clamp(b.name, 40)} — ${b.city}, ${b.stateCode}`,
+    ...(dq ? [`${b.name}, ${dq}`, `${b.name}, ${myStreet || b.postalCode}`] : []),
+    `${b.name}, Garage Doors in ${b.city}, ${b.stateCode}`,
+    `${b.name} in ${b.city}, ${b.stateCode}`,
+    `${clamp(b.name, 40)} in ${b.city}, ${b.stateCode}`,
     clamp(b.name, 58),
   )}
   description={fitDescription(
@@ -153,12 +153,12 @@ const mapEmbed = b.lat != null && b.lng != null
       ? `${b.name} at ${b.street}, ${b.city}, ${b.stateCode}. Phone number, service categories and what local garage door repairs typically cost.`
       : null,
     `${b.name} is a garage door company in ${b.city}, ${b.stateCode}. Contact details, service categories${b.licenceNumber ? ' and license verification' : ''} and local repair costs.`,
-    `${b.name} — garage door company in ${b.city}, ${b.stateCode}. Phone number, services and what local garage door repairs typically cost.`,
+    `${b.name}: garage door company in ${b.city}, ${b.stateCode}. Phone number, services and what local garage door repairs typically cost.`,
     `Garage door company in ${b.city}, ${b.stateCode}. Phone number, service categories and what local garage door repair and installation typically costs.`,
   )}
   canonical={path}
   image="/og/directory.png"
-  imageAlt={`${b.name} — a garage door company listed in ${b.city}, ${b.stateCode}`}
+  imageAlt={`${b.name}: a garage door company listed in ${b.city}, ${b.stateCode}`}
   schemas={schemas}
   type="article"
 >
@@ -205,7 +205,7 @@ const mapEmbed = b.lat != null && b.lng != null
              than we checked. */
           <div class="claim-note">
             <p style="margin:0 0 .5rem;">
-              <strong>License #{b.licenceNumber}</strong> — matched to
+              <strong>License #{b.licenceNumber}</strong>: matched to
               {' '}{b.licenceStatus ? `an ${b.licenceStatus.toLowerCase()} record` : 'an active record'} on the
               {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">{lic?.authority}</a>
               {' '}register{b.licenceCheckedOn ? ` when we last checked on ${b.licenceCheckedOn}` : ''}.
@@ -218,14 +218,14 @@ const mapEmbed = b.lat != null && b.lng != null
               {CLAIMS.licenceMeaning} We do not re-check between data refreshes, so
               confirm it yourself on the
               {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">{lic?.authorityShort} register</a>
-              {' '}before work starts — it takes about a minute.
+              {' '}before work starts. It takes about a minute.
             </p>
           </div>
         ) : (
           <p class="claim-note">
             {lic
               ? lic.namesTheTrade
-                ? `We have not matched ${lic.article} ${lic.authorityShort} license number to this business. That is not a finding against the company — it may hold a license under a different registered name. Ask them for the number and check it yourself on the ${lic.authorityShort} register.`
+                ? `We have not matched ${lic.article} ${lic.authorityShort} license number to this business. That is not a finding against the company. It may hold a license under a different registered name. Ask them for the number and check it yourself on the ${lic.authorityShort} register.`
                 : `${b.state} licenses the contractor rather than the trade, so the ${lic.authorityShort} register has no garage door classification for us to check a number against. That is not a finding against this company, which may well hold a current ${lic.authorityShort} license. Ask them for the number and check it yourself on the ${lic.authorityShort} register.`
               : `${b.state} does not license garage door installation as a separate trade, so there is no state garage door register to check. Ask for a certificate of general liability insurance instead.`}
           </p>
@@ -353,7 +353,7 @@ const mapEmbed = b.lat != null && b.lng != null
           <h2 style="font-size:1.25rem;">What to expect to pay</h2>
           <div class="table-scroll">
             <table class="cost-table">
-              <caption>National 2026 estimates from our own cost guides (<a href="/how-we-price/">how we work them out</a>) — not quotes from {b.name}</caption>
+              <caption>National 2026 estimates from our own cost guides (<a href="/how-we-price/">how we work them out</a>), not quotes from {b.name}</caption>
               <thead>
                 <tr><th scope="col">Job</th><th scope="col" style="text-align:right;">Typical cost</th></tr>
               </thead>

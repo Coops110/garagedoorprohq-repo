@@ -16,7 +16,7 @@ const pillars = getPillars();
 const schemas = [organizationSchema(), websiteSchema()];
 ---
 <BaseLayout
-  title={`${SITE.name} — Garage Door Repair Costs & Local Companies`}
+  title={`${SITE.name}: Garage Door Repair Costs & Local Companies`}
   description="What garage door repair actually costs in 2026, and which companies operate in your city. Cost guides researched in-house, with no ratings we invented."
   canonical="/"
   schemas={schemas}
@@ -32,7 +32,7 @@ const schemas = [organizationSchema(), websiteSchema()];
     <p style="max-width:58ch;font-size:1.08rem;">
       A snapped spring on a Sunday is a bad time to be guessing at prices.
       {' '}{SITE.name} publishes what each garage door job actually costs in 2026, then
-      lists the companies operating in your city — with no ratings we cannot stand
+      lists the companies operating in your city: with no ratings we cannot stand
       behind, and anything paid for labeled as advertising.
     </p>
 
@@ -52,7 +52,7 @@ const schemas = [organizationSchema(), websiteSchema()];
       <h2>What a listing here means</h2>
       <p>{CLAIMS.listingMeaning}</p>
       <p>
-        In California, Florida and Arizona — the only three states with a contractor register we can check a license number against, and so the only three where this site shows a badge — some listings carry a verified license badge.
+        In California, Florida and Arizona (the only three states with a contractor register we can check a license number against, and so the only three where this site shows a badge) some listings carry a verified license badge.
         {' '}{CLAIMS.licenceMeaning} Everywhere else there is no state garage door
         register to check, and we say so on the page rather than implying a check we
         did not make.
@@ -102,7 +102,7 @@ const schemas = [organizationSchema(), websiteSchema()];
       {states.length > 0 ? (
         <p>
           {formatCount(stats.businesses)} listings across {formatCount(stats.cities)}
-          {' '}cities. Every listing has a phone number — a listing that cannot be
+          {' '}cities. Every listing has a phone number: a listing that cannot be
           contacted is not worth publishing.
         </p>
       ) : (
@@ -153,7 +153,7 @@ const schemas = [organizationSchema(), websiteSchema()];
     <div class="alert-box">
       <span class="alert-label">If a spring has snapped</span>
       <p>
-        Leave the door closed and stop pressing the opener button — with the spring
+        Leave the door closed and stop pressing the opener button: with the spring
         gone, the opener is trying to lift the door's full weight on its own, and that
         turns one repair into two.
       </p>

@@ -30,7 +30,7 @@ export const diagrams = {
       { n: 4, label: 'Lift cable', href: '/glossary/lift-cable/' },
       { n: 5, label: 'Vertical track', href: '/glossary/track/' },
       { n: 6, label: 'Roller', href: '/glossary/roller/' },
-      { n: 7, label: 'Bottom bracket — under full spring tension' },
+      { n: 7, label: 'Bottom bracket: under full spring tension' },
     ],
   },
 
@@ -41,14 +41,14 @@ export const diagrams = {
     legend: [
       { n: 1, label: 'Torsion springs on a shaft above the opening', href: '/glossary/torsion-spring/' },
       { n: 2, label: 'Extension springs alongside the horizontal tracks', href: '/glossary/extension-spring/' },
-      { n: 3, label: 'Safety cable threaded through the spring — ask for these if yours lack them' },
+      { n: 3, label: 'Safety cable threaded through the spring: ask for these if yours lack them' },
     ],
   },
 
   'photo-eye': {
     component: 'PhotoEye',
     caption:
-      'The fault that most often needs no technician. If the door starts down and reverses, something is breaking this beam — a cobweb, a leaf, a bike wheel, or a bracket knocked out of line.',
+      'The fault that most often needs no technician. If the door starts down and reverses, something is breaking this beam: a cobweb, a leaf, a bike wheel, or a bracket knocked out of line.',
     legend: [
       { n: 1, label: 'Photo-eye sensor, one each side', href: '/glossary/photo-eye-sensor/' },
       { n: 2, label: 'Infrared beam between them' },
@@ -62,9 +62,9 @@ export const diagrams = {
     caption:
       'The free diagnostic, and the one that tells a spring fault from an opener fault. Pull the release cord, lift the door to waist height by hand, and let go.',
     legend: [
-      { n: 1, label: 'Balanced — stays where you left it', href: '/glossary/door-balance/' },
-      { n: 2, label: 'Too little tension — slides shut. Springs are the fault.' },
-      { n: 3, label: 'Too much tension — pulls upward. Also springs.' },
+      { n: 1, label: 'Balanced: stays where you left it', href: '/glossary/door-balance/' },
+      { n: 2, label: 'Too little tension: slides shut. Springs are the fault.' },
+      { n: 3, label: 'Too much tension: pulls upward. Also springs.' },
     ],
   },
 
@@ -93,7 +93,7 @@ export const diagrams = {
   'spring-life': {
     component: 'SpringLife',
     caption:
-      'Cycle life divided by real use. The dashed line is the seven-year figure usually quoted for a standard spring — it only holds at about four openings a day.',
+      'Cycle life divided by real use. The dashed line is the seven-year figure usually quoted for a standard spring. It only holds at about four openings a day.',
     legend: [
       { n: 1, label: 'Standard spring, 10,000 cycles' },
       { n: 2, label: 'High-cycle spring, 25,000 cycles' },
@@ -106,7 +106,7 @@ export const diagrams = {
       'What "insulated" physically means, and where the bottom seal sits. A thicker foam core is also a heavier door, which is why the springs have to be sized for it.',
     legend: [
       { n: 1, label: 'Outer steel skin, facing the street' },
-      { n: 2, label: 'Insulating foam core — this is what R-value measures', href: '/glossary/r-value/' },
+      { n: 2, label: 'Insulating foam core: this is what R-value measures', href: '/glossary/r-value/' },
       { n: 3, label: 'Inner steel skin, facing the garage' },
       { n: 4, label: 'Aluminum retainer holding the seal' },
       { n: 5, label: 'Bottom seal, compressed against the floor', href: '/glossary/weatherstrip/' },
@@ -116,7 +116,7 @@ export const diagrams = {
   'winding-cone': {
     component: 'WindingCone',
     caption:
-      'Parts only. There is no turn count, sequence or order of operations here on purpose — a partial instruction for spring work is more dangerous than none. It is here so you can tell a properly equipped technician from an improvised one.',
+      'Parts only. There is no turn count, sequence or order of operations here on purpose: a partial instruction for spring work is more dangerous than none. It is here so you can tell a properly equipped technician from an improvised one.',
     legend: [
       { n: 1, label: 'Torsion spring coils', href: '/glossary/torsion-spring/' },
       { n: 2, label: 'Winding cone, cast onto the spring end' },
@@ -131,7 +131,7 @@ export const diagrams = {
       'The two things on an opener a homeowner actually interacts with: the red cord that disconnects the door, and the stored positions that decide where it stops.',
     legend: [
       { n: 1, label: 'Trolley, traveling along the rail' },
-      { n: 2, label: 'Emergency release cord — red, always', href: '/glossary/emergency-release-cord/' },
+      { n: 2, label: 'Emergency release cord: red, always', href: '/glossary/emergency-release-cord/' },
       { n: 3, label: 'Stored open and closed limits', href: '/glossary/limit-switch/' },
       { n: 4, label: 'Arm connecting the trolley to the door' },
     ],
@@ -142,7 +142,7 @@ export const diagrams = {
     caption:
       'The whole difference in one picture. A fixed-code remote sends the same number every press, so a captured signal still works later; a rolling-code remote has already moved on.',
     legend: [
-      { n: 1, label: 'Fixed code — note the DIP switch bank inside older remotes' },
+      { n: 1, label: 'Fixed code: note the DIP switch bank inside older remotes' },
       { n: 2, label: 'Rolling code, on every current opener', href: '/glossary/rolling-code/' },
     ],
   },

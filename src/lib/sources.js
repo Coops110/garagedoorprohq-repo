@@ -60,7 +60,7 @@
 export const SOURCES = {
   cfr1211: {
     id: 'cfr1211',
-    label: '16 CFR Part 1211 — Safety Standard for Automatic Residential Garage Door Operators',
+    label: '16 CFR Part 1211: Safety Standard for Automatic Residential Garage Door Operators',
     publisher: 'U.S. Consumer Product Safety Commission',
     url: 'https://www.ecfr.gov/current/title-16/chapter-II/subchapter-B/part-1211',
     // The CPSC issued Part 1211 on 21 December 1992 under the Consumer
@@ -73,7 +73,7 @@ export const SOURCES = {
 
   sb969: {
     id: 'sb969',
-    label: 'SB 969 (2018) — Automatic garage door openers: backup batteries',
+    label: 'SB 969 (2018), Automatic garage door openers: backup batteries',
     publisher: 'California Legislature',
     url: 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180SB969',
     // Added Health and Safety Code section 19892, operative July 1, 2019.
@@ -85,7 +85,7 @@ export const SOURCES = {
 
   cslb: {
     id: 'cslb',
-    label: 'Check a license — Contractors State License Board',
+    label: 'Check a license: Contractors State License Board',
     publisher: 'State of California',
     url: 'https://www.cslb.ca.gov/onlineservices/checklicenseII/checklicense.aspx',
     note: 'The register every California license badge on this site is matched against. Classification C-61/D-28 covers garage doors and operators.',
@@ -94,7 +94,7 @@ export const SOURCES = {
 
   dbpr: {
     id: 'dbpr',
-    label: 'Licensee search — Department of Business and Professional Regulation',
+    label: 'Licensee search: Department of Business and Professional Regulation',
     publisher: 'State of Florida',
     url: 'https://www.myfloridalicense.com/wl11.asp',
     note: 'Florida licenses garage door installation as a specialty contractor category.',
@@ -103,7 +103,7 @@ export const SOURCES = {
 
   azroc: {
     id: 'azroc',
-    label: 'Contractor search — Registrar of Contractors',
+    label: 'Contractor search: Registrar of Contractors',
     publisher: 'State of Arizona',
     url: 'https://roc.az.gov/contractor-search',
     // Was "Arizona classification ROC-283 covers garage doors, gates and
@@ -117,7 +117,7 @@ export const SOURCES = {
 
   dasma102: {
     id: 'dasma102',
-    label: 'ANSI/DASMA 102-2004, clause 6.1 — Specifications for Sectional Doors',
+    label: 'ANSI/DASMA 102-2004, clause 6.1: Specifications for Sectional Doors',
     publisher: 'Door & Access Systems Manufacturers Association International, approved as an American National Standard',
     url: 'https://law.resource.org/pub/us/cfr/regulations.gov.docket.15/dasma.102.2004.pdf',
     // Where the 10,000-cycle figure actually comes from. Note it is a
@@ -137,7 +137,7 @@ export const SOURCES = {
 
   dasma190: {
     id: 'dasma190',
-    label: 'DASMA Technical Data Sheet #190 — Factors Affecting Spring Cycle Life',
+    label: 'DASMA Technical Data Sheet #190: Factors Affecting Spring Cycle Life',
     publisher: 'Door & Access Systems Manufacturers Association International',
     url: 'https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/CommercialResidential/TDS190.pdf',
     // Read in full 2026-11-03. See the warning in the header: this sheet sets
@@ -168,10 +168,10 @@ export const SOURCES = {
 
   overture: {
     id: 'overture',
-    label: 'Overture Maps Foundation — Places',
+    label: 'Overture Maps Foundation: Places',
     publisher: 'Overture Maps Foundation',
     url: 'https://docs.overturemaps.org/guides/places/',
-    note: 'The open dataset every business listing on this site is built from. Licensed for redistribution, which is why this site carries no ratings, review counts or opening hours — that data is not in it, and the sources that do hold it forbid republishing.',
+    note: 'The open dataset every business listing on this site is built from. Licensed for redistribution, which is why this site carries no ratings, review counts or opening hours. That data is not in it, and the sources that do hold it forbid republishing.',
     checked: '2026-10-31',
   },
 };
@@ -183,7 +183,7 @@ export const SOURCES = {
 export function sourcesFor(ids = []) {
   return ids.map((id) => {
     const s = SOURCES[id];
-    if (!s) throw new Error(`Unknown source id "${id}" — add it to src/lib/sources.js or fix the reference.`);
+    if (!s) throw new Error(`Unknown source id "${id}": add it to src/lib/sources.js or fix the reference.`);
     return s;
   });
 }
