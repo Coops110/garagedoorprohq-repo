@@ -11,6 +11,17 @@
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
   },
   {
+    "source": "/garage-door-repair/arizona/gilbert/affordable-pet-doors/",
+    "destination": "/garage-door-repair/arizona/gilbert/",
+    "id": "0a051086-88d8-41c6-bd17-786d5d389102",
+    "name": "Affordable Pet Doors",
+    "slug": "affordable-pet-doors",
+    "state": "Arizona",
+    "stateCode": "AZ",
+    "removedOn": "2026-12-05",
+    "reason": "Not a garage door company: it installs pet doors. Removed on Chris's yes, 2026-12-05, after the 2026-11-20 copy rules sweep flagged it."
+  },
+  {
     "source": "/garage-door-repair/arizona/gilbert/american-vision-windows/",
     "destination": "/garage-door-repair/arizona/gilbert/",
     "id": "9c3cda36-7791-48a6-911c-797e9223ac57",
@@ -143,6 +154,17 @@
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
   },
   {
+    "source": "/garage-door-repair/arizona/phoenix/desert-star-pet-doors/",
+    "destination": "/garage-door-repair/arizona/phoenix/",
+    "id": "5c1ee6eb-fa94-4202-b5a0-5499d7c9b751",
+    "name": "Desert Star Pet Doors",
+    "slug": "desert-star-pet-doors",
+    "state": "Arizona",
+    "stateCode": "AZ",
+    "removedOn": "2026-12-05",
+    "reason": "Not a garage door company: it installs pet doors. Its source category \"garage_door_service\" was wrong. Removed on Chris's yes, 2026-12-05, after the 2026-11-20 copy rules sweep flagged it."
+  },
+  {
     "source": "/garage-door-repair/arizona/phoenix/garage-door-experts-team/",
     "destination": "/garage-door-repair/arizona/phoenix/",
     "id": "8064742d-5160-43ea-a9b8-f370ebd0558a",
@@ -163,6 +185,17 @@
     "stateCode": "AZ",
     "removedOn": "2026-10-31",
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
+  },
+  {
+    "source": "/garage-door-repair/arizona/phoenix/pocket-door-frames-by-christner-woodworkers/",
+    "destination": "/garage-door-repair/arizona/phoenix/",
+    "id": "f05c2105-596d-4165-96e5-2fe0a083502b",
+    "name": "Pocket Door Frames by Christner Woodworkers",
+    "slug": "pocket-door-frames-by-christner-woodworkers",
+    "state": "Arizona",
+    "stateCode": "AZ",
+    "removedOn": "2026-12-05",
+    "reason": "Not a garage door company: it makes heavy-duty pocket door frames (woodworking). Removed on Chris's yes, 2026-12-05, after the 2026-11-20 copy rules sweep flagged it."
   },
   {
     "source": "/garage-door-repair/arizona/phoenix/precision-fit-door-and-window-inc/",
