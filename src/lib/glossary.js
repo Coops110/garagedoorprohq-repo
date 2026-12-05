@@ -52,7 +52,7 @@ export const glossary = [
     title: 'Garage Door Spring Cycle Rating Explained',
     term: 'Cycle rating',
     short:
-      'The number of full open-and-close cycles a garage door spring is engineered to survive: 10,000 on a standard spring, 25,000 or more on a high-cycle spring.',
+      'The number of full open-and-close cycles a garage door spring is engineered to survive, typically 10,000 on a standard spring and 25,000 or more on a high-cycle spring.',
     body: [
       'One cycle is one complete open and one complete close. A standard residential spring is rated at 10,000 cycles, which sounds enormous until you divide it by real use: four openings a day is roughly seven years, eight a day is closer to three and a half.',
       'High-cycle springs use thicker wire on a larger diameter to reach 25,000 cycles or more, and add roughly $40–$80 to a fitted pair. On a door used heavily (a household where the garage is the main entrance) that is the clearest value upgrade available.',
@@ -258,7 +258,7 @@ export const glossary = [
     short:
       'The flexible seal along the bottom, sides and top of a garage door that closes the gap between door and opening.',
     body: [
-      'The bottom seal (sometimes called an astragal) is a rubber or vinyl strip in a retainer along the base of the door. It compresses against the floor to keep out water, draughts, leaves and rodents, and it is the part that perishes first because it takes the most abuse.',
+      'The bottom seal, which is sometimes called an astragal, is a rubber or vinyl strip in a retainer along the base of the door. It compresses against the floor to keep out water, draughts, leaves and rodents, and it is the part that perishes first because it takes the most abuse.',
       'Replacing a bottom seal is inexpensive and is genuine homeowner work on most doors: the old strip slides out of the retainer and the new one slides in. Side and top seals are nailed or screwed to the frame.',
       'A door that leaves a visible gap at one end when closed is more often a leveling or limit problem than a seal problem, so check the floor is level before buying a thicker seal.',
       'Replacing a bottom seal is one of the few garage door jobs that is genuinely straightforward. With the door closed, the old strip slides out of the aluminum retainer at the base and a new one slides in, often helped by a little soapy water. Buy by the retainer profile rather than by eye, since the T-shaped and bead-shaped types are not interchangeable. Before buying a thicker seal to close a stubborn gap, check whether the floor is level and whether the door is sitting square, because a gap at one end only is usually a leveling or limit problem wearing a seal-shaped disguise.',
