@@ -318,7 +318,7 @@ def main():
         OUT / 'glossary.png',
         'Glossary',
         'Every garage door term, in plain English',
-        'Torsion springs, cycle ratings, photo-eyes and jackshafts — so you can read the quote.',
+        'Torsion springs, cycle ratings, photo-eyes and jackshafts, so you can read the quote.',
     )
 
     gdir = OUT / 'guides'
