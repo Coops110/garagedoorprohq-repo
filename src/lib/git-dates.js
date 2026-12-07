@@ -35,7 +35,9 @@ export function lastCommitDate(path) {
   if (cache.has(path)) return cache.get(path);
   let date = null;
   try {
-    date = git(`git log -1 --format=%cs -- "${path}"`) || null;
+    // Commits marked [skip-lastmod] (a cosmetic sweep, e.g. punctuation in
+    // comments) do not count as a change to the page.
+    date = git(`git log -1 --format=%cs --invert-grep --fixed-strings --grep="[skip-lastmod]" -- "${path}"`) || null;
   } catch { /* not tracked, or git missing: no date rather than a guess */ }
   cache.set(path, date);
   return date;
