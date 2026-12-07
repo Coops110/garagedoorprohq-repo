@@ -4,15 +4,15 @@
 //
 //  Pairs with the Consent Mode v2 defaults in SEO.astro. Storage starts
 //  denied in UK/EEA/CH, so GA sends cookieless pings until the visitor
-//  accepts — coarse traffic numbers without a cookie, full data after.
+//  accepts: coarse traffic numbers without a cookie, full data after.
 //
 //  Legal properties baked into the markup:
-//   • "Manage settings" is exactly as prominent as "Accept all" — a reject
+//   • "Manage settings" is exactly as prominent as "Accept all": a reject
 //     path buried behind a submenu is a common enforcement finding, so both
 //     buttons share one footprint and differ only in fill.
 //   • The Analytics toggle inside settings defaults OFF. Nothing is
 //     pre-ticked, and scrolling is not treated as consent.
-//   • Consent is withdrawable — the footer button reopens this banner,
+//   • Consent is withdrawable: the footer button reopens this banner,
 //     straight into the settings view, showing whatever was last saved.
 //   • Saving with Analytics off actually deletes the GA cookies rather than
 //     only telling Google to stop using them.
@@ -83,7 +83,7 @@ const active = Boolean(GA_ID);
                   </button>
                 </div>
                 <p class="consent-category-desc">
-                  {/* Was "Optional — off by default". That was only true in the
+                  {/* Was "Optional: off by default". That was only true in the
                       opt-in regions; everywhere else Consent Mode grants
                       analytics until the visitor says otherwise, so the old
                       line told most readers the opposite of what was happening.
@@ -133,7 +133,7 @@ const active = Boolean(GA_ID);
         function toggleIsOn() {
           return toggle.getAttribute('aria-checked') === 'true';
         }
-        // <label for> DOES auto-forward a click to a <button> — button is a
+        // <label for> DOES auto-forward a click to a <button>: button is a
         // labelable element per the HTML spec, unlike a <div>/<span>. An
         // earlier version of this fix added a second listener on the label
         // itself on the assumption that forwarding didn't happen; it does,
@@ -208,7 +208,7 @@ const active = Boolean(GA_ID);
               choice: choice,
               at: new Date().toISOString(),
             }));
-          } catch (e) { /* private mode — the choice applies to this view only */ }
+          } catch (e) { /* private mode: the choice applies to this view only */ }
         }
 
         // Rough client-side region check, used ONLY to decide whether to show
@@ -261,7 +261,7 @@ const active = Boolean(GA_ID);
           banner.hidden = false;
           if (view === 'settings') showSettingsView(); else showMainView();
           // focus() moved INSIDE the rAF callback. Outside it, this function
-          // unhid the banner — invalidating layout — and then immediately asked
+          // unhid the banner: invalidating layout: and then immediately asked
           // the browser where the button was, which forces a synchronous layout
           // flush to answer. Lighthouse measured 51ms of forced reflow here and
           // attributed it to garagedoorprohq.com rather than to a third party,
@@ -270,7 +270,7 @@ const active = Boolean(GA_ID);
           //
           // Inside the callback the browser has already recalculated layout for
           // the frame, so focus() reads a fresh box instead of forcing one. The
-          // behavior is unchanged — focus still lands on the primary control for
+          // behavior is unchanged: focus still lands on the primary control for
           // whichever view just opened, one frame later, which is imperceptible.
           requestAnimationFrame(function () {
             banner.classList.add('is-visible');
@@ -300,7 +300,7 @@ const active = Boolean(GA_ID);
         if (acceptBtn) acceptBtn.addEventListener('click', function () { choose('accepted'); });
         if (saveBtn) saveBtn.addEventListener('click', function () { choose(toggleIsOn() ? 'accepted' : 'declined'); });
 
-        // Mid-session view switches — the banner is already visible here, so
+        // Mid-session view switches: the banner is already visible here, so
         // an immediate focus() carries none of the forced-reflow cost show()
         // works around above; it's only un-hiding a freshly-laid-out banner
         // from scratch that needs the rAF deferral.
@@ -313,14 +313,14 @@ const active = Boolean(GA_ID);
           if (acceptBtn) acceptBtn.focus();
         });
 
-        // Esc dismisses without consenting — same effect as leaving Analytics
+        // Esc dismisses without consenting: same effect as leaving Analytics
         // off for this visit, but deliberately not saved, so we ask again
         // next time.
         banner.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') { apply('declined'); hide(); }
         });
 
-        // Right to withdraw consent — wired to the footer button, straight
+        // Right to withdraw consent: wired to the footer button, straight
         // into the settings view since that button is literally labeled
         // "Cookie settings".
         window.garageDoorProHQOpenConsent = function () { show('settings'); };
@@ -351,7 +351,7 @@ const active = Boolean(GA_ID);
   }
 
   /* Each view (main prompt, settings panel) owns the column/row layout that
-     used to live on .consent-inner directly — only one view is ever visible
+     used to live on .consent-inner directly: only one view is ever visible
      at a time, so .consent-inner itself stays a plain wrapper. */
   .consent-view { display: flex; flex-direction: column; gap: 0.9rem; }
   .consent-view[hidden] { display: none; }
@@ -369,7 +369,7 @@ const active = Boolean(GA_ID);
   .consent-copy a:hover { color: var(--amber); }
 
   /* The two categories inside the settings panel. Essential shows a fixed
-     "Always on" label instead of a control — there is nothing to toggle,
+     "Always on" label instead of a control: there is nothing to toggle,
      and a disabled-looking switch reads as broken rather than locked. */
   .consent-categories { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.6rem; }
   .consent-category {
@@ -388,7 +388,7 @@ const active = Boolean(GA_ID);
     color: rgba(255, 255, 255, 0.7); max-width: 62ch;
   }
 
-  /* A real button with role="switch", not a checkbox — this repo's inputs
+  /* A real button with role="switch", not a checkbox: this repo's inputs
      don't carry a switch style, and a native checkbox reads as "tick a box
      to allow a form field" rather than "flip analytics on," which is the
      wrong mental model for a consent control. */
@@ -409,7 +409,7 @@ const active = Boolean(GA_ID);
   }
   .consent-switch:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
-  /* Identical footprint on both buttons in a given view — the reject-capable
+  /* Identical footprint on both buttons in a given view: the reject-capable
      path (Manage settings, or Save with Analytics left off) must be no
      harder to reach or to read than the accept path. Only the fill differs. */
   .consent-actions { display: flex; gap: 0.5rem; }

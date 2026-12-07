@@ -4,7 +4,7 @@ import { SITE } from './site.js';
 //  TITLE AND DESCRIPTION BUDGETS
 //
 //  BUILD-PLAN requires titles ≤60 characters and descriptions ≤155. Those are
-//  limits on the FINAL RENDERED TAG, not on the string a template passes in —
+//  limits on the FINAL RENDERED TAG, not on the string a template passes in:
 //  SEO.astro appends " | GarageDoorProHQ" to any title that does not already
 //  contain the site name, so a comfortable 50-character template title becomes
 //  a 65-character <title> in the output.
@@ -43,7 +43,7 @@ export function clamp(str, max) {
  *
  * Every return path is brand-inclusive, and that is load-bearing rather than
  * stylistic. SEO.astro appends " | GarageDoorProHQ" to any title that does not
- * already contain the site name — so returning a "complete but brand-less"
+ * already contain the site name: so returning a "complete but brand-less"
  * 49-character title does not save 15 characters, it produces a 64-character
  * <title>. That is exactly the bug this helper existed to prevent, and it
  * shipped once before check-seo.py caught it in the built HTML.
@@ -68,7 +68,7 @@ export function fitTitle(...candidates) {
 
 /**
  * Compose a meta description within DESC_MAX, preferring one that also clears
- * DESC_MIN — a 40-character description wastes the slot even though it is
+ * DESC_MIN: a 40-character description wastes the slot even though it is
  * technically valid.
  */
 export function fitDescription(...candidates) {

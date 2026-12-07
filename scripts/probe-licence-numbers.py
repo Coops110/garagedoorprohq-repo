@@ -3,7 +3,7 @@
 #
 #  WHY THIS EXISTS. match-licences.py joins Overture listings to the state
 #  register BY NAME, and on 2026-10-31 that produced 28 badges from 445
-#  listings in licensing states — 375 of the 417 failures never matched a
+#  listings in licensing states: 375 of the 417 failures never matched a
 #  name at all. The cause is structural, not a bug: Overture stores TRADING
 #  names ("Mighty Garage Door Repair") and CSLB stores LEGAL ENTITY names
 #  ("ALMIGHTY GARAGE DOORS"). Loosening the name match to bridge that is
@@ -22,7 +22,7 @@
 #  enters into it.
 #
 #  THE GUARD THAT MATTERS. A business can display a number that is not its
-#  own — a franchisee quoting head office, a lead-gen page quoting someone
+#  own: a franchisee quoting head office, a lead-gen page quoting someone
 #  else's, or simple error. So a hit is only a CANDIDATE, and is reported
 #  with whether the register record's city and ZIP agree with the listing.
 #  Same principle as the existing matcher: corroboration or no badge.
@@ -33,7 +33,7 @@
 #
 #  POLITE BY DEFAULT. One request per site, sequential, real timeout, normal
 #  user agent, and --limit so a run can be sized. It reads the public
-#  homepage a contractor is legally obliged to publish this number on — it
+#  homepage a contractor is legally obliged to publish this number on: it
 #  does not defeat any protection, and a site that refuses is simply skipped.
 #
 #  Usage: python scripts/probe-licence-numbers.py [--limit=25] [--state=CA]
@@ -64,7 +64,7 @@ TIMEOUT = int(arg('timeout', '8'))
 PAUSE = float(arg('pause', '0.25'))
 
 # CSLB numbers are 6-8 digits. Anchored to a licence word so a phone number,
-# ZIP or year cannot be mistaken for one — a bare \d{6,8} on a contractor's
+# ZIP or year cannot be mistaken for one: a bare \d{6,8} on a contractor's
 # page matches all sorts of things.
 LIC_PATTERNS = [
     re.compile(r'(?:cslb|contractor[\'s]*\s+licen[cs]e|licen[cs]e|lic\.?|lic#)'
@@ -92,7 +92,7 @@ def fetch(url, timeout=None):
 #  willing to claim.
 #
 #  Everything below is a SELF-DECLARED claim by the business, and must be
-#  presented as one — the same footing as the existing 24/7 flag, whose
+#  presented as one: the same footing as the existing 24/7 flag, whose
 #  wording already lives in CLAIMS.hoursMeaning: "that claim comes from the
 #  contractor's own website. It is not verified." A brand logo on a page is
 #  evidence they say they fit Genie openers, not evidence that they do.
@@ -167,7 +167,7 @@ def main():
         if f.exists():
             register += json.load(open(f, encoding='utf-8'))
     if not register:
-        sys.exit(f'  no register data in {reg_dir} — run fetch-licences.py first')
+        sys.exit(f'  no register data in {reg_dir}: run fetch-licences.py first')
     by_number = {}
     for r in register:
         n = re.sub(r'\D', '', str(r.get('licence') or ''))
@@ -221,7 +221,7 @@ def main():
             print(f'  {i:>3}. {b["name"][:34]:<36} no licence number on the page')
         elif not matched:
             notinreg += 1
-            print(f'  {i:>3}. {b["name"][:34]:<36} states {nums[:2]} — not in the register')
+            print(f'  {i:>3}. {b["name"][:34]:<36} states {nums[:2]}: not in the register')
         else:
             hit += 1
             num = matched[0]

@@ -2,7 +2,7 @@
 // legend.
 //
 // This lives in lib/ rather than inside CostMap.astro because an Astro
-// component cannot return data to the page that renders it — and the drawing
+// component cannot return data to the page that renders it: and the drawing
 // and the legend must be generated from ONE list or they will drift out of
 // step, which is the exact failure this site avoids everywhere else by reading
 // figures from the guide that owns them.

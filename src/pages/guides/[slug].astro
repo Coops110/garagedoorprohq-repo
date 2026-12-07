@@ -30,8 +30,8 @@ import RollingCode from '../../components/diagrams/RollingCode.astro';
 // Name -> component. Referenced by `diagram` on a guide section and by
 // `heroDiagram` at guide level; the words come from src/lib/diagrams.js.
 // This map must carry EVERY component named in src/lib/diagrams.js. It used to
-// hold six of the eleven, and the five missing ones — the same five the
-// glossary template had always imported — rendered as nothing on a guide. The
+// hold six of the eleven, and the five missing ones: the same five the
+// glossary template had always imported: rendered as nothing on a guide. The
 // guard below turns that into a build failure; see the note there.
 const DIAGRAMS = {
   TorsionSystem, SpringTypes, PhotoEye, BalanceTest, OpenerTypes, CostMap,
@@ -47,7 +47,7 @@ const g = getGuide(slug);
 
 // Fail loudly on a diagram that cannot render. Both render sites below are
 // guarded by `{Svg && ...}`, so a name missing from DIAGRAMS produced no
-// figure, no warning and no build error — the page just quietly had less on it
+// figure, no warning and no build error: the page just quietly had less on it
 // than the author wrote, and check-seo still passed because the SVGs that DID
 // render were all fine. Three guides shipped with two missing section diagrams
 // each before this existed. A wrong diagram is visible; an absent one is not.
@@ -95,7 +95,7 @@ const related = (g.related || []).map(getGuide).filter(Boolean);
 const guideSources = sourcesFor(g.sources || []);
 const terms = getTerms(g.glossary || []);
 
-// Every guide links out to the directory — real depth rather than a dead-end
+// Every guide links out to the directory: real depth rather than a dead-end
 // article. WHERE it links from is the part that matters: see the note in
 // FindAPro.astro. A guide with a cost table gets the block under the table,
 // at the moment the reader's question turns from "what does this cost" into
@@ -139,7 +139,7 @@ const modified = new Date(g.dateModified || g.datePublished)
 
     <article class="prose">
       {/* Was `g.pillar ? 'Cost guide' : 'Guide'`, which labelled the hiring
-          CHECKLIST a cost guide because it happens to be a pillar — the
+          CHECKLIST a cost guide because it happens to be a pillar: the
           2026-11-02 audit's finding, and it cost the licence-checker persona
           clarity on the page built for them. Deriving it from `costTable`
           instead would have labelled the torsion comparison a cost guide

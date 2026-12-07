@@ -1,5 +1,5 @@
 # Files not to upload when deploying. Vercel builds the site itself, so
-# shipping the built output is pure waste — and it is not harmless waste: each
+# shipping the built output is pure waste: and it is not harmless waste: each
 # `vercel --prod` was uploading the ~976 files in dist/, which burned through the
 # free tier's 5000-file-per-day upload allowance in about ten deploys and then
 # refused to deploy at all for 24 hours.
@@ -14,7 +14,7 @@ dist/
 node_modules/
 .astro/
 
-# Pipeline working directory — regenerable, and pilot-raw.json alone is ~2MB.
+# Pipeline working directory: regenerable, and pilot-raw.json alone is ~2MB.
 data-work/
 
 # Python tooling that only ever runs locally. The build needs the two .mjs

@@ -7,8 +7,8 @@
 #
 # ── THE PART THAT WOULD OTHERWISE SHIP BROKEN ──
 #
-# Every drawing colours itself with CSS custom properties — var(--signal),
-# var(--ink), var(--paper) and so on — which resolve against :root in
+# Every drawing colours itself with CSS custom properties: var(--signal),
+# var(--ink), var(--paper) and so on: which resolve against :root in
 # global.css. That works perfectly on our pages and fails completely in a file
 # somebody downloads: with no :root to inherit from, an SVG renderer falls back
 # to black fills, and the whole point of the release is a drawing that is
@@ -44,7 +44,7 @@ CSS = Path('src/styles/global.css')
 OUT = Path('public/diagrams')
 
 if not SRC.exists():
-    sys.exit(f'  {SRC} not found — run `npm run build` first. This reads rendered '
+    sys.exit(f'  {SRC} not found: run `npm run build` first. This reads rendered '
              'output, not source.')
 
 html = io.open(SRC, encoding='utf-8').read()
@@ -53,7 +53,7 @@ css = io.open(CSS, encoding='utf-8').read()
 # The :root block is the only palette; see the header.
 root = re.search(r':root\s*\{(.*?)\}', css, re.S)
 if not root:
-    sys.exit(f'  no :root block in {CSS} — cannot resolve the diagram colours.')
+    sys.exit(f'  no :root block in {CSS}: cannot resolve the diagram colours.')
 PALETTE = dict(re.findall(r'--([a-z0-9-]+)\s*:\s*([^;]+);', root.group(1)))
 
 VAR = re.compile(r'var\(\s*--([a-z0-9-]+)\s*\)')
@@ -87,7 +87,7 @@ for name, body in sections:
 
     # The page declares how many panels it expects via its download links. If
     # that disagrees with the drawing, the page is offering a URL nobody will
-    # ever write — which is exactly what happened first time round: BalanceTest
+    # ever write: which is exactly what happened first time round: BalanceTest
     # renders one <svg> inside a .map() and produces three, while the page
     # linked a single unsuffixed file. Caught here rather than as a 404.
     offered = set(HREF.findall(body))
@@ -133,7 +133,7 @@ if leftover:
     print('  ! these files are in public/diagrams/ but the page no longer offers them:')
     for n in leftover:
         print(f'      {n}')
-    print('    Delete them by hand if a diagram was withdrawn — this script will not,')
+    print('    Delete them by hand if a diagram was withdrawn: this script will not,')
     print('    because a URL somebody has already embedded should not vanish silently.')
 
 print('\n  Next: npm run build  (copies these into dist/), then check-links.py')

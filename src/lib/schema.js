@@ -21,7 +21,7 @@ export function organizationSchema() {
     '@id': ORG_ID,
     '@type': 'Organization',
     // SITE.name, not SITE.legalName. The audit found the publisher named two
-    // different things in the same markup — "GarageDoorProHQ Garage Door
+    // different things in the same markup: "GarageDoorProHQ Garage Door
     // Directory" on the Organization against "GarageDoorProHQ" on Articles.
     // One name everywhere; legalName carries the longer form, which is what
     // that property is for.
@@ -89,7 +89,7 @@ export function breadcrumbSchema(items) {
 // aggregateRating is also a structured-data spam violation, not merely
 // inaccurate.
 //
-// No `openingHoursSpecification` either, for the same reason — and a wrong
+// No `openingHoursSpecification` either, for the same reason: and a wrong
 // one sends someone to a voicemail at 2am.
 export function businessSchema(b, url) {
   const schema = {
@@ -102,7 +102,7 @@ export function businessSchema(b, url) {
   // `url` is the BUSINESS's own site, not this directory page. It pointed
   // here for all 419 listings that have a website, which told every consumer
   // that garagedoorprohq.com/.../acme-doors/ is Acme Doors' official URL. It
-  // is not — it is a page ABOUT them, which is what the WebPage wrapper at
+  // is not: it is a page ABOUT them, which is what the WebPage wrapper at
   // the bottom of this function now says. Omitted entirely when a business
   // has no site of its own, rather than falling back to ours.
   if (b.website) schema.url = b.website;
@@ -174,7 +174,7 @@ export function itemListSchema(items, urlFn) {
   };
 }
 
-// Strips tags for schema.org text fields — FAQ answers may carry live links
+// Strips tags for schema.org text fields: FAQ answers may carry live links
 // for display, but structured data must be plain text.
 function stripHtml(str) {
   return String(str).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -203,7 +203,7 @@ export function articleSchema({ title, description, url, datePublished, dateModi
     url: abs(url),
     // mainEntityOfPage ties the Article to the page it is ON, rather than
     // leaving a free-floating Article node that could be read as syndicated
-    // from somewhere else. Both were missing — the 2026-10-31 audit's Schema
+    // from somewhere else. Both were missing: the 2026-10-31 audit's Schema
     // finding.
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(url) },
     // The guide's own OG image. Google's Article documentation treats image as

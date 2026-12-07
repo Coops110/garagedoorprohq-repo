@@ -14,7 +14,7 @@
 # have not established that. So the bar here is deliberately higher than
 # "probably the same company".
 #
-# There is NO shared identifier between Overture and a state register — no
+# There is NO shared identifier between Overture and a state register: no
 # common id, no shared key. Matching is therefore on name, which is exactly the
 # operation LESSONS-LEARNED warns about: on AirProHQ, name-only matching put a
 # Lubbock-licensed firm in Wharton and an Austin one in Haltom City, and Texas
@@ -34,7 +34,7 @@
 #      A general B licence in California is not a C-61/D-28.
 #   5. A CONTRADICTED STRONGER SIGNAL BEATS AN AGREEING WEAKER ONE. If both
 #      sides carry a phone number and the numbers differ, that is evidence
-#      against the match — it does not fall through to matching on city.
+#      against the match: it does not fall through to matching on city.
 #   6. ONE LICENCE, ONE LISTING. A licence number may badge at most one
 #      business. Where two listings claim the same licence, it is kept only for
 #      the single phone-corroborated claimant, and otherwise dropped entirely.
@@ -42,13 +42,13 @@
 # Everything rejected is written out with its reason, so a human can see what was
 # thrown away and why rather than trusting a single summary number.
 #
-# READS  data-work/licences/*.json   (normalised registers — see fetch-licences.py)
+# READS  data-work/licences/*.json   (normalised registers: see fetch-licences.py)
 #        src/data/businesses.json    (read only)
 # WRITES data-work/licence-matches.json
 #        data-work/licence-rejected.csv
 #
 # It does NOT write src/data/. stage-listings.py is the only writer there, which
-# is the pipeline rule in CLAUDE.md — a script that reads and writes the same
+# is the pipeline rule in CLAUDE.md: a script that reads and writes the same
 # file left a stale address behind on AirProHQ and made a fix look ineffective.
 #
 #   python scripts/match-licences.py
@@ -131,7 +131,7 @@ def norm(name):
 
     Note that 'garage', 'door' and 'doors' are stripped as noise. On a site where
     every business is a garage door company those words carry no distinguishing
-    information — leaving them in makes "A1 Garage Door" and "A1 Garage Doors
+    information: leaving them in makes "A1 Garage Door" and "A1 Garage Doors
     Inc" look different while making "Precision Garage Door" and "Premier Garage
     Door" look more similar than they are.
     """
@@ -235,7 +235,7 @@ def match(businesses, index):
                 # stronger signal outranks an agreeing weaker one. Ordering it
                 # after the ZIP check still badged "Mesa Garage Door Services"
                 # from "MESA GARAGE DOORS" on a shared ZIP while the two phone
-                # numbers had nothing in common — which is how the first version
+                # numbers had nothing in common: which is how the first version
                 # of this fix passed the real data and failed its own test.
                 conflicting.append(r)
             elif b_zip and r_zip and b_zip == r_zip:
@@ -263,7 +263,7 @@ def match(businesses, index):
         # ── guard 2: unambiguous ──
         numbers = {str(r.get('licence')).strip() for r in corroborated}
         if len(numbers) > 1:
-            reject(b, 'several licences match — cannot tell which firm', ', '.join(sorted(numbers)))
+            reject(b, 'several licences match: cannot tell which firm', ', '.join(sorted(numbers)))
             continue
 
         rank = {'phone': 0, 'ZIP': 1, 'city': 2}
@@ -283,7 +283,7 @@ def match(businesses, index):
     # ── guard 5: a licence number may badge at most one business ──
     # Licence #1015910 was assigned to two different Overture listings, both
     # named "Garage Door Hero" in Anaheim with different phone numbers. Whatever
-    # the explanation — a duplicate, a franchise, two firms — at least one of the
+    # the explanation: a duplicate, a franchise, two firms: at least one of the
     # two badges is wrong, and we cannot tell which. Keep it only where exactly
     # one claimant is corroborated by phone; otherwise drop them all.
     from collections import defaultdict
@@ -312,7 +312,7 @@ def match(businesses, index):
 # ── self-test ────────────────────────────────────────────────
 # Runs the real matcher over a fixture built to trip each guard. This exists
 # because the guards are the whole value of the script and a silent regression
-# in one of them ships a false badge — the single worst output this site can
+# in one of them ships a false badge: the single worst output this site can
 # produce.
 def self_test():
     registers = [
@@ -320,15 +320,15 @@ def self_test():
         {'state': 'CA', 'licence': '111111', 'name': 'Anselmo Garage Doors Inc', 'city': 'Anaheim',
          'zip': '92805', 'phone': '(714) 555 0101', 'status': 'CLEAR',
          'classification': ' D21 | D28', 'expires': '01/31/2028'},
-        # same name in a different city, but the phone number agrees — phone
+        # same name in a different city, but the phone number agrees: phone
         # should win over the city mismatch rather than being thrown out.
         {'state': 'CA', 'licence': '777777', 'name': 'Harbor Garage Doors', 'city': 'Wilmington',
          'zip': '90744', 'phone': '(310) 555 0199', 'status': 'CLEAR',
          'classification': ' D28', 'expires': '06/30/2028'},
-        # right name, wrong city — the Lubbock/Wharton case
+        # right name, wrong city: the Lubbock/Wharton case
         {'state': 'CA', 'licence': '222222', 'name': 'Beacon Garage Door', 'city': 'Fresno',
          'zip': '93701', 'status': 'ACTIVE', 'classification': 'C-61/D-28', 'expires': '2028-01-31'},
-        # two firms share a name in the same city — the Mendoza case
+        # two firms share a name in the same city: the Mendoza case
         {'state': 'CA', 'licence': '333333', 'name': 'Mendoza Garage Doors', 'city': 'Glendale',
          'zip': '91205', 'status': 'ACTIVE', 'classification': 'C-61/D-28', 'expires': '2028-01-31'},
         {'state': 'CA', 'licence': '444444', 'name': 'Mendoza Garage Door Co', 'city': 'Glendale',
@@ -336,7 +336,7 @@ def self_test():
         # expired
         {'state': 'CA', 'licence': '555555', 'name': 'Corona Garage Doors', 'city': 'Corona',
          'zip': '92879', 'status': 'EXPIRED', 'classification': 'C-61/D-28', 'expires': '2019-01-31'},
-        # active but the wrong classification — a general builder, not D-28
+        # active but the wrong classification: a general builder, not D-28
         {'state': 'CA', 'licence': '666666', 'name': 'Delta Garage Doors', 'city': 'Downey',
          'zip': '90241', 'status': 'ACTIVE', 'classification': 'B - General Building', 'expires': '2028-01-31'},
         # guard 5: same city, but the phones actively disagree. This is the real
@@ -345,14 +345,14 @@ def self_test():
          'zip': '92805', 'phone': '(800) 951 7700', 'status': 'CLEAR',
          'classification': ' D28', 'expires': '12/31/2028'},
         # guard 6, case one: two listings both legitimately corroborate this
-        # licence — one by phone, one by ZIP. The phone-corroborated one wins.
+        # licence: one by phone, one by ZIP. The phone-corroborated one wins.
         # (The real case was licence 1015910 badging two "Garage Door Hero"
         # listings in Anaheim.)
         {'state': 'CA', 'licence': 'AAAAAA', 'name': 'Twin Garage Doors', 'city': 'Irvine',
          'zip': '92602', 'phone': '(949) 555 0111', 'status': 'CLEAR',
          'classification': ' D28', 'expires': '12/31/2028'},
         # guard 6, case two: two claimants, neither corroborated by phone, so
-        # there is no basis to choose — both must lose the badge.
+        # there is no basis to choose: both must lose the badge.
         {'state': 'CA', 'licence': 'BBBBBB', 'name': 'Pair Garage Doors', 'city': 'Tustin',
          'zip': '92780', 'phone': '', 'status': 'CLEAR',
          'classification': ' D28', 'expires': '12/31/2028'},
@@ -381,7 +381,7 @@ def self_test():
         {'id': 'q', 'name': 'Pair Garage Doors', 'city': 'Tustin', 'postalCode': '92780',
          'phone': '', 'stateCode': 'CA'},
         # Texas does not license the trade, so this must be ignored entirely
-        # rather than rejected — a rejection would imply we looked and failed.
+        # rather than rejected: a rejection would imply we looked and failed.
         {'id': 'g', 'name': 'Anselmo Garage Doors', 'city': 'Houston', 'postalCode': '77002', 'stateCode': 'TX'},
     ]
 
@@ -431,7 +431,7 @@ def main():
         sys.exit(self_test())
 
     if not BUSINESSES.exists():
-        sys.exit(f'  {BUSINESSES} not found — run scripts/stage-listings.py first')
+        sys.exit(f'  {BUSINESSES} not found: run scripts/stage-listings.py first')
     registers = load_registers()
     if not registers:
         sys.exit(
@@ -461,7 +461,7 @@ def main():
             print(f'  REFUSED: {st} cannot be badged from the register.')
             print(f'    {why}.')
             print(f'    {n_biz} listing(s) and {n_rows} register record(s) skipped.')
-            print('    Not a data problem and not a bug — see UNSUPPORTED_CLASS_STATES.')
+            print('    Not a data problem and not a bug: see UNSUPPORTED_CLASS_STATES.')
             print(f'    DECIDED 2026-11-03: {st} is never badged. This is the finished')
             print('    state, not a gap waiting on a decision.')
 

@@ -4,7 +4,7 @@
 // repair-cost pillar, the spring guide and four glossary terms all point at,
 // because every expensive failure on this site happens somewhere on it.
 //
-// Flat fills only, no gradients or patterns — those need document-unique ids,
+// Flat fills only, no gradients or patterns: those need document-unique ids,
 // and a diagram reused on the same page as another would collide.
 const { id = 'dg-torsion' } = Astro.props;
 const titleId = `${id}-title`;
@@ -34,7 +34,7 @@ const descId = `${id}-desc`;
   <!-- Header wall above the opening. Deliberately unlabeled: a text label here
        rendered at about 7px on a phone AND collided with callouts 1 and 3.
        Anything worth naming goes in the HTML legend, which is the entire point
-       of the callout system — see the note in Figure.astro. -->
+       of the callout system: see the note in Figure.astro. -->
   <rect x="40" y="30" width="560" height="56" fill="#EFEDE6" stroke="var(--line)" stroke-width="2" />
 
   <!-- torsion shaft -->

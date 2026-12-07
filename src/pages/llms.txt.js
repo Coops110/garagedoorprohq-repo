@@ -4,14 +4,14 @@ import { glossary } from '../lib/glossary.js';
 import { getAllCities, getAllStates } from '../lib/data.js';
 import { LICENCE_STATES } from '../lib/licensing.js';
 
-// llms.txt — an emerging convention (llmstxt.org) giving AI assistants a
+// llms.txt: an emerging convention (llmstxt.org) giving AI assistants a
 // plain-text map of a site's substantive content instead of making them infer
 // it from navigation.
 //
 // Generated from the SAME sources as sitemap.xml (src/data, src/lib/guides.js,
 // src/lib/glossary.js), so the two cannot drift. The "Notes for assistants"
 // section states plainly what a license badge does and does not mean and why
-// there are no ratings — an assistant summarising this site otherwise has to
+// there are no ratings: an assistant summarising this site otherwise has to
 // guess, and the guess will be that a directory has ratings.
 export const prerender = true;
 

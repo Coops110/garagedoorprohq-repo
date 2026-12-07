@@ -28,7 +28,7 @@ const { id = 'dg-layers' } = Astro.props;
   <rect x="176" y="58" width="180" height="150" fill="#EDE7D6" />
   <rect x="356" y="58" width="26" height="150" fill="var(--ink-soft)" />
 
-  {/* foam texture in the core — sparse circles, not a pattern fill, because a
+  {/* foam texture in the core: sparse circles, not a pattern fill, because a
       <pattern> needs a document-unique id and these diagrams get reused. */}
   {Array.from({ length: 7 }, (_, r) =>
     Array.from({ length: 6 }, (_, c) => (

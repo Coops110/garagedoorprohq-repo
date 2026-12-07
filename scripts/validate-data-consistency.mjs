@@ -100,7 +100,7 @@ const hostOf = (b) => {
   return w ? w.split('//').pop().split('/')[0].replace(/^www\./, '') : '';
 };
 
-// SIGNAL 1 — a name that is a bare trade phrase and nothing else.
+// SIGNAL 1: a name that is a bare trade phrase and nothing else.
 // "best rated garage door repair" is a search query, not a business name.
 //
 // The city is deliberately NOT stripped here, unlike signal 2. A first
@@ -126,7 +126,7 @@ if (bareNamed.length) {
   ok(`no unreviewed bare trade-phrase listing names`);
 }
 
-// SIGNAL 2 — name diversity across one website host.
+// SIGNAL 2: name diversity across one website host.
 const NOISE = /\b(garage|door|doors|repair|service|services|of|the|and|inc|llc|co)\b/gi;
 const stemOf = (b) =>
   b.name.toLowerCase().replace(new RegExp(b.city, 'ig'), '').replace(NOISE, '').replace(/[^a-z]/g, '');
@@ -158,7 +158,7 @@ const diverse = [...byHost.entries()].filter(([host, list]) => {
 if (diverse.length) {
   const [host, list] = diverse[0];
   const stems = new Set(list.map(stemOf).filter(Boolean));
-  fail(`${diverse.length} unreviewed website host(s) carry many business identities — the lead-gen pattern. e.g. ${host}: ${list.length} listings under ${stems.size} distinct name-stems. Verify the site, then quarantine the listings or add the host to KNOWN_CHAINS in this file.`);
+  fail(`${diverse.length} unreviewed website host(s) carry many business identities: the lead-gen pattern. e.g. ${host}: ${list.length} listings under ${stems.size} distinct name-stems. Verify the site, then quarantine the listings or add the host to KNOWN_CHAINS in this file.`);
 } else {
   ok(`no unreviewed many-identities-one-host clusters`);
 }
@@ -188,9 +188,9 @@ for (const [key, rules] of [['headers', vercelCfg.headers], ['redirects', vercel
     if (!src.startsWith('/')) { badSources.push(`${key}: "${src}" does not start with /`); continue; }
     for (const m of src.matchAll(UNNAMED_GROUP)) {
       // `(.*)` is the one unnamed group Vercel accepts. Anything else in an
-      // unnamed group — an alternation especially — is rejected.
+      // unnamed group: an alternation especially: is rejected.
       if (m[2] !== '.*') {
-        badSources.push(`${key}: "${src}" has unnamed group "(${m[2]})" — use a named parameter, e.g. /:file(${m[2]})`);
+        badSources.push(`${key}: "${src}" has unnamed group "(${m[2]})": use a named parameter, e.g. /:file(${m[2]})`);
       }
     }
   }
@@ -198,7 +198,7 @@ for (const [key, rules] of [['headers', vercelCfg.headers], ['redirects', vercel
 // Second guard, same file, same day, same lesson: a redirect source that does
 // not end in a slash on a trailingSlash: true site never fires. Vercel
 // normalises the slash BEFORE evaluating redirects, so /foo is 308'd to /foo/
-// and then matched against a table that only holds /foo — nothing matches and
+// and then matched against a table that only holds /foo: nothing matches and
 // it 404s. All 772 redirects were dead this way from the day the table was
 // generated, and a 404 is indistinguishable from a page that was simply never
 // there, so nothing flagged it.
@@ -210,14 +210,14 @@ if (vercelCfg.trailingSlash === true) {
     (r) => !r.source.endsWith('/') && !r.has?.some((h) => h.type === 'host')
   );
   if (unslashed.length) {
-    fail(`${unslashed.length} redirect source(s) do not end in "/" while vercel.json sets trailingSlash: true — these can never match, because the slash is normalised on before redirects are evaluated. They will 404 silently:\n      ${unslashed.slice(0, 4).map((r) => `${r.source} -> ${r.destination}`).join('\n      ')}`);
+    fail(`${unslashed.length} redirect source(s) do not end in "/" while vercel.json sets trailingSlash: true: these can never match, because the slash is normalised on before redirects are evaluated. They will 404 silently:\n      ${unslashed.slice(0, 4).map((r) => `${r.source} -> ${r.destination}`).join('\n      ')}`);
   } else {
     ok(`every path redirect source ends in "/" , matching trailingSlash: true`);
   }
 }
 
 if (badSources.length) {
-  fail(`${badSources.length} invalid vercel.json route pattern(s) — Vercel will reject the deployment with no build and no error in \`vercel ls\`:\n      ${badSources.slice(0, 4).join('\n      ')}`);
+  fail(`${badSources.length} invalid vercel.json route pattern(s): Vercel will reject the deployment with no build and no error in \`vercel ls\`:\n      ${badSources.slice(0, 4).join('\n      ')}`);
 } else {
   ok(`all ${(vercelCfg.headers || []).length + (vercelCfg.redirects || []).length} vercel.json route patterns are valid`);
 }
@@ -226,7 +226,7 @@ if (badSources.length) {
 //
 // The audit found "✓ State license verified" live on a CSLB record that
 // expired on 10/31/2026. The badge now tests the expiry date, so the site
-// can no longer show that claim — but the badge only re-evaluates on a
+// can no longer show that claim: but the badge only re-evaluates on a
 // build, and the data only improves when someone re-checks the register.
 // So this reports rather than asserts:
 //

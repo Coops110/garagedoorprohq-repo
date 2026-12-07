@@ -5,7 +5,7 @@ import { getAllBusinesses, getAllCities } from '../lib/data.js';
 import { guides } from '../lib/guides.js';
 import { glossary } from '../lib/glossary.js';
 
-// noindex: this page has no unique content of its own — it renders a query
+// noindex: this page has no unique content of its own: it renders a query
 // over content that is already indexed at its own URLs. Indexing it would
 // create near-duplicate result pages for every query string.
 //
@@ -115,7 +115,7 @@ const index = [
 
   input?.addEventListener('input', () => render(input.value));
 
-  // Honour ?q= so the SearchAction in the WebSite schema actually works —
+  // Honour ?q= so the SearchAction in the WebSite schema actually works:
   // a urlTemplate pointing at a page that ignores the parameter is a broken
   // promise to anything that follows it.
   const initial = new URLSearchParams(location.search).get('q');

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  STATE LICENSING — the site's one real differentiator, and the one
+//  STATE LICENSING: the site's one real differentiator, and the one
 //  place where over-claiming would be a false representation.
 //
 //  THREE STATES HAVE A REGISTER WE CAN CHECK A NUMBER AGAINST. TWO OF THEM
@@ -54,7 +54,7 @@ export const LICENCE_STATES = {
     state: 'California',
     authority: 'California Contractors State License Board (CSLB)',
     authorityShort: 'CSLB',
-    article: 'a',    // "a CSLB license" — spoken "see-ess-ell-bee"
+    article: 'a',    // "a CSLB license": spoken "see-ess-ell-bee"
     namesTheTrade: true,
     classification: 'C-61/D-28 Doors, Gates and Activating Devices',
     tradeScope:
@@ -76,7 +76,7 @@ export const LICENCE_STATES = {
     state: 'Florida',
     authority: 'Florida Department of Business and Professional Regulation (DBPR)',
     authorityShort: 'DBPR',
-    article: 'a',    // "a DBPR license" — spoken "dee-bee-pee-arr"
+    article: 'a',    // "a DBPR license": spoken "dee-bee-pee-arr"
     namesTheTrade: true,
     classification: 'Garage Door Installation Specialty Contractor',
     tradeScope:
@@ -97,7 +97,7 @@ export const LICENCE_STATES = {
     state: 'Arizona',
     authority: 'Arizona Registrar of Contractors (ROC)',
     authorityShort: 'AZ ROC',
-    article: 'an',   // "an AZ ROC license" — spoken "ay-zee rock"
+    article: 'an',   // "an AZ ROC license": spoken "ay-zee rock"
     // The odd one out. See the header: there is no garage-door
     // classification in Arizona, so this is null rather than a plausible
     // code, and every template must handle null rather than print it.
@@ -137,7 +137,7 @@ export function licensesTrade(stateCode) {
 
 // What a page should tell a visitor in a state with no trade license. This
 // is the honest version of the "no badge here" story, and it is genuinely
-// actionable — insurance is checkable everywhere.
+// actionable: insurance is checkable everywhere.
 export function noLicenceGuidance(stateName) {
   return [
     `${stateName} does not license garage door installation as a separate trade. Depending on the job, the work may fall under a general contractor license, a city or county registration, or no license requirement at all, so there is no state register for us to check a garage door license number against, and no listing on this site shows a verified license badge in ${stateName}.`,
@@ -150,7 +150,7 @@ export function noLicenceGuidance(stateName) {
 //  The 2026-11-02 audit found "✓ State license verified" still showing on
 //  a CSLB record that had expired on 10/31/2026, because the badge only
 //  ever tested that a licence number existed. The register data we hold
-//  includes the expiry date, so the badge can test it — and must, since
+//  includes the expiry date, so the badge can test it: and must, since
 //  the Rules line is "a missing badge is better than a false one" and an
 //  expired licence is the single most likely way for the badge to become
 //  false without anyone touching the data.
@@ -173,7 +173,7 @@ export function parseLicenceExpiry(value) {
 }
 
 // True only when we can still stand behind the badge. A licence with no
-// recorded expiry keeps its badge — nothing in the data says it lapsed —
+// recorded expiry keeps its badge: nothing in the data says it lapsed:
 // but a date we cannot parse is treated as lapsed, because the alternative
 // is showing a verification claim we cannot date.
 export function licenceIsCurrent(biz, asOf = new Date()) {

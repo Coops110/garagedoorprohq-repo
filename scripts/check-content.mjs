@@ -8,12 +8,12 @@
 //      reader and for a crawler, and it is invisible in review.
 //   2. Keywords must be unique across published AND planned guides. Two of
 //      our own pages targeting one keyword means Google picks one, usually
-//      the weaker — the cannibalisation rule in CLAUDE.md.
+//      the weaker: the cannibalisation rule in CLAUDE.md.
 //   3. Every cross-reference must resolve: guide -> guide, guide -> glossary
 //      term, glossary -> guide, glossary -> glossary, cluster -> parent.
 //   4. Glossary `also` must be reciprocal, same reasoning as (1).
 //   5. Cost figures must not contradict each other. Any $ range that appears
-//      in more than one guide is checked for identical bounds — a draft on
+//      in more than one guide is checked for identical bounds: a draft on
 //      AirProHQ claimed capacitors cost $150–450 while the neighbouring AC
 //      repair guide said $100–250.
 //   6. No thin published pages: body word count must clear a floor. Measured
@@ -28,7 +28,7 @@ import { guides, PLANNED, bodyWordCount } from '../src/lib/guides.js';
 import { glossary } from '../src/lib/glossary.js';
 
 const MIN_WORDS = 700;      // guides
-const MIN_TERM_WORDS = 350; // glossary terms — see the note at rule 6
+const MIN_TERM_WORDS = 350; // glossary terms: see the note at rule 6
 
 const problems = [];
 const warnings = [];
@@ -66,18 +66,18 @@ const seenKeywords = new Map();
 for (const g of [...guides, ...PLANNED]) {
   const k = (g.keyword || '').trim().toLowerCase();
   if (!k) {
-    problems.push(`guide "${g.slug}" has no keyword — cannot check for cannibalisation`);
+    problems.push(`guide "${g.slug}" has no keyword: cannot check for cannibalisation`);
     continue;
   }
   if (seenKeywords.has(k)) {
-    problems.push(`keyword "${k}" is claimed by both "${seenKeywords.get(k)}" and "${g.slug}" — two pages targeting one query`);
+    problems.push(`keyword "${k}" is claimed by both "${seenKeywords.get(k)}" and "${g.slug}": two pages targeting one query`);
   }
   seenKeywords.set(k, g.slug);
 }
 // A planned slug that collides with a published one would overwrite a route.
 for (const p of PLANNED) {
   if (guideSlugs.has(p.slug)) {
-    problems.push(`planned guide "${p.slug}" is already published — remove it from PLANNED`);
+    problems.push(`planned guide "${p.slug}" is already published: remove it from PLANNED`);
   }
 }
 
@@ -124,7 +124,7 @@ for (const [label, hits] of ranges) {
   const distinct = [...new Set(hits.map((h) => h.range))];
   if (distinct.length > 1) {
     const where = hits.map((h) => `${h.slug}: ${h.range}`).join(' / ');
-    problems.push(`cost figures disagree for "${label}" — ${where}`);
+    problems.push(`cost figures disagree for "${label}": ${where}`);
   }
 }
 
@@ -137,7 +137,7 @@ for (const g of guides) {
 }
 
 // Glossary pages have their own floor, lower than a guide's but not by much.
-// A definition page is legitimately shorter than a cost guide — but the first
+// A definition page is legitimately shorter than a cost guide: but the first
 // version of this check used 200, and that let fifteen ~340-word pages through
 // while LESSONS-LEARNED's own QA rule says anything under ~500 words on the page
 // needs a content pass. 350 body words lands at roughly 500 rendered, once the
@@ -152,7 +152,7 @@ for (const t of glossary) {
     problems.push(`glossary "${t.slug}" is ${words} words, below the ${MIN_TERM_WORDS}-word floor`);
   }
   if (!t.title) {
-    problems.push(`glossary "${t.slug}" has no title — the template needs one, and deriving "What is a ${t.term}?" mis-capitalises mid-sentence and breaks on terms like R-value`);
+    problems.push(`glossary "${t.slug}" has no title: the template needs one, and deriving "What is a ${t.term}?" mis-capitalises mid-sentence and breaks on terms like R-value`);
   }
 }
 
@@ -163,12 +163,12 @@ for (const w of warnings) console.warn(`  ! ${w}`);
 // Rule 5 catches a dollar range that disagrees between guides. It does not
 // catch a YEAR figure, and on 2026-10-31 two passages said a 10,000-cycle
 // spring lasts "seven to ten years" while three others said seven, and one
-// said "three to five" against "three and a half" — found by reading, which
+// said "three to five" against "three and a half": found by reading, which
 // is exactly what this file exists to stop being necessary.
 //
 // The figure is not an opinion that can reasonably differ between pages. It
 // is division: cycles / openings per day / 365. So this checks the
-// arithmetic, not merely that the pages agree with each other — two pages
+// arithmetic, not merely that the pages agree with each other: two pages
 // can agree and both be wrong.
 const WORD_NUM = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
@@ -183,7 +183,7 @@ const prose = (g) => [
 ].filter(Boolean).join(' ');
 
 // Both word orders appear in the real copy, and a first draft only handled
-// one of them — it passed cleanly while "lasts roughly ten years on a door
+// one of them: it passed cleanly while "lasts roughly ten years on a door
 // used four times a day" sat in the file, because that sentence states the
 // years BEFORE the rate. Caught by deliberately reintroducing the original
 // bug and watching the check not fire, which is the only way to know a
@@ -229,7 +229,7 @@ if (problems.length) {
 
 const totalWords = guides.reduce((s, g) => s + bodyWordCount(g), 0);
 console.log(
-  `✓ Content check passed — ${guides.length} guides (${totalWords} body words, ` +
+  `✓ Content check passed: ${guides.length} guides (${totalWords} body words, ` +
   `min ${Math.min(...guides.map(bodyWordCount))}), ${glossary.length} glossary terms, ` +
   `${seenKeywords.size} unique keywords, all cross-links reciprocal`
 );

@@ -4,7 +4,7 @@ import { LICENCE_STATES } from '../lib/licensing.js';
 import { THIN_STATE_NOINDEX_MAX } from '../lib/site.js';
 
 // ─────────────────────────────────────────────────────────────
-//  FIND A PRO — the directory route out of a guide.
+//  FIND A PRO: the directory route out of a guide.
 //
 //  The 2026-11-02 audit's strongest SXO finding was that the two guides
 //  carrying the most commercial intent, spring-replacement cost and
@@ -21,7 +21,7 @@ import { THIN_STATE_NOINDEX_MAX } from '../lib/site.js';
 //  where there is no equivalent moment to aim at.
 //
 //  Four cities, not three. The top four by listing count happen to be one
-//  per state — Houston TX, Phoenix AZ, Los Angeles CA, Orlando FL — so the
+//  per state: Houston TX, Phoenix AZ, Los Angeles CA, Orlando FL: so the
 //  smallest list that covers every state we actually hold data for is also
 //  the four biggest city pages. Three would drop Florida entirely.
 // ─────────────────────────────────────────────────────────────
@@ -32,7 +32,7 @@ const stateCount = getAllStates().length;
 
 // The licensing section of each state hub that has a register to check.
 // Added 2026-12-02: the guides linked to four city pages and no state hub, so
-// the licence lookup — the one thing this site checks — had no route in from
+// the licence lookup: the one thing this site checks: had no route in from
 // any guide. Only hubs that are indexed (see THIN_STATE_NOINDEX_MAX).
 const licenceHubs = getAllStates()
   .filter((s) => LICENCE_STATES[s.stateCode] && s.count > THIN_STATE_NOINDEX_MAX)

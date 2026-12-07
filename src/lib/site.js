@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  SITE CONFIG — the single source of truth for identity and domain.
+//  SITE CONFIG: the single source of truth for identity and domain.
 //  astro.config.mjs, the sitemap, llms.txt, every canonical tag and every
 //  OG tag read from here, so nothing can drift.
 // ─────────────────────────────────────────────────────────────
@@ -13,16 +13,16 @@ export const SITE = {
     'GarageDoorProHQ is a free directory of local garage door contractors and honest garage door repair and installation cost guides for U.S. homeowners.',
   // Google AdSense publisher ID. Empty hides every ad slot until approved.
   adsensePublisherId: '',
-  // Web3Forms access key for the get-listed form. Not a secret — Web3Forms
+  // Web3Forms access key for the get-listed form. Not a secret: Web3Forms
   // keys are designed to sit in public HTML. Submissions are emailed to the
   // address registered with the key.
   //
   // Must be a key registered to SITE.email below, not AirProHQ's
-  // (797c8369-b3df-4fc6-b75d-7b48bdaa67f7) — reusing that one would post
+  // (797c8369-b3df-4fc6-b75d-7b48bdaa67f7): reusing that one would post
   // GarageDoorProHQ enquiries into the AirProHQ inbox. Checked: this is a
   // different key. /get-listed/ shows a mailto fallback while this is empty.
   web3FormsKey: '65ee7f71-2132-4cf4-81ed-ba637df6a332',
-  // Public contact address. Must match LEGAL.contactEmail — it is published
+  // Public contact address. Must match LEGAL.contactEmail: it is published
   // in the Organization schema, on /contact/ and in the privacy policy as
   // the route for data requests.
   email: 'contact@garagedoorprohq.com',
@@ -37,7 +37,7 @@ export const SITE = {
 //
 // When this domain is indexed and holding a stable indexing ratio (see
 // BUILD-PLAN section 3), flip `disclose` to true. That surfaces the
-// operator disclosure on /about/ and /editorial-guidelines/ — an ownership
+// operator disclosure on /about/ and /editorial-guidelines/: an ownership
 // disclosure, which is an honesty signal, not a link-building tactic.
 // In-content cross-links belong in individual guides where the other
 // site's page is genuinely the better answer, added by hand, never
@@ -54,7 +54,7 @@ export const SISTER_SITES = {
 // GA: Admin → Data streams → web stream → "MEASUREMENT ID" (G-XXXXXXXXXX).
 // Only injected in production builds, so `npm run dev` never reaches GA.
 //
-// ⚠️ MUST BE A NEW GA4 PROPERTY. Do not paste AirProHQ's G-TFRNDW8TK5 —
+// ⚠️ MUST BE A NEW GA4 PROPERTY. Do not paste AirProHQ's G-TFRNDW8TK5:
 // two sites on one measurement ID merge their traffic and neither set of
 // numbers is usable afterwards.
 export const GA_ID = 'G-4RH2GLSMX0';
@@ -86,7 +86,7 @@ export const CONSENT_STORAGE_KEY = 'garagedoorprohq_consent_v1';
 // too, increasingly expected under US state privacy laws. 'eu' limits it to
 // the regions above. Consent Mode defaults stay correct either way.
 //
-// Set to 'eu' 2026-09-11 — Chris's call: a GDPR-style banner is alien to
+// Set to 'eu' 2026-09-11: Chris's call: a GDPR-style banner is alien to
 // visitors outside the regions that actually require opt-in consent, and
 // Consent Mode's own server-side region resolution (see SEO.astro) already
 // grants analytics by default everywhere outside CONSENT_REQUIRED_REGIONS,
@@ -95,7 +95,7 @@ export const CONSENT_BANNER_SCOPE = 'eu';
 
 // ── Legal identity (privacy policy + terms) ─────────────────
 // These appear verbatim on /privacy/ and /terms/, which name the operator
-// as data controller — so they must match reality before those pages go
+// as data controller: so they must match reality before those pages go
 // public.
 export const LEGAL = {
   entityType: 'sole-trader',
@@ -111,7 +111,7 @@ export const LEGAL = {
   // /how-we-price/ shipped: that page was written on 2026-10-31 and displayed
   // "11 August 2026", a false freshness signal on the one page whose job is to
   // explain how the site arrives at its figures. A shared date is also
-  // self-defeating — editing any one page silently backdates or forward-dates
+  // self-defeating: editing any one page silently backdates or forward-dates
   // the other three.
   //
   // US format, because the Rules set US spelling (2026-10-31) and "11 August
@@ -135,7 +135,7 @@ export const LEGAL = {
 // One string, used everywhere a listing needs qualifying, so the wording
 // cannot drift between a badge tooltip, /editorial-guidelines/, llms.txt
 // and the terms of service. Terms say we do not endorse, recommend,
-// certify, vet or guarantee any listing — nothing on the site may imply
+// certify, vet or guarantee any listing: nothing on the site may imply
 // otherwise.
 // ── THIN CITY PAGES: PUBLISHED, NOT INDEXED ─────────────────
 //  Chris, 2026-11-03: "Thin listings, we leave them on. If there's only a
@@ -144,13 +144,13 @@ export const LEGAL = {
 //
 //  A city page at or below this count is still built, still linked from its
 //  state hub and its compare page, still in llms.txt, and still perfectly
-//  usable — it is simply not offered to Google. Nothing is deleted and no
+//  usable: it is simply not offered to Google. Nothing is deleted and no
 //  listing is held back, which is the half of the decision that matters: the
 //  site's position is that a city with one real company is worth publishing,
 //  it is just not worth asking Google to rank.
 //
 //  At 3 this covers 35 of the 84 cities and 85 of the 699 listings. It falls
-//  hardest on California — 26 of its 44 city pages — because California has
+//  hardest on California: 26 of its 44 city pages: because California has
 //  the long tail of Los Angeles neighbourhoods. The listing pages inside
 //  these cities are NOT noindexed: a listing is the page with something
 //  unique on it, and 8 of the 26 licence badges sit in these cities.
@@ -182,12 +182,12 @@ export const CLAIMS = {
   // claim appears on the homepage, the directory hub, every city page, the
   // contact page, the editorial guidelines, llms.txt and the terms. When it was
   // written as an absolute ("no paid tier, no featured slot, no way to buy a
-  // higher position — we have not built one") it foreclosed the site's own
+  // higher position: we have not built one") it foreclosed the site's own
   // revenue model in nine places at once, and changing it in eight of them
   // would leave the ninth contradicting the terms.
   //
   // The line this wording holds: what is sold is ATTENTION, clearly labeled.
-  // What is never sold is the editorial layer — the cost figures, the license
+  // What is never sold is the editorial layer: the cost figures, the license
   // badges, or what a listing says about a business. Selling a labeled ad
   // position is ordinary publishing; selling an unlabeled one, or selling a
   // badge, is not, and the second kind is what the disclosure commitment here
@@ -197,7 +197,7 @@ export const CLAIMS = {
   // and must say the same thing on every one of them.
   //
   // The distinction it has to carry is the whole point. A license badge means
-  // we checked a number against a state register. This means the opposite —
+  // we checked a number against a state register. This means the opposite:
   // nobody checked anything, the business said it about itself. Both are
   // useful; conflating them would make the badge worthless. The heading above
   // this block says "says about itself" for the same reason: provenance in the
@@ -213,8 +213,8 @@ export const CLAIMS = {
   // in future affiliate arrangements" and that "there is no mechanism for a
   // business to pay us for placement"; /privacy/ said "At the date of this
   // policy we do not display advertising"; and /terms/ said "We may also sell
-  // sponsored positions directly". The privacy line was the accurate one — the
-  // site has no revenue at all — so /about/ was claiming income it does not
+  // sponsored positions directly". The privacy line was the accurate one: the
+  // site has no revenue at all: so /about/ was claiming income it does not
   // have AND denying a model Chris had already decided to keep open.
   //
   // A directory's funding disclosure is the page a sceptical reader checks

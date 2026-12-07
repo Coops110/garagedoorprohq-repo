@@ -1,7 +1,7 @@
 import { SITE } from '../lib/site.js';
 
 // Generated rather than a static file in public/, so the Sitemap line can
-// never point at a stale domain — it is built from SITE.domain, the same
+// never point at a stale domain: it is built from SITE.domain, the same
 // single source of truth as every canonical tag.
 export const prerender = true;
 

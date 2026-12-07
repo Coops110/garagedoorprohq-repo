@@ -66,7 +66,7 @@ const HOSTS = {
   'localgaragedoorsrepair.com':
     'Lead-generation spam: 7 listings on one website under 7 different business names ("Mike\'s Garage Door Repair Anaheim" alongside "Local Garage Door Repair Calabasas"). The site itself states services are "available in ALL cities and states" and runs a single toll-free number, while being listed here as seven separate local businesses.',
   'aegaragedoorrepair.com':
-    'Lead-generation spam: 4 listings on one website under two unrelated brands ("Aces" and "AE"), each with its own toll-free number — the call-tracking-per-listing pattern, not a real multi-location business.',
+    'Lead-generation spam: 4 listings on one website under two unrelated brands ("Aces" and "AE"), each with its own toll-free number: the call-tracking-per-listing pattern, not a real multi-location business.',
 };
 
 const EXPECTED = 25;
@@ -83,7 +83,7 @@ const hostOf = (b) => {
 const doomed = businesses.filter((b) => HOSTS[hostOf(b)]);
 
 if (doomed.length !== EXPECTED) {
-  console.error(`Expected exactly ${EXPECTED} listings across the three hosts, found ${doomed.length}. Stopping — re-verify before running.`);
+  console.error(`Expected exactly ${EXPECTED} listings across the three hosts, found ${doomed.length}. Stopping: re-verify before running.`);
   for (const h of Object.keys(HOSTS)) {
     console.error(`  ${h}: ${businesses.filter((b) => hostOf(b) === h).length}`);
   }

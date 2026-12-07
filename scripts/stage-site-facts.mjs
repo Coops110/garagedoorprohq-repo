@@ -30,7 +30,7 @@ const BIZ = new URL('../src/data/businesses.json', import.meta.url);
 const OUT = new URL('../src/data/site-facts.json', import.meta.url);
 
 if (!existsSync(IN)) {
-  console.error('  data-work/site-facts.json not found — run scripts/probe-licence-numbers.py --all first');
+  console.error('  data-work/site-facts.json not found: run scripts/probe-licence-numbers.py --all first');
   process.exit(1);
 }
 
@@ -71,5 +71,5 @@ for (const r of Object.values(staged)) {
 }
 console.log(`  staged ${n} listings with self-declared facts (${(n / businesses.length * 100).toFixed(0)}% of ${businesses.length})`);
 console.log(`  fields: ${JSON.stringify(counts)}`);
-if (unmatched) console.log(`  ${unmatched} probe row(s) no longer match a live listing — skipped`);
+if (unmatched) console.log(`  ${unmatched} probe row(s) no longer match a live listing: skipped`);
 console.log(`  -> src/data/site-facts.json`);

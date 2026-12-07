@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  GUIDES — the informational content that earns the ad revenue and
+//  GUIDES: the informational content that earns the ad revenue and
 //  supplies every cost figure quoted anywhere else on the site.
 //
 //  RULES THAT THE BUILD ENFORCES (scripts/check-content.mjs):
@@ -8,7 +8,7 @@
 //   2. Every `keyword` must be unique across the whole array. Two pages
 //      targeting one keyword means Google picks one, usually the weaker.
 //   3. Figures must not contradict each other. The cost tables below share
-//      rows on purpose — the spring row in the repair-cost pillar is the
+//      rows on purpose: the spring row in the repair-cost pillar is the
 //      same range the spring guide headlines. Change one, change both, or
 //      the site argues with itself on a neighboring page.
 //
@@ -20,7 +20,7 @@
 
 export const guides = [
   // ═══════════════════════════════════════════════════════════
-  //  PILLAR 1 — repair cost
+  //  PILLAR 1: repair cost
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'garage-door-repair-cost',
@@ -142,7 +142,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  CLUSTER — springs
+  //  CLUSTER: springs
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'garage-door-spring-replacement-cost',
@@ -248,7 +248,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  CLUSTER — openers
+  //  CLUSTER: openers
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'garage-door-opener-repair-cost',
@@ -404,7 +404,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  SAFETY — deliberately not a how-to
+  //  SAFETY: deliberately not a how-to
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'why-diy-spring-repair-is-dangerous',
@@ -421,7 +421,7 @@ export const guides = [
     dateModified: '2026-10-31',
     readTime: 5,
     // This page exists to talk someone out of the job. It contains no
-    // procedure, no tool list and no sequence — a partial instruction here
+    // procedure, no tool list and no sequence: a partial instruction here
     // would be more dangerous than none, and the search intent behind
     // "can I replace a garage door spring myself" is a decision, not a
     // method.
@@ -492,7 +492,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  HIRING — the guide every city page links to
+  //  HIRING: the guide every city page links to
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'hiring-a-garage-door-company',
@@ -584,7 +584,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  TROUBLESHOOTING — symptom-led, deliberately not a cost page
+  //  TROUBLESHOOTING: symptom-led, deliberately not a cost page
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'garage-door-opener-wont-work',
@@ -602,7 +602,7 @@ export const guides = [
     dateModified: '2026-10-31',
     readTime: 7,
     // Structured by SYMPTOM, not by part. Someone searching this has a door
-    // that will not move and no idea which component owns the problem — a
+    // that will not move and no idea which component owns the problem: a
     // parts-ordered page asks them to diagnose before they can read it.
     // Prices here are quoted, never tabled: garage-door-opener-repair-cost
     // owns those figures and restating them in a second table is how two
@@ -692,7 +692,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  SPRINGS — explanatory only. See the comment before the body.
+  //  SPRINGS: explanatory only. See the comment before the body.
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'torsion-vs-extension-springs',
@@ -712,8 +712,8 @@ export const guides = [
     // ⚠️ THIS PAGE DESCRIBES, IT DOES NOT INSTRUCT. Same rule as
     // why-diy-spring-repair-is-dangerous: no procedure, no tool list, no
     // sequence, no winding counts. The search intent behind "what are
-    // extension springs" is comprehension — someone reading a quote or
-    // identifying what broke — not a method. A partial instruction on a
+    // extension springs" is comprehension: someone reading a quote or
+    // identifying what broke: not a method. A partial instruction on a
     // loaded spring is more dangerous than none, and the last section says
     // so to the reader rather than only to whoever edits this file.
     // The cost rows are COPIED VERBATIM from garage-door-spring-replacement-cost.
@@ -813,7 +813,7 @@ export const guides = [
   },
 
   // ═══════════════════════════════════════════════════════════
-  //  PILLAR 2 — maintenance
+  //  PILLAR 2: maintenance
   // ═══════════════════════════════════════════════════════════
   {
     slug: 'garage-door-maintenance',
@@ -940,7 +940,7 @@ export function getClusters(pillarSlug) {
 
 // Word count of the article body only. Measuring a whole rendered page
 // includes the shared nav and footer, which makes every page look similar
-// to every other page and makes the number useless — the same mistake that
+// to every other page and makes the number useless: the same mistake that
 // produced a meaningless ~17% overlap reading on AirProHQ.
 export function bodyWordCount(g) {
   const parts = [
@@ -953,7 +953,7 @@ export function bodyWordCount(g) {
 }
 
 // ─────────────────────────────────────────────────────────────
-//  PLANNED — written but not yet published, or not yet written.
+//  PLANNED: written but not yet published, or not yet written.
 //
 //  These get NO route and NO sitemap entry. A stub page would be a thin
 //  page, and thin pages are the most likely drag on indexing for a new

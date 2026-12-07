@@ -1,7 +1,7 @@
 ---
 // The balance test, in three states. This is the safe, free diagnostic the site
 // recommends twice a year, and it is the thing that distinguishes a spring fault
-// from an opener fault — the most common misdiagnosis in the trade.
+// from an opener fault: the most common misdiagnosis in the trade.
 const { id = 'dg-balance' } = Astro.props;
 
 // Each panel is the same drawing with a different outcome, so it is generated
@@ -32,7 +32,7 @@ const panels = [
       <line x1="36" y1="18" x2="36" y2="182" stroke="var(--ink-soft)" stroke-width="2" />
       <line x1="164" y1="18" x2="164" y2="182" stroke="var(--ink-soft)" stroke-width="2" />
 
-      {/* door held at waist height — two sections visible at the top */}
+      {/* door held at waist height: two sections visible at the top */}
       <rect x="40" y="26" width="120" height="34" rx="2" fill="#F3F1EA" stroke="var(--ink-soft)" stroke-width="1.8" />
       <rect x="40" y="62" width="120" height="34" rx="2" fill="#F3F1EA" stroke="var(--ink-soft)" stroke-width="1.8" />
 

@@ -13,8 +13,8 @@ const crumbs = [
 const schemas = [breadcrumbSchema(crumbs)];
 
 // The form only renders with a Web3Forms key registered to THIS site's
-// address. Without one, submissions would either fail silently or — worse,
-// if AirProHQ's key were reused — land in the wrong inbox. A mailto with a
+// address. Without one, submissions would either fail silently or: worse,
+// if AirProHQ's key were reused: land in the wrong inbox. A mailto with a
 // prefilled subject is a worse UX and a strictly better outcome.
 const formLive = Boolean(SITE.web3FormsKey);
 const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.state));
@@ -22,7 +22,7 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
 <BaseLayout
   {/* The brand grew from GarageDoorHQ to GarageDoorProHQ, so the " | brand"
       suffix SEO.astro appends is now 18 characters, not 15. That pushed this
-      title and description over budget — caught by check-seo.py rather than
+      title and description over budget: caught by check-seo.py rather than
       shipped. */}
   title="Get Your Garage Door Business Listed"
   description={`Add your garage door company to ${SITE.name} for free. What we need to publish an accurate listing, and how paid promotion is labeled.`}
@@ -92,7 +92,7 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
       {/* Already listed: correct it, or have it taken down.
           This page only ever addressed businesses that were NOT yet listed,
           and the 2026-11-02 audit's finding was that there is no owner
-          correction path. There was one, on /get-listed/thanks/ — which only
+          correction path. There was one, on /get-listed/thanks/: which only
           a business that had already submitted a request would ever see. So
           the 700 companies listed from public data, none of whom asked to be
           here, had no route at all.
@@ -135,12 +135,12 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
           <input type="hidden" name="access_key" value={SITE.web3FormsKey} />
           <input type="hidden" name="subject" value={`${SITE.name} listing request`} />
           {/* Without this, Web3Forms sends the contractor to its own generic
-              success page on api.web3forms.com — off this site, unbranded, and
+              success page on api.web3forms.com: off this site, unbranded, and
               with no indication of what happens next. Must be absolute; built
               from SITE.domain so it follows the canonical host rather than
               being hardcoded. */}
           <input type="hidden" name="redirect" value={`${SITE.domain}/get-listed/thanks/`} />
-          {/* Honeypot — bots fill it, humans never see it. */}
+          {/* Honeypot: bots fill it, humans never see it. */}
           <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" />
 
           <label>Business name<br />
@@ -153,7 +153,7 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
             <input type="tel" name="phone" required style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
           </label>
           {/* The form had no email field at all, while the privacy line below
-              it promised we would "reply to you" — the only way to answer a
+              it promised we would "reply to you": the only way to answer a
               submission was to ring the number. It is also the field Web3Forms
               reads to set reply-to on the notification email, so without it a
               reply goes nowhere useful. Named exactly "email" for that reason. */}
@@ -178,7 +178,7 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
       ) : (
         <>
           {/* Fallback when no form endpoint is configured. It must read as a
-              normal way to get in touch, not as a note about our build state —
+              normal way to get in touch, not as a note about our build state:
               the previous wording said "a form will replace this once the site's
               own form endpoint is configured", which tells a contractor
               something about our TODO list and nothing about how to be listed. */}

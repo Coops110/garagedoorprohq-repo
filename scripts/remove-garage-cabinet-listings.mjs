@@ -66,7 +66,7 @@ const APPROVED = [
     reason:
       "Not a garage door company: it sells garage cabinets and storage. Removed on Chris's instruction, 2026-11-03, "
       + 'after it was raised as the only sibling of Solutions Garage Cabinets. This one was filed under the site\'s own '
-      + 'core source category, "garage_door_service", with a services array reading ["Garage door service"] — so no '
+      + 'core source category, "garage_door_service", with a services array reading ["Garage door service"]: so no '
       + 'category test could have caught it and only the name identifies the trade.',
   },
 ];
@@ -95,7 +95,7 @@ if (targets.length === 0) {
 
 console.log(`Removing ${targets.length}:`);
 for (const [b] of targets) {
-  console.log(`  ${b.name} — ${b.street}, ${b.city}, ${b.stateCode}`);
+  console.log(`  ${b.name}: ${b.street}, ${b.city}, ${b.stateCode}`);
   console.log(`    category: ${b.sourceCategory}   services: ${JSON.stringify(b.services)}`);
 }
 console.log(`  ${businesses.length} listings -> ${businesses.length - targets.length}`);
@@ -104,9 +104,9 @@ console.log(`  ${businesses.length} listings -> ${businesses.length - targets.le
 const SIBLING = /cabinet|closet|storage|organiz|organis|flooring|epoxy|shelv/i;
 const ids = new Set(APPROVED.map((a) => a.id));
 const siblings = businesses.filter((b) => !ids.has(b.id) && SIBLING.test(b.name));
-console.log(`\nSame class, NOT removed (${siblings.length}) — each needs Chris's yes separately:`);
+console.log(`\nSame class, NOT removed (${siblings.length}): each needs Chris's yes separately:`);
 for (const b of siblings) {
-  console.log(`  ${b.name} — ${b.city}, ${b.stateCode} (${b.sourceCategory}) ${b.website || ''}`);
+  console.log(`  ${b.name}: ${b.city}, ${b.stateCode} (${b.sourceCategory}) ${b.website || ''}`);
 }
 if (siblings.length === 0) console.log('  (none)');
 

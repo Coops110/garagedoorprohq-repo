@@ -3,7 +3,7 @@
 #
 # WHY EVERY RULE IS ENUMERATED AND NONE IS A WILDCARD
 # The tidy-looking version of this is `/cost-guides/:slug -> /guides/:slug`.
-# On AirProHQ that turned every unknown slug into a 301 pointing at a 404 —
+# On AirProHQ that turned every unknown slug into a 301 pointing at a 404:
 # which is worse than the original 404, because a crawler follows the hop
 # first and only then finds nothing. So every rule here is built from a real
 # slug that exists, and each destination is checked against dist/ before the
@@ -24,7 +24,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 DIST = Path('dist')
 if not DIST.exists():
-    sys.exit('  dist/ not found — run `npm run build` first')
+    sys.exit('  dist/ not found: run `npm run build` first')
 
 
 def from_node(expr):
@@ -59,7 +59,7 @@ term_slugs = from_node(
 # from the obvious phrasings; once GA and Search Console have real 404 data,
 # add what actually appears rather than what we imagined.
 # NOTE: 'garage-door-repair' is deliberately NOT an alias here. It looks like
-# the obvious one, but /garage-door-repair/ is the directory hub — aliasing it
+# the obvious one, but /garage-door-repair/ is the directory hub: aliasing it
 # would 301 the entire directory into a cost guide. The shadowing guard at the
 # bottom of this file catches that, and caught exactly this mistake once.
 ALIASES = {
@@ -102,18 +102,18 @@ rules = []
 # apex, and Google usually honours that, but serving duplicates and hoping the
 # canonical is respected is weaker than a 301.
 #
-# This IS a wildcard, which CLAUDE.md warns against — but the rule there is
+# This IS a wildcard, which CLAUDE.md warns against: but the rule there is
 # "never wildcard a redirect whose DESTINATION is data-driven", and this
 # destination is not: it is the same path on a different host, a 1:1 mapping. A
 # path that 404s on www would have 404'd on the apex too, so this cannot
 # manufacture a 301-into-404 the way /cost-guides/:slug did.
 #
 # It goes first because Vercel evaluates redirects in order and takes the first
-# match — host canonicalisation has to win over any path rule.
+# match: host canonicalisation has to win over any path rule.
 #
 # The source is the regex `/(.*)` and NOT `/:path*`, which is the obvious
 # choice and half-works in a way that is easy to miss. `:path*` does not match a
-# path ending in a slash, and astro.config.mjs sets trailingSlash: 'always' — so
+# path ending in a slash, and astro.config.mjs sets trailingSlash: 'always': so
 # every real page URL on this site ends in one. The `:path*` version redirected
 # /privacy-policy and /og/default.png correctly while serving /about/ and
 # /glossary/cycle-rating/ with a 200 on both hosts: it fired on exactly the URLs
@@ -135,9 +135,9 @@ def add(source, destination):
     # trailing slash BEFORE it evaluates the `redirects` array, so a request for
     # /garage-door-repair-cost was 308'd to /garage-door-repair-cost/ and then
     # matched against a table whose every source lacked the slash. Nothing
-    # matched, and it fell through to a 404. The slashed form — the one Google
+    # matched, and it fell through to a 404. The slashed form: the one Google
     # actually has indexed, because trailingSlash: 'always' means every URL in
-    # the sitemap and every internal link ends in one — matched no rule either.
+    # the sitemap and every internal link ends in one: matched no rule either.
     #
     # So all 772 redirects 404'd, in both forms, from the day the table was
     # first generated. Measured on the live site, not inferred: every one of
@@ -148,7 +148,7 @@ def add(source, destination):
     # Emitting only the slashed source is enough to cover both forms, because
     # the normalisation that caused the bug now works for us: /foo becomes /foo/
     # and then matches. That costs the slash-less form a second hop, which is
-    # the correct trade — the slashed form is the canonical one and the one with
+    # the correct trade: the slashed form is the canonical one and the one with
     # the links, and it gets the single hop.
     rules.append({
         'source': '/' + source.strip('/') + '/',
@@ -254,7 +254,7 @@ def exists(dest):
 
 
 # A redirect whose SOURCE is a real built page would shadow that page, so it
-# is rejected too — that is how you accidentally 301 your own content away.
+# is rejected too: that is how you accidentally 301 your own content away.
 def is_real_page(source):
     p = DIST / source.strip('/')
     return (p / 'index.html').exists() or p.is_file()
@@ -265,7 +265,7 @@ for r in rules:
     if r['source'] in seen:
         continue
     # Identity, including the trailing-slash-only case. A generated combination
-    # can land on its own destination — the alias "garage-door-spring-
+    # can land on its own destination: the alias "garage-door-spring-
     # replacement" plus the "-cost" suffix reconstructs the real slug. Skipping
     # it silently here matters: without this it falls through to the shadow
     # check below and gets reported as a rejected rule on every run, which
@@ -284,8 +284,8 @@ for r in rules:
 # This script owns the `redirects` key and NOTHING ELSE in vercel.json.
 #
 # It used to write json.dumps({'redirects': final}), which replaced the whole
-# file. Anything else Vercel reads from here — headers, rewrites, cleanUrls,
-# functions — was destroyed on the next run, silently, with no diff to notice
+# file. Anything else Vercel reads from here: headers, rewrites, cleanUrls,
+# functions: was destroyed on the next run, silently, with no diff to notice
 # unless you happened to look. The `headers` block that sets long-lived caching
 # on /fonts/ is exactly that kind of key, and it would have survived until the
 # next time someone added a guide.
@@ -300,9 +300,9 @@ if vercel_json.exists():
     except json.JSONDecodeError as e:
         # A corrupt vercel.json would otherwise be quietly replaced by a
         # redirects-only file, taking every other key with it.
-        raise SystemExit(f'  vercel.json is not valid JSON ({e}) — fix or delete it first')
+        raise SystemExit(f'  vercel.json is not valid JSON ({e}): fix or delete it first')
     if not isinstance(existing, dict):
-        raise SystemExit('  vercel.json is not a JSON object — refusing to overwrite it')
+        raise SystemExit('  vercel.json is not a JSON object: refusing to overwrite it')
 
 preserved = [k for k in existing if k != 'redirects']
 existing['redirects'] = final
@@ -314,10 +314,10 @@ if preserved:
 
 print(f'  {len(final)} redirects written, every destination verified against dist/')
 if shadowing:
-    print(f'\n  {len(shadowing)} rejected — source is a real page and would be shadowed:')
+    print(f'\n  {len(shadowing)} rejected: source is a real page and would be shadowed:')
     for r in shadowing[:10]:
         print(f'    {r["source"]} -> {r["destination"]}')
 if bad_dest:
-    print(f'\n  {len(bad_dest)} rejected — destination does not exist:')
+    print(f'\n  {len(bad_dest)} rejected: destination does not exist:')
     for r in bad_dest[:10]:
         print(f'    {r["source"]} -> {r["destination"]}')

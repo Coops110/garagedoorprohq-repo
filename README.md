@@ -3,7 +3,7 @@
 USA garage door contractor directory and cost guides, live at
 [garagedoorprohq.com](https://garagedoorprohq.com). Astro static site on Cloudflare Workers (see CLAUDE.md, "Deploying").
 
-Independent of AirProHQ and RigFloorHQ — they share a Vercel account, not a
+Independent of AirProHQ and RigFloorHQ: they share a Vercel account, not a
 network. See the note at the bottom of this file.
 
 ## Quick start
@@ -44,7 +44,7 @@ python scripts/build-og-images.py
 
 ## Data pipeline
 
-Base layer is **Foursquare Open Source Places via Overture Maps** (Apache 2.0) —
+Base layer is **Foursquare Open Source Places via Overture Maps** (Apache 2.0):
 free for commercial use *and* legal to redistribute. Unlike AirProHQ, this trade
 has no national licence register to build on: only CA, FL and AZ license garage
 door work specifically.
@@ -56,7 +56,7 @@ python scripts/overture-pilot-pull.py --from-cache  # seconds, re-classify only
 python scripts/stage-listings.py --min-city=3
 ```
 
-Run order is enforced by convention, not by code — see `CLAUDE.md`. The pull
+Run order is enforced by convention, not by code: see `CLAUDE.md`. The pull
 writes `data-work/`; staging reads it and writes `src/data/`. Nothing reads and
 writes the same file.
 
@@ -76,7 +76,7 @@ Orlando FL):
 | Dropped | 2 (both commercial loading-dock firms) |
 
 Field fill rate on the published tier: **phone 99.4%, address 99.7%, city 100%,
-website 84.6%**. That answers the open question in `LESSONS-LEARNED.md` — Overture
+website 84.6%**. That answers the open question in `LESSONS-LEARNED.md`: Overture
 alone is a strong enough base layer for contactability, so no second
 corroborating source is needed just to publish. A second source is still needed
 for the CA/FL/AZ licence cross-match, which is not yet built.
@@ -97,17 +97,17 @@ as each batch clears its gate.
 ## Before the first deploy
 
 Three values in `src/lib/site.js` are intentionally empty and must be set to
-this site's own — not AirProHQ's. See `CLAUDE.md`.
+this site's own: not AirProHQ's. See `CLAUDE.md`.
 
-- `GA_ID` — a new GA4 property
-- `SITE.web3FormsKey` — a key registered to this site's contact address
-- `GSC_VERIFICATION` — only if verifying by meta tag rather than DNS
+- `GA_ID`: a new GA4 property
+- `SITE.web3FormsKey`: a key registered to this site's contact address
+- `GSC_VERIFICATION`: only if verifying by meta tag rather than DNS
 
 ## Structure
 
 ```
-src/lib/site.js        identity, claims wording, consent config — single source of truth
-src/lib/data.js        listing accessors (no ratings — see the header comment)
+src/lib/site.js        identity, claims wording, consent config: single source of truth
+src/lib/data.js        listing accessors (no ratings: see the header comment)
 src/lib/guides.js      published guides + PLANNED keyword map
 src/lib/glossary.js    DefinedTerm pages
 src/lib/licensing.js   CA/FL/AZ registers and verification steps
@@ -115,7 +115,7 @@ src/lib/schema.js      JSON-LD builders
 src/lib/seo.js         title/description budget helpers
 src/lib/diagrams.js    diagram captions + legends (words live here, not in the SVG)
 src/lib/costmap.js     cost-map anchors, matched onto a guide's own costTable
-src/components/diagrams/  authored inline SVG — no photography, see CLAUDE.md
+src/components/diagrams/  authored inline SVG: no photography, see CLAUDE.md
 public/og/             pre-rendered 1200x630 share cards (committed, not built on Vercel)
 src/pages/garage-door-repair/[state]/[city]/[business]/
 src/pages/guides/, src/pages/glossary/

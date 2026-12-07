@@ -5,7 +5,7 @@ import { glossary } from '../lib/glossary.js';
 import attribution from '../data/overture-attribution.json';
 import { lastCommitDate } from '../lib/git-dates.js';
 
-// Prerendered at build time, so this becomes a static /sitemap.xml — what
+// Prerendered at build time, so this becomes a static /sitemap.xml: what
 // @astrojs/sitemap would produce, with no third-party dependency to break on
 // a minor bump. Driven straight from src/data and src/lib, so new cities,
 // businesses, guides and glossary terms appear automatically.
@@ -26,7 +26,7 @@ function url(loc, lastmod) {
 
 // Static pages are discovered from the filesystem so a new page is included
 // without editing this file. Pages passing noindex to BaseLayout are skipped
-// — submitting a noindexed URL only earns a Search Console warning. Dynamic
+// - submitting a noindexed URL only earns a Search Console warning. Dynamic
 // routes ([slug] etc.) are handled by the loops below.
 const pageSources = import.meta.glob('./**/*.astro', {
   query: '?raw',

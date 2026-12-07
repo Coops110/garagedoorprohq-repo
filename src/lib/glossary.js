@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  GLOSSARY — DefinedTermSet / DefinedTerm.
+//  GLOSSARY: DefinedTermSet / DefinedTerm.
 //
 //  Each term is a real page, not a tooltip: they answer literal
 //  "what is a ..." queries, and they give the guides somewhere concrete to
@@ -7,7 +7,7 @@
 //
 //  `short` is the one-sentence definition that goes into the DefinedTerm
 //  schema, so it must stand alone without the body around it.
-//  `also` must be reciprocal, same rule as guide `related` —
+//  `also` must be reciprocal, same rule as guide `related`:
 //  scripts/check-content.mjs fails the build otherwise.
 // ─────────────────────────────────────────────────────────────
 

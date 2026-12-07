@@ -2,7 +2,7 @@
   "name": "garagedoorprohq",
   "type": "module",
   "version": "1.0.0",
-  "description": "GarageDoorProHQ — USA garage door contractor directory + guides. Astro static site.",
+  "description": "GarageDoorProHQ: USA garage door contractor directory + guides. Astro static site.",
   "scripts": {
     "dev": "astro dev",
     "check:pages": "node scripts/check-pages.mjs",

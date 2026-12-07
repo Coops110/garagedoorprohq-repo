@@ -7,8 +7,8 @@ import siteFacts from '../data/site-facts.json';
 //
 //  There is no rating, review count, star average or opening-hours
 //  accessor in this file, and there must never be one. Overture / Foursquare
-//  Open Source Places — the only source of business data on this site that
-//  is licensed for redistribution — carries neither ratings nor hours.
+//  Open Source Places: the only source of business data on this site that
+//  is licensed for redistribution: carries neither ratings nor hours.
 //  Google Places carries both and forbids storing or republishing them.
 //
 //  So a rating field on this site could only come from somewhere we are not
@@ -16,7 +16,7 @@ import siteFacts from '../data/site-facts.json';
 //  sourcing decision, not a gap waiting to be filled. AirProHQ's data.js
 //  has a `sortByQuality` that multiplies rating by review count; that
 //  function cannot be ported, and ranking here uses source-data confidence
-//  instead — see sortForDisplay.
+//  instead: see sortForDisplay.
 // ─────────────────────────────────────────────────────────────
 
 // ── BUSINESSES ──────────────────────────────────────────────
@@ -34,7 +34,7 @@ export function getBusinessesByCity(stateSlug, citySlug) {
 // top of the list.
 //
 // The listing pages used to take .slice(0, 3) off getBusinessesByCity(),
-// which returns a deterministic sortForDisplay order — so every one of
+// which returns a deterministic sortForDisplay order: so every one of
 // Houston's 139 listing pages showed the same three businesses. Those three
 // collected 138 inbound links each and the other 135 collected none, which
 // is most of why 482 of 780 listings sat on exactly one inbound link, from
@@ -42,7 +42,7 @@ export function getBusinessesByCity(stateSlug, citySlug) {
 //
 // Taking the n entries that FOLLOW this listing in that same order, wrapping
 // at the end, gives every listing exactly n inbound links from its siblings
-// and leaves none stranded. Deterministic, so builds stay reproducible —
+// and leaves none stranded. Deterministic, so builds stay reproducible:
 // no randomness, no build-time drift.
 export function nearbyInCity(business, n = 3) {
   const all = getBusinessesByCity(business.stateSlug, business.citySlug);
@@ -77,7 +77,7 @@ const EMERGENCY_TAG = 'emergency / 24-7';
 // Businesses whose OWN WEBSITE advertises 24/7 or emergency service.
 //
 // This is a self-declared claim and nothing more. It is NOT opening hours,
-// which this site may not publish from any source — see the note at the top
+// which this site may not publish from any source: see the note at the top
 // of this file and CLAIMS.hoursMeaning, which is rendered verbatim anywhere
 // this accessor's output is shown.
 //
@@ -86,7 +86,7 @@ const EMERGENCY_TAG = 'emergency / 24-7';
 // Houston against 43 in the data, and 4 in Phoenix against 18. The cards
 // render only the first three service tags, so counting what was visible on
 // the page missed roughly two thirds of them. 273 listings site-wide carry
-// the tag, and 22 of the 84 cities carry none — hence every caller below
+// the tag, and 22 of the 84 cities carry none: hence every caller below
 // checking for an empty list rather than assuming one.
 export function advertisesEmergency(business) {
   return Boolean(siteFactsFor(business)?.services?.includes(EMERGENCY_TAG));
@@ -94,7 +94,7 @@ export function advertisesEmergency(business) {
 
 // What the companies in one state say about themselves, in aggregate. The
 // state hubs were 121-194 words of prose each and said nothing that was not
-// true of every other state; this is the part that genuinely differs —
+// true of every other state; this is the part that genuinely differs:
 // LiftMaster leads in Arizona and California, Overhead Door in Florida and
 // Texas, and the median founding year spans 1998 to 2006.
 //
@@ -104,7 +104,7 @@ export function advertisesEmergency(business) {
 //
 // `since` deliberately reports a median and never the oldest year. The oldest
 // values in the data are 1921 and 1937, and 1921 is when Overhead Door
-// Corporation was founded — a dealer writing "since 1921" is very likely
+// Corporation was founded: a dealer writing "since 1921" is very likely
 // quoting the brand's history, not its own. A median absorbs that; a
 // headline "trading since 1921" would repeat someone else's marketing as a
 // fact about a local business.
@@ -138,14 +138,14 @@ export function getBusiness(stateSlug, citySlug, slug) {
 }
 
 // Display order, NOT a quality ranking. Precedence:
-//   1. a verified state license (CA/FL/AZ only — a real external check)
+//   1. a verified state license (CA/FL/AZ only: a real external check)
 //   2. completeness of the listing: a street address and website make the
 //      page more useful to the visitor than a name and phone alone
 //   3. Overture's record confidence
 //   4. name, so the order is stable between builds
 //
 // Confidence is Overture's measure of how sure it is the *record* is
-// accurate — it says nothing about the contractor. It is used for ordering
+// accurate: it says nothing about the contractor. It is used for ordering
 // and is never shown to visitors as a score, which would read as a rating
 // the site has no basis to publish.
 export function sortForDisplay(a, b) {
@@ -197,7 +197,7 @@ export function getState(stateSlug) {
 
 // States where the trade itself is licensed, so a listing there can carry a
 // verified-license badge. Used to decide whether a page should explain the
-// badge or explain its absence — both are better than silence.
+// badge or explain its absence: both are better than silence.
 export function stateLicensesTrade(stateCode) {
   return ['CA', 'FL', 'AZ'].includes(stateCode);
 }

@@ -4,7 +4,7 @@
 //  Every page must render through BaseLayout. That is what supplies the
 //  <head> (canonical, OG tags, JSON-LD, analytics), the header, the footer
 //  and the consent banner. A page that skips it still builds and looks
-//  roughly fine in a browser — it just silently collects no analytics and
+//  roughly fine in a browser: it just silently collects no analytics and
 //  carries no SEO tags, which is the kind of bug you find months later in a
 //  report.
 //
@@ -18,7 +18,7 @@ import { join, relative } from 'node:path';
 const PAGES_DIR = 'src/pages';
 
 // Non-.astro routes (sitemap.xml.js, llms.txt.js, robots.txt.js) legitimately
-// have no layout — they do not render HTML.
+// have no layout: they do not render HTML.
 function astroPages(dir, found = []) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
@@ -36,24 +36,24 @@ for (const file of pages) {
   const rel = relative('.', file).replace(/\\/g, '/');
 
   if (!/import\s+BaseLayout\s+from/.test(src)) {
-    problems.push(`${rel} — does not import BaseLayout (no analytics, no SEO tags)`);
+    problems.push(`${rel}: does not import BaseLayout (no analytics, no SEO tags)`);
     continue;
   }
   if (!/<BaseLayout[\s>]/.test(src)) {
-    problems.push(`${rel} — imports BaseLayout but never renders it`);
+    problems.push(`${rel}: imports BaseLayout but never renders it`);
     continue;
   }
   // A page with no title falls back to nothing useful, and SEO.astro would
   // build "undefined | GarageDoorProHQ" into the <title>.
   if (!/<BaseLayout[^>]*\btitle=/s.test(src)) {
-    problems.push(`${rel} — renders BaseLayout without a title prop`);
+    problems.push(`${rel}: renders BaseLayout without a title prop`);
   }
   // noindex pages legitimately skip canonical (they are not indexed), but an
   // indexable page without one risks duplicate-URL ambiguity.
   const noindexed = /noindex\s*=\s*\{?\s*true/.test(src);
   const dynamic = rel.includes('[');
   if (!noindexed && !dynamic && !/canonical=/.test(src)) {
-    problems.push(`${rel} — indexable page with no canonical prop`);
+    problems.push(`${rel}: indexable page with no canonical prop`);
   }
 }
 
@@ -69,4 +69,4 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log(`✓ Page check passed — ${pages.length} pages all use BaseLayout`);
+console.log(`✓ Page check passed: ${pages.length} pages all use BaseLayout`);

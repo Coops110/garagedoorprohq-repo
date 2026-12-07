@@ -1,6 +1,6 @@
 # Stages the pilot pull into src/data/ as the site's published listings.
 #
-# PIPELINE ORDER — this is step 2 and it must not be run out of order:
+# PIPELINE ORDER: this is step 2 and it must not be run out of order:
 #   1. scripts/overture-pilot-pull.py     -> data-work/pilot-places.json
 #   2. scripts/stage-listings.py          -> src/data/businesses.json + cities.json
 #   3. npm run build
@@ -10,12 +10,12 @@
 # This script READS data-work/ and WRITES src/data/. It never writes back to
 # its own input. AirProHQ had a script that read and wrote one file, and a
 # record whose match was later rejected silently kept the address from the
-# previous run — so a fix appeared not to work. Separate input and output
+# previous run: so a fix appeared not to work. Separate input and output
 # directories make that class of bug impossible rather than merely unlikely.
 #
 # The quality bar for publishing, mirroring AirProHQ's:
 #   · identified by Overture category, not by name alone (tier A)
-#   · a phone number present — without one the listing cannot do its job
+#   · a phone number present: without one the listing cannot do its job
 #   · a city present, or the listing has nowhere to live in the URL tree
 #   · the city clears --min-city, default 3
 #
@@ -31,7 +31,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 # The summary below draws a box rule. A Windows console defaults to cp1252 and
-# raises UnicodeEncodeError on it — after the JSON has already been written,
+# raises UnicodeEncodeError on it: after the JSON has already been written,
 # which reads as a failed run when only the print failed.
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -93,7 +93,7 @@ def slugify(s):
 # that way in the page title, the h1 and every link to it.
 #
 # This is the ONLY name normalisation applied, deliberately. Broader re-casing
-# breaks real names — "ASAP GARAGE DOOR GROUP" and "LAFORCE" are trading styles
+# breaks real names: "ASAP GARAGE DOOR GROUP" and "LAFORCE" are trading styles
 # rather than errors, and a generic title-caser turns "AAA" into "Aaa". An
 # ordinal suffix after a digit has exactly one correct form, so it is safe to
 # fix without judgement.
@@ -110,7 +110,7 @@ def title_city(s):
 
     Trailing separators are stripped first. Some Overture localities carry a
     comma left over from the source address string, and a city page builds its
-    own separator — so "Sugar Land," reached the <title> and <h1> of 17 pages
+    own separator: so "Sugar Land," reached the <title> and <h1> of 17 pages
     as "Sugar Land,, TX", which is what Google displays in results.
 
     Only the ends are stripped, and only commas and semicolons. Interior
@@ -128,7 +128,7 @@ def title_city(s):
 
 def main():
     if not IN_FILE.exists():
-        sys.exit(f'  {IN_FILE} not found — run scripts/overture-pilot-pull.py first')
+        sys.exit(f'  {IN_FILE} not found: run scripts/overture-pilot-pull.py first')
 
     rows = json.loads(IN_FILE.read_text(encoding='utf-8'))
     stats = Counter(total=len(rows))
@@ -187,7 +187,7 @@ def main():
             'sourceCategory': r.get('category'),
             'metro': r.get('metro'),
             # From the licence cross-match (CA/FL/AZ only). Explicit nulls so a
-            # template cannot confuse "not checked" with "checked and absent" —
+            # template cannot confuse "not checked" with "checked and absent":
             # the business page says different things for each.
             'licenceNumber': None,
             'licenceAuthority': None,
@@ -240,7 +240,7 @@ def main():
             'withWebsite': sum(1 for b in group if b['website']),
             'withAddress': sum(1 for b in group if b['street']),
             # Centroid, used to centre the city map. Averaging listing
-            # coordinates is honest here — it is where the listings are, not
+            # coordinates is honest here: it is where the listings are, not
             # a claim about the city's official centre.
             'lat': round(sum(c[0] for c in coords) / len(coords), 5) if coords else None,
             'lng': round(sum(c[1] for c in coords) / len(coords), 5) if coords else None,

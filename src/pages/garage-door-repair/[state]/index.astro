@@ -35,7 +35,7 @@ const thinState = s.count <= THIN_STATE_NOINDEX_MAX;
 // opening cities one at a time.
 //
 // Filtered through licenceIsCurrent, the same gate the badge itself uses, so
-// this list and the badges can never disagree about who is verified — and so
+// this list and the badges can never disagree about who is verified: and so
 // the count in the heading stays equal to s.licensedCount, which cities.json
 // also computes from badged listings only.
 //
@@ -98,13 +98,13 @@ const schemas = [
 
     <span class="eyebrow">{s.state}</span>
     {/* Was "Garage door companies in {State}" while the <title> said
-        "Garage Door Repair in {State}: By City" — the two most prominent
+        "Garage Door Repair in {State}: By City": the two most prominent
         strings on the page disagreeing about what it is. Aligned on the
         title's wording rather than the other way round: the August GSC
         export shows "garage door repair {city}" carrying far more
         impressions than the "companies" phrasing, and the title is the
         version already competing for it. The city pages do not have this
-        problem — their title and h1 already agree. */}
+        problem: their title and h1 already agree. */}
     <h1 style="margin:.5rem 0 .75rem;">Garage door repair in {s.state}, by city</h1>
     <p class="muted mb-3">
       {formatCount(s.count)} {s.count === 1 ? 'listing' : 'listings'} across
@@ -246,14 +246,14 @@ const schemas = [
     )}
 
     {/* State hubs were 121-194 words of prose and said nothing that was not
-        equally true of every other state — Arizona 276 words, Florida 251,
+        equally true of every other state: Arizona 276 words, Florida 251,
         which is the audit's "state hubs are thin" finding. This is the part
         that genuinely differs between them: LiftMaster leads in Arizona and
         California, Overhead Door in Florida and Texas, and the median
         founding year spans 1998 to 2006.
 
         Aggregated from what the companies publish about themselves, so the
-        sample size is stated rather than implied — a reader can see it covers
+        sample size is stated rather than implied: a reader can see it covers
         101 of 157 Arizona listings and weigh it accordingly. */}
     {facts && (
       <section class="section-sm">

@@ -283,7 +283,7 @@
     "state": "Arizona",
     "stateCode": "AZ",
     "removedOn": "2026-11-03",
-    "reason": "Not a garage door company: it sells garage cabinets and storage. Removed on Chris's instruction, 2026-11-03, after it was raised as the only sibling of Solutions Garage Cabinets. This one was filed under the site's own core source category, \"garage_door_service\", with a services array reading [\"Garage door service\"] — so no category test could have caught it and only the name identifies the trade."
+    "reason": "Not a garage door company: it sells garage cabinets and storage. Removed on Chris's instruction, 2026-11-03, after it was raised as the only sibling of Solutions Garage Cabinets. This one was filed under the site's own core source category, \"garage_door_service\", with a services array reading [\"Garage door service\"]: so no category test could have caught it and only the name identifies the trade."
   },
   {
     "source": "/garage-door-repair/arizona/scottsdale/the-glass-guru/",
@@ -316,7 +316,7 @@
     "state": "California",
     "stateCode": "CA",
     "removedOn": "2026-10-31",
-    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number — the call-tracking-per-listing pattern, not a real multi-location business."
+    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number: the call-tracking-per-listing pattern, not a real multi-location business."
   },
   {
     "source": "/garage-door-repair/california/alhambra/ae-garage-door-repair-alhambra/",
@@ -327,7 +327,7 @@
     "state": "California",
     "stateCode": "CA",
     "removedOn": "2026-10-31",
-    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number — the call-tracking-per-listing pattern, not a real multi-location business."
+    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number: the call-tracking-per-listing pattern, not a real multi-location business."
   },
   {
     "source": "/garage-door-repair/california/alhambra/b-b-lock-and-security/",
@@ -448,7 +448,7 @@
     "state": "California",
     "stateCode": "CA",
     "removedOn": "2026-10-31",
-    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number — the call-tracking-per-listing pattern, not a real multi-location business."
+    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number: the call-tracking-per-listing pattern, not a real multi-location business."
   },
   {
     "source": "/garage-door-repair/california/burbank/emergency-garage-door-repair/",
@@ -492,7 +492,7 @@
     "state": "California",
     "stateCode": "CA",
     "removedOn": "2026-10-31",
-    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number — the call-tracking-per-listing pattern, not a real multi-location business."
+    "reason": "Lead-generation spam: 4 listings on one website under two unrelated brands (\"Aces\" and \"AE\"), each with its own toll-free number: the call-tracking-per-listing pattern, not a real multi-location business."
   },
   {
     "source": "/garage-door-repair/california/chatsworth/door-window-center/",

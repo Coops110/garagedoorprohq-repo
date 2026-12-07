@@ -13,7 +13,7 @@
 #
 #   CA  web.cslb.ca.gov serves the form over GET, but the search POST is
 #       rejected by an F5 web application firewall ("Request Rejected" plus a
-#       support ID). There is no static file URL — every export is generated
+#       support ID). There is no static file URL: every export is generated
 #       behind that form. Getting past the WAF would mean impersonating a
 #       browser to defeat bot protection, which is not something this project
 #       will do for a file a human can download in four clicks.
@@ -21,7 +21,7 @@
 #   FL  myfloridalicense.com returns 403 to scripted requests.
 #
 #   AZ  The ROC search is a Salesforce Experience Cloud app whose data comes
-#       from an internal Aura endpoint — not a stable public interface.
+#       from an internal Aura endpoint: not a stable public interface.
 #
 # So this script does the part that actually needs care: normalising three
 # differently-shaped exports into one schema, and saying clearly when a file's
@@ -30,7 +30,7 @@
 # DO NOT SUBSTITUTE A THIRD-PARTY SCRAPER. A web search for "CSLB bulk data"
 # returns several commercial services. The official registers are free and
 # authoritative; buying the same rows from a middleman inherits their terms
-# while adding nothing — the reasoning that keeps Google Places off this site.
+# while adding nothing: the reasoning that keeps Google Places off this site.
 #
 # ── WHERE TO GET EACH FILE ──
 #
@@ -44,7 +44,7 @@
 #   AZ  THERE IS NO FILE TO GET, and this is not a limitation of the portal.
 #
 #       This entry used to read "Search classification 283, then export the
-#       results". There is no ROC-283 classification — the ROC's own list
+#       results". There is no ROC-283 classification: the ROC's own list
 #       (https://roc.az.gov/license-classifications, read 2026-11-03) carries
 #       146 classifications and contains neither "283" nor the word "garage".
 #       Arizona licenses the CONTRACTOR, not the trade: a licence is required
@@ -54,7 +54,7 @@
 #       So there is no classification to filter an export by, which means
 #       there is no AZ equivalent of the CA and FL files. The only route to
 #       Arizona licence data would be looking up each business by name on the
-#       contractor search, one at a time — 136 listings.
+#       contractor search, one at a time: 136 listings.
 #
 #       DO NOT SPEND THAT AFTERNOON. Chris decided on 2026-11-03 that Arizona
 #       is never badged, so those 136 lookups are closed, not deferred.
@@ -65,7 +65,7 @@
 #       doors. That is a weaker claim than CA or FL, and CLAIMS.licenceMeaning
 #       says exactly one thing on purpose. Arizona pages therefore state what
 #       the register does not carry, rather than leaving a missing badge to
-#       read as a failed check — see namesTheTrade in src/lib/licensing.js.
+#       read as a failed check: see namesTheTrade in src/lib/licensing.js.
 #
 #   python scripts/fetch-licences.py --ca-file=~/Downloads/cslb.csv
 #   python scripts/fetch-licences.py --fl-file=… --az-file=…
@@ -134,7 +134,7 @@ def arg(name):
 
 def sniff_reader(fh):
     """CSLB and DBPR exports have appeared as comma, tab and pipe delimited.
-    Detect rather than assume — the wrong delimiter yields one giant column and
+    Detect rather than assume: the wrong delimiter yields one giant column and
     zero usable rows, which looks identical to an empty register."""
     sample = fh.read(64 * 1024)
     fh.seek(0)

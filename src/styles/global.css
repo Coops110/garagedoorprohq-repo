@@ -5,7 +5,7 @@
    Every media query below is `min-width`. Base styles are the phone
    layout, and wider screens add to them. The audience for a garage door
    directory is standing in a driveway in front of a door that will not
-   open, on a phone — so the phone layout is the real layout and the
+   open, on a phone: so the phone layout is the real layout and the
    desktop one is the enhancement.
 
    Ported from AirProHQ's token set (spacing scale, radius, shadow, card
@@ -25,7 +25,7 @@
    could not start until the HTML had parsed. Mobile Performance was 76 with
    an LCP of 4.3s and that chain was the whole gap.
 
-   These are the *same two files* Google served — both are variable fonts, so
+   These are the *same two files* Google served: both are variable fonts, so
    one file per family covers every weight, which is why six @font-face
    blocks collapse into two. Latin subset only: this site is English-only,
    and the latin-ext/Cyrillic/Greek/Vietnamese subsets were 26 further files
@@ -36,13 +36,13 @@
    file lacks (a listing named "Łukasz" renders that one character in
    system-ui, which is the same outcome the range would produce).
 
-   Preloaded in SEO.astro. That matters — these declarations live in the
+   Preloaded in SEO.astro. That matters: these declarations live in the
    bundled stylesheet, which is itself a blocking request, so without a
    preload the browser could not discover the fonts until that CSS landed.
 
    ⚠️ THESE FILENAMES ARE CACHED FOR A YEAR AS IMMUTABLE. vercel.json sets
    `public, max-age=31536000, immutable` on /fonts/, which is right for a file
-   that never changes and wrong for one that changes under the same name — a
+   that never changes and wrong for one that changes under the same name: a
    returning visitor would keep the old font for up to a year and never
    revalidate. So if you ever replace a font file, RENAME IT (and update the
    src below and the preload in SEO.astro). Do not swap the bytes in place. */
@@ -62,7 +62,7 @@
 }
 
 :root {
-  /* Core palette — graphite and steel, one safety-orange signal colour.
+  /* Core palette: graphite and steel, one safety-orange signal colour.
      Deliberately not AirProHQ's navy/ember: the two sites should not look
      like the same site wearing a different logo. */
   --paper: #F8F7F4;
@@ -71,7 +71,7 @@
   --ink-soft: #4B5563;
   /* --muted must clear 4.5:1 on BOTH light backgrounds, not just --card.
      The original #78828F was 3.90:1 on white and 3.64:1 on --paper, which
-     failed every one of the ~13 places it is used at once — the count spans,
+     failed every one of the ~13 places it is used at once: the count spans,
      .section-head p, .biz-meta, .stat-label, .ad-label. #646E7A is 5.18:1
      on --card and 4.83:1 on --paper. Check both before changing it. */
   --muted: #646E7A;
@@ -81,14 +81,14 @@
   /* Accents */
   /* The signal colour needs two tokens for the same reason AirProHQ's ember
      does: --signal is only legible as a border or accent ON white, and white
-     text ON --signal is 4.30:1 — a fail. Anything with white text on top uses
+     text ON --signal is 4.30:1: a fail. Anything with white text on top uses
      --signal-dark (6.00:1), and --signal-darker is its hover. */
-  --signal: #D9480F;      /* borders, accents, focus rings — not white text */
+  --signal: #D9480F;      /* borders, accents, focus rings: not white text */
   --signal-dark: #B23A0B; /* solid buttons carrying white text */
   --signal-darker: #8F2E08; /* hover for those buttons (8.20:1) */
   /* And a fourth for the dark footer, where darkening makes it worse:
      --signal on --ink is 3.73:1 and --signal-dark is 2.67:1. This is 6.33:1.
-     Three backgrounds, three different answers — hence four tokens. */
+     Three backgrounds, three different answers: hence four tokens. */
   --signal-light: #F4854A; /* signal text ON --ink */
   --steel: #2C5F7C;       /* secondary / links */
   --steel-dark: #204A61;
@@ -127,7 +127,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* Belt and braces against a single wide child forcing sideways scroll of
-     the whole document — the failure the BUILD-PLAN mobile rule names. */
+     the whole document: the failure the BUILD-PLAN mobile rule names. */
   overflow-x: hidden;
 }
 
@@ -151,7 +151,7 @@ a:hover { color: var(--steel-dark); }
    alone: --steel against --ink is only 2.32:1, well under the 3:1 WCAG wants
    between link text and surrounding text. .prose a already did this; homepage
    and landing-page paragraphs sit outside .prose and did not. Buttons are
-   excluded — they carry their own shape and background. */
+   excluded: they carry their own shape and background. */
 p a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
 a:focus-visible,
 button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
@@ -161,7 +161,7 @@ img { max-width: 100%; height: auto; display: block; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
 .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 var(--gut); }
 
-/* Skip link — first tab stop, invisible until focused. */
+/* Skip link: first tab stop, invisible until focused. */
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 200;
   background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 0 0 8px 0;
@@ -282,11 +282,11 @@ img { max-width: 100%; height: auto; display: block; }
 }
 /* Marks the tags beside it as the company's own claim rather than a source
    category. Deliberately NOT pill-shaped: it has to read as a label for the
-   row, not as another tag in it — if it looked like a tag, a reader would
+   row, not as another tag in it: if it looked like a tag, a reader would
    scan "Lists" as a service the business offers. No border, no background,
    --muted rather than --ink-soft. */
 /* Click-to-load map. Occupies exactly the height the iframe will, so the
-   swap moves nothing — these pages measure CLS 0 and this keeps it there. */
+   swap moves nothing: these pages measure CLS 0 and this keeps it there. */
 .map-stub {
   display: flex; align-items: center; gap: .9rem;
   width: 100%; height: 300px; padding: 1.25rem;
@@ -307,7 +307,7 @@ img { max-width: 100%; height: auto; display: block; }
   text-transform: uppercase; align-self: center; margin-right: .1rem;
 }
 /* Phone: stacked full-width actions. Two 44px buttons side by side at
-   375px leaves each about 150px wide, which is fine — but the call button
+   375px leaves each about 150px wide, which is fine: but the call button
    is the one that matters, so it goes first and takes the accent colour. */
 .biz-foot { display: flex; gap: .5rem; margin-top: .2rem; }
 .biz-foot .btn { flex: 1; padding: .6rem .75rem; font-size: .88rem; }
@@ -330,7 +330,7 @@ img { max-width: 100%; height: auto; display: block; }
   color: #fff; font-family: Inter, sans-serif; font-size: .74rem; letter-spacing: .12em;
   text-transform: uppercase; margin-bottom: .6rem; font-weight: 700;
 }
-/* Footer links are dense, but they are still primary navigation on a phone —
+/* Footer links are dense, but they are still primary navigation on a phone:
    they get the full 44px target rather than a compromise height. */
 .site-footer a { color: rgba(255,255,255,.72); display: flex; align-items: center; min-height: var(--tap); font-size: .92rem; }
 .site-footer a:hover { color: var(--signal-light); }
@@ -366,7 +366,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* ── BREADCRUMBS ─────────────────────────────────────────── */
 /* Breadcrumb links get the full 44px target like every other control. The
    container's own padding is reduced to compensate, so the trail occupies
-   about the same vertical space as it did at 21px — the tap area grows, the
+   about the same vertical space as it did at 21px: the tap area grows, the
    layout does not. */
 .crumbs {
   font-size: .82rem; color: var(--muted); padding: .3rem 0;
@@ -404,7 +404,7 @@ img { max-width: 100%; height: auto; display: block; }
 .answer-box .eyebrow { margin-bottom: .4rem; }
 .answer-box p { font-size: 1.02rem; color: var(--ink); margin: 0; }
 
-/* Tables. `.table-scroll` is not optional decoration — a cost table with
+/* Tables. `.table-scroll` is not optional decoration: a cost table with
    three columns does not fit 375px, and without this the whole page
    scrolls sideways instead of the table. */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.25rem 0; }
@@ -423,7 +423,7 @@ img { max-width: 100%; height: auto; display: block; }
 .cost-table tr:last-child td { border-bottom: none; }
 /* A linked table cell hands its padding to the link, so the whole cell is the
    tap target rather than just the width of the text. Without this, city names
-   in the comparison table are 18px tall — the smallest targets on the site, on
+   in the comparison table are 18px tall: the smallest targets on the site, on
    the page most likely to be used one-handed. */
 .cost-table td:has(> a) { padding: 0; }
 .cost-table td:has(> a) > a {
@@ -449,7 +449,7 @@ img { max-width: 100%; height: auto; display: block; }
 .highlight-box p { margin: 0; }
 .highlight-box p + p { margin-top: .7rem; }
 
-/* Source/claim disclosure — the wording that must never contradict the
+/* Source/claim disclosure: the wording that must never contradict the
    terms of service. Styled to be read, not skipped. */
 .claim-note {
   font-size: .86rem; color: var(--ink-soft); background: rgba(44,95,124,.05);
@@ -489,7 +489,7 @@ img { max-width: 100%; height: auto; display: block; }
    bullet list: each row is genuinely a term and its value, and a dl reads
    correctly to a screen reader without inventing column headers for a
    two-column table that is not tabular data.
-   Stacked at 375px, two columns only once there is room — the label is the
+   Stacked at 375px, two columns only once there is room: the label is the
    half carrying the provenance ("Services it LISTS"), so it must never be
    the half that wraps into something unreadable. */
 .fact-list { display: grid; gap: .55rem 1rem; margin: .9rem 0 0; }
@@ -505,7 +505,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* The table is complete and readable with JavaScript off. The sort
    buttons are injected by script and only appear if the script runs, so
    there is never a dead control. Numeric columns sort highest-first on the
-   first click — AirProHQ shipped lowest-first, which is backwards for
+   first click: AirProHQ shipped lowest-first, which is backwards for
    someone comparing options. */
 .cmp-controls { display: none; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
 .cmp-controls.ready { display: flex; }
@@ -527,11 +527,11 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ════════════════════════════════════════════════════════════
-   WIDER SCREENS — additive only. Everything above is the phone
+   WIDER SCREENS: additive only. Everything above is the phone
    layout and stays correct if these never apply.
    ════════════════════════════════════════════════════════════ */
 
-@media (min-width: 34em) {          /* ~544px — large phones */
+@media (min-width: 34em) {          /* ~544px: large phones */
   :root { --gut: 1.35rem; }
   .grid-3, .grid-2 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .stat-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
@@ -539,7 +539,7 @@ img { max-width: 100%; height: auto; display: block; }
   .footer-bottom { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
 }
 
-@media (min-width: 48em) {          /* ~768px — tablet */
+@media (min-width: 48em) {          /* ~768px: tablet */
   :root { --gut: 1.5rem; }
   .section { padding: 3.5rem 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -548,7 +548,7 @@ img { max-width: 100%; height: auto; display: block; }
   .prose { font-size: 1.06rem; }
 }
 
-@media (min-width: 62em) {          /* ~992px — desktop */
+@media (min-width: 62em) {          /* ~992px: desktop */
   .header-inner { min-height: 66px; }
   .brand { font-size: 1.3rem; }
   .brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
@@ -565,7 +565,7 @@ img { max-width: 100%; height: auto; display: block; }
   .biz-layout { display: grid; grid-template-columns: 1fr 330px; gap: 2.5rem; align-items: start; }
 }
 
-/* Respect a reduced-motion preference — the only motion here is smooth
+/* Respect a reduced-motion preference: the only motion here is smooth
    scrolling and hover transitions, but both are trivially removable. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -575,7 +575,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* ── FIGURES / DIAGRAMS ──────────────────────────────────────
    The SVGs in src/components/diagrams/ carry viewBox plus width and height,
    so they have an intrinsic aspect ratio and the browser reserves the correct
-   box before paint. `height: auto` is what preserves that — setting a fixed
+   box before paint. `height: auto` is what preserves that: setting a fixed
    height here would reintroduce the layout shift the attributes prevent.
 
    Labels are NOT inside the drawings. A 640-unit viewBox scaled into a 350px
@@ -631,7 +631,7 @@ img { max-width: 100%; height: auto; display: block; }
 .fig-legend-plain li { border-bottom: 0; }
 
 /* The marker. Matches the circles in the drawing, and is the only thing tying
-   the two together — keep the colours in step if a diagram changes. */
+   the two together: keep the colours in step if a diagram changes. */
 .fig-num {
   flex: 0 0 1.55rem;
   width: 1.55rem;
@@ -675,7 +675,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Glossary index: the term name is the primary way into each page, so its link
-   takes the full 44px target rather than the inline-link exemption — it is
+   takes the full 44px target rather than the inline-link exemption: it is
    navigation, not a link inside a sentence. Block-level also widens the hit area
    to the full card instead of just the width of the word. */
 .glossary-list h2 a {

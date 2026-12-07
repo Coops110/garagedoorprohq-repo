@@ -5,7 +5,7 @@
 # on-page diagrams. It is the wrong call here: Facebook, X, LinkedIn, Slack,
 # WhatsApp and Discord all decline to render an SVG og:image. The share card has
 # to be a raster, so it is generated once, committed, and served as a static
-# file. Nothing about this runs on Vercel — there is no Pillow in the deploy.
+# file. Nothing about this runs on Vercel: there is no Pillow in the deploy.
 #
 #   pip install pillow
 #   python scripts/build-og-images.py
@@ -16,7 +16,7 @@
 # The site's webfonts (Sora, Inter) are loaded from a CDN at runtime and are not
 # on disk, so the cards use the closest available system face. That means a
 # regeneration on a different machine can differ cosmetically from the committed
-# PNGs — which is fine, because the PNGs are the artefact and they are in git.
+# PNGs: which is fine, because the PNGs are the artefact and they are in git.
 # The fallback chain covers Windows and Linux so this does not hard-fail in CI.
 
 import json
@@ -36,7 +36,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 # render a large card at all.
 W, H = 1200, 630
 
-# Palette lifted from src/styles/global.css. Kept in sync by hand — the CSS is
+# Palette lifted from src/styles/global.css. Kept in sync by hand: the CSS is
 # the source of truth for the site, this is a copy for a non-CSS renderer.
 PAPER = (248, 247, 244)
 CARD = (255, 255, 255)
@@ -74,7 +74,7 @@ def text_width(draw, s, f):
 
 
 def wrap(draw, text, f, max_width):
-    """Greedy word wrap measured against the actual font, not a character count —
+    """Greedy word wrap measured against the actual font, not a character count:
     'Illinois' and 'MMMMMMMM' are not the same width."""
     words, lines, cur = text.split(), [], ''
     for word in words:
@@ -125,7 +125,7 @@ def door_art(d, x, y, w, h):
     d.line([(x + 30, shaft_y), (x + w - 30, shaft_y)], fill=INK, width=6)
 
     # Two spring runs meeting a centre bearing plate. The coil count is derived
-    # from the space actually available on each side of the plate — nine coils at
+    # from the space actually available on each side of the plate: nine coils at
     # 20px was hardcoded, and in a 392px-wide drawing the two runs overran each
     # other in the middle, reading as one dense scribble rather than two springs.
     plate_w = 26
@@ -167,7 +167,7 @@ def card(path, eyebrow, headline, kicker, eyebrow_colour=STEEL):
     img = Image.new('RGB', (W, H), PAPER)
     d = ImageDraw.Draw(img)
 
-    # Signal bar along the bottom — the one element every card shares, so a
+    # Signal bar along the bottom: the one element every card shares, so a
     # thumbnail is recognisable before any text is legible.
     d.rectangle([0, H - 14, W, H], fill=SIGNAL)
 
@@ -238,7 +238,7 @@ def card(path, eyebrow, headline, kicker, eyebrow_colour=STEEL):
 
 
 def site_from_source():
-    """Read name and domain from src/lib/site.js — the same single source of
+    """Read name and domain from src/lib/site.js: the same single source of
     truth the site itself uses. Hardcoding the domain here meant the rebrand to
     garagedoorprohq.com left the old one printed on every card."""
     out = subprocess.run(
@@ -273,7 +273,7 @@ def first_sentence(text, limit=150, floor=45):
     """Opening sentences, up to `limit` characters.
 
     Taking literally the first sentence produced a card whose entire subtitle was
-    "No." — which is exactly right on the page (it answers "can I replace a spring
+    "No.": which is exactly right on the page (it answers "can I replace a spring
     myself?") and useless as a share subtitle. So sentences are accumulated until
     there is at least `floor` characters of actual substance.
     """

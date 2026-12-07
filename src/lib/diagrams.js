@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  DIAGRAM REGISTRY — captions and legends, kept out of the drawings.
+//  DIAGRAM REGISTRY: captions and legends, kept out of the drawings.
 //
 //  A guide or glossary term references a diagram by name; this file supplies
 //  the words. Two reasons it is separated from the .astro components:
@@ -10,7 +10,7 @@
 //     Body-level HTML also honours the reader's font-size setting and is picked
 //     up as page text.
 //  2. Most callouts have a glossary page, so the legend doubles as internal
-//     linking — and every href here is checked by scripts/check-links.py
+//     linking: and every href here is checked by scripts/check-links.py
 //     against the built output, the same as any other link on the site.
 //
 //  Legend numbers MUST match the markers in the drawing. There is no way to
@@ -81,7 +81,7 @@ export const diagrams = {
     ],
   },
 
-  // Legend is generated from the guide's own costTable — see src/lib/costmap.js.
+  // Legend is generated from the guide's own costTable: see src/lib/costmap.js.
   'cost-map': {
     component: 'CostMap',
     dataDriven: true,

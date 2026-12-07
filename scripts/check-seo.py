@@ -26,7 +26,7 @@ DESC_MIN = 70
 
 pages = glob.glob('dist/**/*.html', recursive=True)
 if not pages:
-    sys.exit('  no HTML in dist/ — run `npm run build` first')
+    sys.exit('  no HTML in dist/: run `npm run build` first')
 
 TITLE = re.compile(r'<title>(.*?)</title>', re.S)
 DESC = re.compile(r'<meta name="description" content="(.*?)"', re.S)
@@ -51,7 +51,7 @@ OG_IMAGE_ALT = re.compile(r'<meta property="og:image:alt" content="[^"]+"')
 # Derived from the canonical tags the build actually emitted, never hardcoded. A
 # hardcoded origin silently stops matching after a domain change, at which point
 # every og:image URL looks external and skips the "is this file in the build"
-# check — so the move to garagedoorprohq.com would have quietly disabled the
+# check: so the move to garagedoorprohq.com would have quietly disabled the
 # guard rather than failing loudly.
 def _origin_from_build():
     for f in pages:
@@ -85,7 +85,7 @@ canonicals = {}
 
 def fail(kind, page, detail):
     fails[kind] += 1
-    examples.setdefault(kind, []).append(f'{page} — {detail}')
+    examples.setdefault(kind, []).append(f'{page}: {detail}')
 
 
 for f in pages:
@@ -172,7 +172,7 @@ for f in pages:
     # Callout markers must fit inside their viewBox. Raising the marker radius
     # from 15 to 21 (needed for phone legibility) pushed seven markers past the
     # edge of their drawings, where they render as clipped half-circles. That is
-    # pure arithmetic, so it is checked rather than eyeballed — and eyeballing
+    # pure arithmetic, so it is checked rather than eyeballed: and eyeballing
     # missed it once already.
     for svg in SVG_BLOCK.finditer(html):
         vb = VIEWBOX.search(svg.group(0))
@@ -196,7 +196,7 @@ for url, hits in canonicals.items():
 
 print(f'  pages audited {len(pages)}')
 if not fails:
-    print(f'  ✓ all pass — title ≤{TITLE_MAX}, description {DESC_MIN}–{DESC_MAX}, '
+    print(f'  ✓ all pass: title ≤{TITLE_MAX}, description {DESC_MIN}–{DESC_MAX}, '
           f'one h1, canonical present, unique canonicals, images have alt, '
           f'every inline svg labelled or explicitly decorative, '
           f'og:image present with alt and backed by a real file')

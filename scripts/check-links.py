@@ -18,7 +18,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 pages = glob.glob('dist/**/*.html', recursive=True)
 if not pages:
-    sys.exit('  no HTML in dist/ — run `npm run build` first')
+    sys.exit('  no HTML in dist/: run `npm run build` first')
 
 
 def target(url):

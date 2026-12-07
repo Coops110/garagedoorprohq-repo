@@ -1,11 +1,11 @@
-# Pilot pull — garage door businesses in the four pilot metros.
+# Pilot pull: garage door businesses in the four pilot metros.
 #
 # WHY THIS EXISTS
 # Unlike AirProHQ, garage door work has no unified national licence
 # register (only CA, FL and AZ licence the trade specifically), so
 # Overture Places (Foursquare Open Source Places, Apache 2.0) is the BASE
 # layer here, not an enrichment layer. Apache 2.0 means it can lawfully be
-# stored and republished — Google Places data cannot, whoever sells it.
+# stored and republished: Google Places data cannot, whoever sells it.
 #
 # WHAT CHANGED FROM THE FIRST DRAFT OF THIS SCRIPT
 #   1. Reads Overture straight from S3 with duckdb+httpfs, the way
@@ -16,7 +16,7 @@
 #   2. The category slug is no longer a guess. Verified against the live
 #      2026-07-22.0 release: it is `garage_door_service`. The original
 #      guess `garage_door_supplier` does not exist in the taxonomy.
-#   3. `operating_status = 'open'` — LESSONS-LEARNED requires "confirmed
+#   3. `operating_status = 'open'`: LESSONS-LEARNED requires "confirmed
 #      still trading" before a row is publishable.
 #   4. `addresses[1].region` is pinned per metro. A bounding box is not a
 #      state; without this, a box drawn round a metro silently imports
@@ -25,7 +25,7 @@
 #      '%garage door%' in Houston alone pulls in a gas station, a
 #      condominium, an "investing" business and nine auto repair shops.
 #   6. One S3 scan for all four metros instead of four. The bboxes are
-#      OR'd into a single predicate — 74M rows is a lot to read twice.
+#      OR'd into a single predicate: 74M rows is a lot to read twice.
 #
 # USAGE
 #     pip install duckdb
@@ -41,7 +41,7 @@
 #     data-work/pilot-places.json    published tier, deduplicated
 #     data-work/pilot-review.csv     tier B (name-matched) for eyeballing
 #     ...plus the fill-rate report that decides whether Overture alone is
-#     a strong enough base layer. Nothing here writes to src/data — that
+#     a strong enough base layer. Nothing here writes to src/data: that
 #     is stage-listings.py's job, so this script can be re-run freely.
 
 import csv
@@ -54,7 +54,7 @@ import duckdb
 
 # The report draws a box rule and uses >= glyphs. A Windows console defaults
 # to cp1252 and raises UnicodeEncodeError on both, killing the script AFTER it
-# has already written its output files — which looks like a failed run when it
+# has already written its output files: which looks like a failed run when it
 # is only a failed print. Force UTF-8 on stdout instead of degrading the
 # report to ASCII.
 if hasattr(sys.stdout, 'reconfigure'):
@@ -71,7 +71,7 @@ OUT_DIR.mkdir(exist_ok=True)
 # FL Garage Door Installation Specialty) and one that does not (TX), so the
 # pilot measures Overture-only coverage as well as licence cross-matching.
 #
-# Boxes are wider than a city limit on purpose — the metro is the unit of
+# Boxes are wider than a city limit on purpose: the metro is the unit of
 # search demand, and `region` below stops a wide box crossing a state line.
 # City assignment comes from addresses[1].locality, never from the box.
 PILOT_METROS = {
@@ -89,13 +89,13 @@ TRADE_CATEGORIES = ('garage_door_service', 'door_sales_service')
 # NO CATEGORY-BASED EXCLUSION FOR NAME MATCHES, and that took three attempts
 # to get right. Worth recording, because it is specific to this trade.
 #
-#   Attempt 1 — an allowlist of "plausible" categories. Built from a Houston
+#   Attempt 1: an allowlist of "plausible" categories. Built from a Houston
 #   sample, so `builders` and `hardware_store` were missing, and ~100 Los
 #   Angeles rows with unmistakably real names ("Long Beach Garage Door Repair
 #   Services", "Angel Garage Door Repair Lakewood") vanished silently. The same
 #   failure mode LESSONS-LEARNED describes for filtered reference lists.
 #
-#   Attempt 2 — invert it to a denylist of obviously-wrong categories. Better,
+#   Attempt 2: invert it to a denylist of obviously-wrong categories. Better,
 #   but it still dropped "M.G.A Garage Door Repair Houston TX", "Ohana Garage
 #   Door Repair of Katy" and five more Alpine Garage Door Repair branches,
 #   because Overture files them under `automotive_repair`.
@@ -187,7 +187,7 @@ def fetch():
 def classify(row):
     """Returns (tier, reason). Tier A publishes; tier B goes to review; None
     is dropped. Tier is about *how the row was identified*, never about how
-    good the contractor is — we have no basis for the latter."""
+    good the contractor is: we have no basis for the latter."""
     name = row['name'] or ''
     cat = row['category']
     alts = row['alternates'] or []
@@ -216,7 +216,7 @@ def load_raw():
             'website', 'street', 'city', 'region', 'postcode', 'lng', 'lat']
     if '--from-cache' in sys.argv:
         if not RAW_CACHE.exists():
-            sys.exit(f'  {RAW_CACHE} not found — run without --from-cache first')
+            sys.exit(f'  {RAW_CACHE} not found: run without --from-cache first')
         raw = json.loads(RAW_CACHE.read_text(encoding='utf-8'))
         print(f'  rows from cache {RAW_CACHE}: {len(raw)}')
         return raw
@@ -249,7 +249,7 @@ def main():
 
     # Deduplicate. The same firm appears more than once when Overture holds
     # both a storefront and an office record; keep the higher-confidence one.
-    # Phone is the stronger key — two records sharing a phone are one firm
+    # Phone is the stronger key: two records sharing a phone are one firm
     # even when the names differ ("ABC Garage Doors" / "ABC Garage Door Co").
     by_key = {}
     for r in sorted(kept, key=lambda x: -(x['confidence'] or 0)):
@@ -271,7 +271,7 @@ def main():
 
     # ── the numbers that decide whether Overture alone is enough ──
     print(f'''
-  Overture pilot pull — garage door, 4 metros
+  Overture pilot pull: garage door, 4 metros
   ─────────────────────────────────────────────────────────
   category-verified (publishable tier)   {len(kept)}
     after dedupe by phone / name+city    {len(deduped)}

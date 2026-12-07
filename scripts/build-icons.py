@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-#  BUILD ICONS — favicon.ico, apple-touch-icon.png, logo.png
+#  BUILD ICONS: favicon.ico, apple-touch-icon.png, logo.png
 #
 #  The 2026-10-21 audit found /favicon.ico, /apple-touch-icon.png and
 #  /logo.svg all returning 404. Only public/favicon.svg existed, and an
@@ -14,7 +14,7 @@
 #  rather than pointing the markup at the SVG.
 #
 #  Geometry is redrawn here rather than rasterised from favicon.svg so
-#  there is no cairosvg/rsvg dependency — Pillow is already a local dev
+#  there is no cairosvg/rsvg dependency: Pillow is already a local dev
 #  dependency for build-og-images.py and nothing here runs on Vercel.
 #  Keep this in step with public/favicon.svg by hand if that changes;
 #  they are the same four-panel sectional door under a header, on the
@@ -60,7 +60,7 @@ def draw(size):
 
 written = []
 
-# apple-touch-icon: 180x180, and flattened — iOS ignores transparency and
+# apple-touch-icon: 180x180, and flattened: iOS ignores transparency and
 # composites onto black, which turns a rounded transparent corner into a
 # black notch on the home screen.
 apple = Image.new('RGB', (180, 180), (255, 255, 255))
