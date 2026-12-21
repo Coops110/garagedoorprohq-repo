@@ -222,9 +222,33 @@ function safeJsonLd(obj) {
         }
       } catch (e) { /* private mode / storage disabled: defaults stand */ }
 
+      // Page type, sent with every page view as GA4's built-in
+      // content_group (Reports > Pages and screens > Content group).
+      var p = location.pathname.split('/').filter(Boolean);
+      var pageType = !p.length ? 'home'
+        : p[0] === 'garage-door-repair'
+          ? (p[2] === 'compare' ? 'compare' : ['directory', 'state', 'city', 'listing'][p.length - 1] || 'other')
+        : p[0] === 'guides' ? 'guide'
+        : p[0] === 'glossary' ? 'glossary'
+        : p[0] === 'diagrams' ? 'guide'
+        : p[0] === 'get-listed' ? 'business'
+        : p[0] === 'search' ? 'search'
+        : 'other';
+
       gtag('js', new Date());
-      gtag('config', GA_ID);
+      gtag('config', GA_ID, { content_group: pageType });
+
+      // gtag.js is requested from here, not a static tag, so crawlers that
+      // run JavaScript (headless test browsers, Meta's link previewer,
+      // Lighthouse) never load GA at all. Real people in the Facebook app
+      // don't send these strings. (2026-12-21)
+      if (!navigator.webdriver && !/bot|crawler|spider|facebookexternalhit|meta-externalagent|HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+      }
     </script>
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+    <script src="../scripts/track-events.js"></script>
   </>
 )}

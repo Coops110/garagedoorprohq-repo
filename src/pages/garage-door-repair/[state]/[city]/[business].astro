@@ -234,7 +234,7 @@ const mapEmbed = b.lat != null && b.lng != null
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem;">
           {tel && <a href={tel} class="btn btn-signal">Call {formatPhone(b.phone)}</a>}
           {b.website && (
-            <a href={b.website} class="btn btn-ghost" rel="nofollow noopener" target="_blank">
+            <a href={b.website} data-track="website" class="btn btn-ghost" rel="nofollow noopener" target="_blank">
               Visit website
             </a>
           )}
