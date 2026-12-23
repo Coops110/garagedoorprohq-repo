@@ -137,6 +137,99 @@ export function getBusiness(stateSlug, citySlug, slug) {
   );
 }
 
+// ── WHICH LISTING PAGES GOOGLE IS OFFERED ───────────────────
+//  Chris, 2026-12-23 ("Yes, hide them"): index a listing only when it holds
+//  two or more kinds of fact from the company's own website, or a license
+//  matched to a state register. The rest are `noindex, follow`: still live,
+//  still linked, still in search on the site. 317 in, 380 out on that day.
+//  A listing comes back by itself once it reaches the line.
+const FACT_KINDS = ['services', 'brands', 'since', 'familyOwned'];
+export function factKinds(b) {
+  const f = siteFacts[b.id] || {};
+  return FACT_KINDS.filter((k) => (Array.isArray(f[k]) ? f[k].length : f[k])).length;
+}
+export function isIndexedListing(b) {
+  return factKinds(b) >= 2 || Boolean(b.licenceNumber);
+}
+
+// ── WHAT A COMPANY SAYS ABOUT ITSELF, IN PLAIN WORDS ────────
+export const SERVICE_WORDS = {
+  'spring repair': 'springs',
+  'opener repair': 'openers',
+  'cable repair': 'cables',
+  'off-track': 'doors off their track',
+  'new installation': 'new doors',
+  commercial: 'commercial doors',
+  gates: 'gates',
+  'emergency / 24-7': '24/7 or emergency calls',
+};
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
+export const serviceWords = (list) => listSentence((list || []).map((s) => SERVICE_WORDS[s] || s));
+
+// Rows for a city list: label, value. Every label says who is speaking.
+export function claimRows(b) {
+  const f = siteFactsFor(b);
+  if (!f) return [];
+  return [
+    f.services?.length && ['Says it does', cap(serviceWords(f.services))],
+    f.brands?.length && ['Brands it names', listSentence(f.brands)],
+    f.since && ['Says it began', String(f.since)],
+    f.familyOwned && ['Says it is', 'Family owned'],
+  ].filter(Boolean);
+}
+
+// The order on a city page. Not a quality ranking, and the page says so:
+// companies that mention spring or opener repair first, because that is what
+// most visitors came for, then by the start year each one gives.
+export function sortForCity(a, b) {
+  const tier = (x) => (siteFacts[x.id]?.services || []).some((s) => s === 'spring repair' || s === 'opener repair') ? 0 : 1;
+  const since = (x) => siteFacts[x.id]?.since || 9999;
+  const size = (x) => {
+    const f = siteFacts[x.id] || {};
+    return (f.services?.length || 0) + (f.brands?.length || 0) + (f.since ? 1 : 0) + (f.familyOwned ? 1 : 0);
+  };
+  return tier(a) - tier(b) || since(a) - since(b) || size(b) - size(a)
+    || a.name.localeCompare(b.name) || a.slug.localeCompare(b.slug);
+}
+
+// The nearest other cities we list, by the middle of each city's own
+// listings. Skips cities that are not offered to Google unless there is
+// nothing else, so the links point somewhere useful.
+export function nearestCities(stateSlug, citySlug, n = 3, minCount = 4) {
+  const mid = (c) => {
+    const l = businesses.filter((b) => b.stateSlug === c.stateSlug && b.citySlug === c.citySlug && b.lat != null);
+    return l.length ? [l.reduce((t, b) => t + b.lat, 0) / l.length, l.reduce((t, b) => t + b.lng, 0) / l.length] : null;
+  };
+  const here = mid({ stateSlug, citySlug });
+  if (!here) return [];
+  return cities
+    .filter((c) => c.stateSlug === stateSlug && c.citySlug !== citySlug && c.count >= minCount)
+    .map((c) => ({ c, m: mid(c) }))
+    .filter((x) => x.m)
+    .map(({ c, m }) => ({ c, d: (m[0] - here[0]) ** 2 + ((m[1] - here[1]) * Math.cos((here[0] * Math.PI) / 180)) ** 2 }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, n)
+    .map((x) => x.c);
+}
+
+// What the companies on one city page say about themselves, counted. Null
+// below eight, where a count is an anecdote.
+export function cityFactsSummary(list) {
+  const rows = list.map((b) => siteFactsFor(b)).filter(Boolean);
+  if (rows.length < 8) return null;
+  const count = (s) => rows.filter((r) => r.services?.includes(s)).length;
+  const brands = new Map();
+  for (const r of rows) for (const b of r.brands || []) brands.set(b, (brands.get(b) || 0) + 1);
+  const top = [...brands].sort((a, b) => b[1] - a[1])[0];
+  return {
+    sampled: rows.length,
+    springs: count('spring repair'),
+    openers: count('opener repair'),
+    emergency: count(EMERGENCY_TAG),
+    topBrand: top && top[1] >= 3 ? { name: top[0], n: top[1] } : null,
+  };
+}
+
 // Display order, NOT a quality ranking. Precedence:
 //   1. a verified state license (CA/FL/AZ only: a real external check)
 //   2. completeness of the listing: a street address and website make the
@@ -195,13 +288,6 @@ export function getState(stateSlug) {
   return getAllStates().find((s) => s.stateSlug === stateSlug);
 }
 
-// States where the trade itself is licensed, so a listing there can carry a
-// verified-license badge. Used to decide whether a page should explain the
-// badge or explain its absence: both are better than silence.
-export function stateLicensesTrade(stateCode) {
-  return ['CA', 'FL', 'AZ'].includes(stateCode);
-}
-
 // ── SITE-WIDE STATS (homepage trust bar) ────────────────────
 // No average rating here, for the reason at the top of this file.
 export function getSiteStats() {
@@ -216,6 +302,16 @@ export function getSiteStats() {
 }
 
 // ── FORMATTING ──────────────────────────────────────────────
+// Takes the two date shapes in our data, 2026-11-04 and 07/31/2027.
+export function longDate(value) {
+  const us = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value || '');
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(value || '');
+  const [y, m, d] = us ? [us[3], us[1], us[2]] : iso ? iso.slice(1) : [];
+  if (!y) return value || '';
+  return new Date(Date.UTC(+y, +m - 1, +d))
+    .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
 export function formatCount(n) {
   return (n || 0).toLocaleString('en-US');
 }

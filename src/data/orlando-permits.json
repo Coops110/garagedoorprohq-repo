@@ -1,0 +1,81 @@
+{
+  "source": "City of Orlando, Permit Applications",
+  "url": "https://data.cityoforlando.net/d/ryhf-m453",
+  "from": "2022-01-01",
+  "checkedOn": "2026-12-23",
+  "total": 378,
+  "firms": [
+    {
+      "name": "Precision Overhead Garage Door",
+      "permits": 132,
+      "last": "2026-11-24"
+    },
+    {
+      "name": "Precision Door Service of Central (name cut short in the city’s record)",
+      "permits": 71,
+      "last": "2023-12-05"
+    },
+    {
+      "name": "A1 Garage Door Service",
+      "permits": 59,
+      "last": "2026-12-16",
+      "listing": "/garage-door-repair/florida/orlando/a1-garage-door-service-2/"
+    },
+    {
+      "name": "D and D Garage Doors",
+      "permits": 46,
+      "last": "2026-12-11"
+    },
+    {
+      "name": "Above the Rest Garage Doors",
+      "permits": 31,
+      "last": "2026-09-16"
+    },
+    {
+      "name": "JCS Garage Door Services",
+      "permits": 8,
+      "last": "2024-06-05"
+    },
+    {
+      "name": "Discount Garage Doors",
+      "permits": 7,
+      "last": "2024-08-27"
+    },
+    {
+      "name": "Quality Garage Door Services",
+      "permits": 6,
+      "last": "2025-05-13"
+    },
+    {
+      "name": "Budget Garage Doors",
+      "permits": 5,
+      "last": "2024-05-16"
+    },
+    {
+      "name": "Branch Garage Door Sales",
+      "permits": 4,
+      "last": "2023-02-02"
+    },
+    {
+      "name": "Banko Overhead Doors",
+      "permits": 3,
+      "last": "2026-10-01",
+      "listing": "/garage-door-repair/florida/orlando/banko-overhead-doors/"
+    },
+    {
+      "name": "Dynamic Garage Doors",
+      "permits": 3,
+      "last": "2026-07-10"
+    },
+    {
+      "name": "Go Pro Garage Door Service",
+      "permits": 2,
+      "last": "2026-08-12"
+    },
+    {
+      "name": "Everdoor Garage Doors",
+      "permits": 1,
+      "last": "2026-03-23"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { plain } from './text.js';
 import { SITE, LEGAL } from './site.js';
 import { e164Phone } from './data.js';
 import { licenceIsCurrent } from './licensing.js';
@@ -176,7 +177,8 @@ export function itemListSchema(items, urlFn) {
 
 // Strips tags for schema.org text fields: FAQ answers may carry live links
 // for display, but structured data must be plain text.
-function stripHtml(str) {
+function stripHtml(raw) {
+  const str = plain(raw);
   return String(str).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 }
 

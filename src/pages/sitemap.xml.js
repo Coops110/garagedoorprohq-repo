@@ -1,5 +1,5 @@
 import { SITE, THIN_CITY_NOINDEX_MAX, THIN_STATE_NOINDEX_MAX } from '../lib/site.js';
-import { getAllStates, getAllCities, getAllBusinesses } from '../lib/data.js';
+import { getAllStates, getAllCities, getAllBusinesses, isIndexedListing } from '../lib/data.js';
 import { guides } from '../lib/guides.js';
 import { glossary } from '../lib/glossary.js';
 import attribution from '../data/overture-attribution.json';
@@ -127,9 +127,7 @@ export async function GET() {
   // so without this line the sitemap would submit 35 URLs that tell Google
   // not to index them. That earns a Search Console warning and nothing else.
   //
-  // The LISTINGS inside those cities stay in the sitemap, below. They are not
-  // noindexed, and with "noindex, follow" on the city page they keep an
-  // internal link path as well.
+  // Listings are judged on their own, below, whatever city they are in.
   for (const c of getAllCities().filter((c) => c.count > THIN_CITY_NOINDEX_MAX)) {
     entries.push(url(
       `${base}/garage-door-repair/${c.stateSlug}/${c.citySlug}/`,
@@ -137,7 +135,10 @@ export async function GET() {
     ));
   }
 
-  for (const b of businesses) {
+  // A company page is indexed when we know something about the company: two
+  // facts from its own website, or a matched license (isIndexedListing in
+  // data.js, 2026-12-23). The page template reads the same function.
+  for (const b of businesses.filter(isIndexedListing)) {
     entries.push(url(
       `${base}/garage-door-repair/${b.stateSlug}/${b.citySlug}/${b.slug}/`,
       listingDate(b),
