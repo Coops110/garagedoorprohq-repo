@@ -21,16 +21,19 @@ const schemas = [breadcrumbSchema(crumbs), organizationSchema()];
   canonical="/about/"
   schemas={schemas}
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>About {SITE.name}</h1>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
 
-    <article style="margin-top:1rem;" class="prose">
-      <h1 style="margin:1rem 0 1rem;">About {SITE.name}</h1>
+    <article class="prose">
 
       <p>
         {SITE.name} does two things. It publishes what garage door work actually costs in
-        2026, and it lists the garage door companies operating in a given city. Both are
-        free, and no business pays to be included or promoted.
+        2026, and it lists the garage door companies operating in a given city. Both are free to use, and listing is free.
       </p>
 
       <h2>Why it exists</h2>
@@ -56,10 +59,8 @@ const schemas = [breadcrumbSchema(crumbs), organizationSchema()];
         quality bar a listing has to clear.
       </p>
       <p>
-        In California, Florida and Arizona (the only three states with a contractor register we can check a license number against, and so the only three where this site shows a badge) some listings show a verified license badge.
-        {' '}{CLAIMS.licenceMeaning} In the other 47 states there is no garage door register
-        to check, and those pages say so plainly rather than leaving you to assume a check
-        happened.
+        In California and Florida, some listings show a state license. Those two states license garage door work by name, so there is a record to match a company to.
+        {' '}{CLAIMS.licenceMeaning} Arizona has a contractor register but no garage door category, so listings there never show one. Everywhere else there is no garage door register to check, and those pages say so.
       </p>
 
       {stats.businesses > 0 && (
@@ -139,8 +140,7 @@ const schemas = [breadcrumbSchema(crumbs), organizationSchema()];
       </p>
       <p class="claim-note">
         {LEGAL.legalName}, {LEGAL.address}.
-        {' '}<a href="/terms/">Terms of service</a> ·
-        {' '}<a href="/privacy/">Privacy policy</a>
+        {' '}Read our <a href="/terms/">terms of service</a> and <a href="/privacy/">privacy policy</a>.
       </p>
     </article>
   </div>

@@ -27,11 +27,16 @@ export async function GET() {
 
 Independent directory of garage door companies and garage door cost guides
 for U.S. homeowners. Listings are compiled from openly licensed public
-business data. No business pays for inclusion, position or prominence, and
-we do not rank contractors by quality.
+business data. Listing is free, anything paid for is labeled as advertising, and we do
+not rank contractors by quality.
 
 Cost figures are researched in-house, are national 2026 estimates rather
 than quotes, and carry a visible last-updated date on every guide.
+
+## Tools
+
+- [Quote checker](${base}/): compare a garage door quote with the usual 2026 US range for that job
+- [New door price calculator](${base}/guides/garage-door-replacement-cost/): installed price by size and type
 
 ## Cost guides
 
@@ -51,7 +56,7 @@ pages never sees how they are organized.
 - [Directory](${base}/garage-door-repair/): every state and city covered, and what a listing does and does not assert
 - [Cost guides](${base}/guides/): all ${guides.length} guides with their scope
 - [Glossary](${base}/glossary/): ${glossary.length} terms, each a DefinedTerm page
-${states.filter((s) => s.count >= 3).map((s) => `- [Compare ${s.state} companies](${base}/garage-door-repair/${s.stateSlug}/compare/): sortable table of all ${s.count} ${s.state} listings`).join('\n')}
+${states.filter((s) => s.cityCount > 1).map((s) => `- [Compare ${s.state} cities](${base}/garage-door-repair/${s.stateSlug}/compare/): cities side by side by number of listings`).join('\n')}
 
 ## Directory
 ${states.length === 0 ? `
@@ -68,7 +73,7 @@ ${cities.map((c) => `- [Garage door repair in ${c.city}, ${c.stateCode}](${base}
 
 - [About ${SITE.name}](${base}/about/): who runs the site and how it is funded
 - [How we price](${base}/how-we-price/): the method behind every figure in the cost guides, and why there is no metro-level price
-- [Editorial guidelines](${base}/editorial-guidelines/): the quality bar a listing must clear, what a license badge means, and why there are no ratings
+- [Editorial guidelines](${base}/editorial-guidelines/): the quality bar a listing must clear, what a state license on a listing means, and why there are no ratings
 - [Get listed](${base}/get-listed/): free to list; paid promotion is labeled as advertising
 - [Contact](${base}/contact/)
 - [Privacy policy](${base}/privacy/)
@@ -90,13 +95,13 @@ They are the difference between describing it accurately and overstating it.
   date shown on the listing. It is not a check of insurance, pricing,
   qualifications or workmanship, and it does not confirm the license is
   still current now.
-- **Three states keep a contractor register we can check a license number
-  against**, so a license badge is only ever possible in those three. Two of
-  them license garage door work as its own classification. Arizona licenses
-  the contractor rather than the trade and has no garage-door classification:
+- **A listing can show a state license only in California and Florida**, the two
+  states that license garage door work by name. Arizona keeps a contractor
+  register but has no garage-door classification, so no Arizona listing ever
+  shows one:
 ${licenceStates.map(([code, s]) => `  - ${s.state} (${code}): ${s.authority}, ${s.classification || 'NO garage-door classification exists; a license is required for any job over $1,000 or any job needing a permit'}, check at ${s.searchUrl}`).join('\n')}
-  In the other 47 states the absence of a badge means there is no register to
-  check, not that a check failed.
+  In every state, a listing with no license shown means we have not matched one.
+  It does not mean the company is unlicensed.
 - **${CLAIMS.listingMeaning}** We have not visited these businesses, inspected
   their work or spoken to their customers, and we do not rank them by quality.
 - **Cost figures are national 2026 estimates, not quotes.** Ranges vary by

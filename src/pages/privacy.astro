@@ -37,7 +37,7 @@ const cookies = [
 
 const recipients = [
   ['Google LLC', 'Web fonts on every page; embedded Google Maps on business profile pages' + (GA_ID ? '; Google Analytics' : ''), 'United States'],
-  ['Vercel Inc.', 'Website hosting. Server logs may include IP addresses.', 'United States'],
+  ['Cloudflare, Inc.', 'Website hosting. Server logs may include IP addresses.', 'United States'],
   ...(SITE.web3FormsKey ? [['Web3Forms', 'Delivers listing enquiries submitted through our form', 'United States']] : []),
 ];
 ---
@@ -46,14 +46,16 @@ const recipients = [
   description={`How ${SITE.name} collects, uses and protects your personal data, the cookies we set, and your rights under UK and EU data protection law.`}
   canonical="/privacy/"
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>Privacy Policy</h1>
+      <p class="byline">Last updated: {LEGAL.updated.privacy}</p>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
 
-    <article style="margin-top:1rem;">
-      <h1 style="margin:1rem 0 .5rem;">Privacy Policy</h1>
-      <p class="muted" style="margin:0 0 2rem;font-size:.85rem;">
-        Last updated: {LEGAL.updated.privacy}
-      </p>
+    <article>
 
       <div class="prose">
         <h2>Who we are</h2>
@@ -130,13 +132,13 @@ const recipients = [
             policy and the table below first, and ask for consent before setting anything.
           </p>
         )}
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
           <table class="cost-table">
             <caption>Cookies and browser storage used on this website</caption>
             <thead>
               <tr>
                 <th scope="col">Name</th><th scope="col">Type</th>
-                <th scope="col">Purpose</th><th scope="col" style="text-align:right;">Expires</th>
+                <th scope="col">Purpose</th><th scope="col" class="num-h">Expires</th>
               </tr>
             </thead>
             <tbody>
@@ -185,13 +187,13 @@ const recipients = [
         </p>
 
         <h2>Who we share data with</h2>
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
           <table class="cost-table">
             <caption>Service providers who process data on our behalf</caption>
             <thead>
               <tr>
                 <th scope="col">Provider</th><th scope="col">What they do</th>
-                <th scope="col" style="text-align:right;">Location</th>
+                <th scope="col" class="num-h">Location</th>
               </tr>
             </thead>
             <tbody>

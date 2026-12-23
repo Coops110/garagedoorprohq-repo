@@ -119,10 +119,10 @@ export const LEGAL = {
   // page's CONTENT last changed, never the build date: a date that moves on
   // every deploy tells a reader nothing.
   updated: {
-    terms: 'August 11, 2026',
-    privacy: 'October 31, 2026',              // funding and location wording corrected
-    editorialGuidelines: 'October 31, 2026',  // funding wording corrected
-    howWePrice: 'October 31, 2026',           // written this day
+    terms: 'December 23, 2026',
+    privacy: 'December 23, 2026',              // funding and location wording corrected
+    editorialGuidelines: 'December 23, 2026',  // funding wording corrected
+    howWePrice: 'December 23, 2026',           // written this day
   },
   // Full name. /how-we-price/ already said "Chris Cooper" while About said
   // "Chris", and a byline that changes between pages is exactly the signal
@@ -149,11 +149,8 @@ export const LEGAL = {
 //  site's position is that a city with one real company is worth publishing,
 //  it is just not worth asking Google to rank.
 //
-//  At 3 this covers 35 of the 84 cities and 85 of the 699 listings. It falls
-//  hardest on California: 26 of its 44 city pages: because California has
-//  the long tail of Los Angeles neighbourhoods. The listing pages inside
-//  these cities are NOT noindexed: a listing is the page with something
-//  unique on it, and 8 of the 26 licence badges sit in these cities.
+//  The company pages inside these cities are judged on their own: see
+//  isIndexedListing in data.js (Chris, 2026-12-23).
 //
 //  That is also why these pages emit "noindex, follow" rather than the
 //  default "noindex, nofollow". See the note in SEO.astro.
@@ -169,8 +166,6 @@ export const THIN_CITY_NOINDEX_MAX = 3;
 export const THIN_STATE_NOINDEX_MAX = 3;
 
 export const CLAIMS = {
-  // States where the trade itself is licensed and a badge is possible.
-  licenceStates: ['CA', 'FL', 'AZ'],
   licenceMeaning:
     'We check license numbers against the state register; we do not inspect workmanship.',
   listingMeaning:

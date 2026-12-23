@@ -18,14 +18,16 @@ const states = Object.values(LICENCE_STATES);
   description={`How ${SITE.name} builds its directory: the data we use, the bar a listing must clear, what a license badge means, and why we publish no ratings.`}
   canonical="/editorial-guidelines/"
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>Editorial guidelines</h1>
+      <p class="byline">Last updated: {LEGAL.updated.editorialGuidelines}</p>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
 
-    <article style="margin-top:1rem;">
-      <h1 style="margin:1rem 0 .5rem;">Editorial guidelines</h1>
-      <p class="muted" style="margin:0 0 2rem;font-size:.85rem;">
-        Last updated: {LEGAL.updated.editorialGuidelines}
-      </p>
+    <article>
 
       <div class="prose">
         <p>
@@ -72,6 +74,24 @@ const states = Object.values(LICENCE_STATES);
           acquisition. We do not use it, in any form, from any intermediary.
         </p>
 
+        <p>
+          The one exception is our Orlando page. It also counts building permits, from the
+          {' '}<a href="https://data.cityoforlando.net/d/ryhf-m453" rel="nofollow noopener">City of Orlando’s public permit records</a>.
+          A permit count shows who does permitted work there. It is not a recommendation, and it
+          doesn’t change which companies we list or their order.
+        </p>
+
+        <h2>How listings are ordered</h2>
+        <p>
+          On a city page, companies that mention spring or opener repair on their own website come first,
+          then by the start year each one gives. Companies we know less about come after. The order is
+          not a quality ranking.
+        </p>
+        <p>
+          We ask search engines to leave out the pages for companies we know very little about. Those
+          companies stay on their city page, and their own page still works.
+        </p>
+
         <h2>Why there are no star ratings on this site</h2>
         <p>
           Because there is no rating source we are allowed to republish. The dataset above
@@ -106,7 +126,8 @@ const states = Object.values(LICENCE_STATES);
           that is a condition of publishing.
         </p>
 
-        <h2>What a license badge means</h2>
+        <h2>What a state license on a listing means</h2>
+        {/* The Orlando permit table is the one use of city permit data. */}
         <p>
           Three states keep a contractor register we can check a license number against. Two of them license garage door work as its own classification; the third licenses the contractor rather than the trade:
         </p>
@@ -116,9 +137,7 @@ const states = Object.values(LICENCE_STATES);
           ))}
         </ul>
         <p>
-          In those three states a listing may show a <strong>✓ State license verified</strong>
-          {' '}badge. That badge means precisely this: we matched a license number to a
-          record on that state's public register on the date shown on the listing.
+          In California and Florida a listing may show a state license. It means one thing: we matched a license number to an active record on that state's public register, on the date shown on the listing. Arizona listings never show one, because its register has no garage door category to match against.
         </p>
         <p>
           <strong>{CLAIMS.licenceMeaning}</strong> We do not verify insurance, pricing,
@@ -128,10 +147,7 @@ const states = Object.values(LICENCE_STATES);
           and takes about a minute.
         </p>
         <p>
-          In the other 47 states there is no state contractor register we can check a
-          garage door license against, so no listing carries a badge. The absence of a badge outside California, Florida and Arizona
-          means nothing about the business. Those pages explain what to ask for instead,
-          which is proof of liability insurance.
+          In every other state there is no register we can check a garage door license against. If a listing shows no license, anywhere, it means we haven't matched one. It doesn't mean the company is unlicensed. Ask for the number where the state requires one, and for proof of liability insurance everywhere.
         </p>
 
         <h2>How the cost guides are written</h2>

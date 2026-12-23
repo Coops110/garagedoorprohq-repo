@@ -2,9 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE, LEGAL, CLAIMS } from '../lib/site.js';
-import { LICENCE_STATES } from '../lib/licensing.js';
 import { breadcrumbSchema } from '../lib/schema.js';
-import { listSentence } from '../lib/data.js';
 
 const crumbs = [
   { name: 'Home', url: '/' },
@@ -17,7 +15,6 @@ const schemas = [breadcrumbSchema(crumbs)];
 // if AirProHQ's key were reused: land in the wrong inbox. A mailto with a
 // prefilled subject is a worse UX and a strictly better outcome.
 const formLive = Boolean(SITE.web3FormsKey);
-const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.state));
 ---
 <BaseLayout
   {/* The brand grew from GarageDoorHQ to GarageDoorProHQ, so the " | brand"
@@ -29,14 +26,18 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
   canonical="/get-listed/"
   schemas={schemas}
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>Get your garage door business listed</h1>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
 
-    <article style="margin-top:1rem;" class="prose">
-      <h1 style="margin:1rem 0 .75rem;">Get your garage door business listed</h1>
+    <article class="prose">
 
       <div class="answer-box">
-        <span class="eyebrow">The short version</span>
+        
         <p>
           {CLAIMS.placementMeaning} Send us the details below and we will add the
           listing or tell you why not.
@@ -50,19 +51,16 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
         <li><strong>Phone number</strong>: required. We do not publish a listing nobody can ring.</li>
         <li><strong>Website</strong>, if you have one</li>
         <li><strong>What you actually do</strong>: residential repair, installation, openers, commercial, or some mix</li>
-        <li><strong>State license number</strong> if you are in {licenceStates}, so we can verify it</li>
+        <li><strong>State license number</strong> if you are in California or Florida, so we can match it to the state register</li>
       </ul>
 
       <h2>What happens next</h2>
       <p>
         We check the business is real and currently trading, and that garage door work is
-        genuinely what it does. This is not a general contractor directory. If you are in a
-        state with a contractor register (California, Florida or Arizona) and you give us a
-        license number, we look it up on that register. If it matches an active record, the listing gets a
-        {' '}<strong>✓ State license verified</strong> badge and shows the date we checked.
+        genuinely what it does. This is not a general contractor directory. If you are in California or Florida and give us a license number, we look it up on the state register. If it matches an active record, your listing shows the license and the date we checked. Arizona has no garage door category on its register, so we can't show one there, and Texas has no state license for this work.
       </p>
       <p>
-        That badge means one thing only: the number matched the register on that date. It is
+        It means one thing only: the number matched the register on that date. It is
         not a statement about your work, your insurance or your pricing, and our
         {' '}<a href="/editorial-guidelines/">editorial guidelines</a> say so on the record.
       </p>
@@ -112,8 +110,7 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
         <li>
           <strong>Correct it.</strong> Send the business name, the page it is on and
           what is wrong. Phone numbers, addresses and service categories are the
-          usual ones. If you hold a license in California, Florida or Arizona, send
-          the number and we will check it against the register.
+          usual ones. If you hold a license in California or Florida, send the number and we will check it against the register.
         </li>
         <li>
           <strong>Have it removed.</strong> Ask, and it goes. We do not require a
@@ -130,7 +127,7 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
         <form
           action="https://api.web3forms.com/submit"
           method="POST"
-          style="display:grid;gap:.85rem;margin-top:1.5rem;"
+          class="listing-form"
         >
           <input type="hidden" name="access_key" value={SITE.web3FormsKey} />
           <input type="hidden" name="subject" value={`${SITE.name} listing request`} />
@@ -141,36 +138,36 @@ const licenceStates = listSentence(Object.values(LICENCE_STATES).map((s) => s.st
               being hardcoded. */}
           <input type="hidden" name="redirect" value={`${SITE.domain}/get-listed/thanks/`} />
           {/* Honeypot: bots fill it, humans never see it. */}
-          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" />
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" aria-hidden="true" />
 
-          <label>Business name<br />
-            <input type="text" name="business_name" required style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
+          <label class="field">Business name
+            <input type="text" name="business_name" required />
           </label>
-          <label>City and state<br />
-            <input type="text" name="location" required style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
+          <label class="field">City and state
+            <input type="text" name="location" required />
           </label>
-          <label>Phone<br />
-            <input type="tel" name="phone" required style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
+          <label class="field">Phone
+            <input type="tel" name="phone" required />
           </label>
           {/* The form had no email field at all, while the privacy line below
               it promised we would "reply to you": the only way to answer a
               submission was to ring the number. It is also the field Web3Forms
               reads to set reply-to on the notification email, so without it a
               reply goes nowhere useful. Named exactly "email" for that reason. */}
-          <label>Email<br />
-            <input type="email" name="email" required autocomplete="email" style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
+          <label class="field">Email
+            <input type="email" name="email" required autocomplete="email" />
           </label>
-          <label>Website<br />
-            <input type="url" name="website" style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
+          <label class="field">Website
+            <input type="url" name="website" />
           </label>
-          <label>State license number, if you have one<br />
-            <input type="text" name="license" style="width:100%;min-height:var(--tap);padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;" />
+          <label class="field">State license number, if you have one
+            <input type="text" name="license" />
           </label>
-          <label>What you do<br />
-            <textarea name="services" rows="4" style="width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;"></textarea>
+          <label class="field">What you do
+            <textarea name="services" rows="4"></textarea>
           </label>
-          <button type="submit" class="btn btn-signal">Send listing request</button>
-          <p class="muted" style="font-size:.82rem;">
+          <button type="submit" class="btn">Send listing request</button>
+          <p class="muted">
             We use what you send only to process this request and reply to you: see the
             {' '}<a href="/privacy/">privacy policy</a>.
           </p>
