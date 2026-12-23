@@ -27,7 +27,7 @@ const ROLLING = ['4271', '8093', '1546'];
   <rect x="26" y="40" width="74" height="104" rx="12" fill="var(--card)" stroke="var(--signal)" stroke-width="3" />
   <circle cx="63" cy="72" r="13" fill="var(--signal)" />
   {/* the DIP switch bank that identifies a fixed-code unit */}
-  <rect x="42" y="98" width="42" height="32" rx="3" fill="#EDE7D6" stroke="var(--ink-soft)" stroke-width="2" />
+  <rect x="42" y="98" width="42" height="32" rx="3" fill="#E7F0EB" stroke="var(--ink-soft)" stroke-width="2" />
   {Array.from({ length: 4 }, (_, i) => (
     <rect x={47 + i * 9} y={i % 2 ? 114 : 102} width="5" height="12" rx="1" fill="var(--ink)" />
   ))}
@@ -49,7 +49,7 @@ const ROLLING = ['4271', '8093', '1546'];
   {/* ── rolling code, below ── */}
   <rect x="26" y="176" width="74" height="80" rx="12" fill="var(--card)" stroke="var(--steel)" stroke-width="3" />
   <circle cx="63" cy="206" r="13" fill="var(--steel)" />
-  <rect x="44" y="230" width="38" height="12" rx="6" fill="#EDE7D6" stroke="var(--ink-soft)" stroke-width="2" />
+  <rect x="44" y="230" width="38" height="12" rx="6" fill="#E7F0EB" stroke="var(--ink-soft)" stroke-width="2" />
 
   {ROLLING.map((code, i) => (
     <g>

@@ -174,6 +174,98 @@ export const SOURCES = {
     note: 'The open dataset every business listing on this site is built from. Licensed for redistribution, which is why this site carries no ratings, review counts or opening hours. That data is not in it, and the sources that do hold it forbid republishing.',
     checked: '2026-10-31',
   },
+
+  // ── Added 2026-12-23, each opened and read that day ──
+  jlc2025: {
+    id: 'jlc2025',
+    label: '2025 Cost vs. Value Report: garage door replacement',
+    publisher: 'JLC (Journal of Light Construction), © 2025 526 Media Group, Inc.',
+    url: 'https://www.jlconline.com/cost-vs-value/garage-door-replacement/',
+    // Their terms allow the figure in a sentence with the full citation and
+    // the copyright line. Never in a table or a calculator.
+    note: 'A national average of $4,672 for one well-equipped job: a 16 by 7 foot insulated steel door with insulated glass windows, the old door taken away and the opener reused. Our own ranges are not taken from it.',
+    checked: '2026-12-23',
+  },
+  chiSizes: {
+    id: 'chiSizes',
+    label: 'Garage door size chart',
+    publisher: 'C.H.I. Overhead Doors, a door manufacturer',
+    url: 'https://www.chiohd.com/blog/garage-door-size-chart',
+    note: 'The maker’s own statement that most single doors it sees are 8 feet by 7 feet and most doubles are 16 feet by 7 feet.',
+    checked: '2026-12-23',
+  },
+  garagaSizes: {
+    id: 'garagaSizes',
+    label: 'What are standard garage door sizes?',
+    publisher: 'Garaga, a door manufacturer',
+    url: 'https://www.garaga.com/ca/blog/what-are-the-standard-garage-door-sizes',
+    note: 'The most common widths it makes are 8, 9, 10, 12, 14 and 16 feet, in heights of 7 and 8 feet.',
+    checked: '2026-12-23',
+  },
+  wayneDalton: {
+    id: 'wayneDalton',
+    label: 'Models 9100 and 9605 installation instructions and owner’s manual',
+    publisher: 'Wayne Dalton, a door manufacturer',
+    url: 'https://pdf.lowes.com/productdocuments/d6f78a8f-abe6-4a17-9118-6a679ca34f04/63443531.pdf',
+    note: 'Headroom of 11 inches for a 12 inch radius track, 13.5 inches for 15 inch and 6 inches with the low headroom kit, plus 2.5 inches for an opener. Depth of 98 inches by hand and 125 inches with an opener for a door up to 7 feet, and 137 inches with an opener up to 8 feet. A second Wayne Dalton manual gives 102 inches by hand and 3.5 inches of side room.',
+    checked: '2026-12-23',
+  },
+  ibhsDoors: {
+    id: 'ibhsDoors',
+    label: 'Garage doors',
+    publisher: 'Insurance Institute for Business & Home Safety',
+    url: 'https://ibhs.org/garagedoors/',
+    note: 'How a failed garage door raises the pressure inside a house, what the label on a rated door shows, and which tests to look for.',
+    checked: '2026-12-23',
+  },
+  fortifiedDoors: {
+    id: 'fortifiedDoors',
+    label: 'Technical Bulletin FH 2024-04: Garage Doors in High Wind Designations',
+    publisher: 'FORTIFIED Home, Insurance Institute for Business & Home Safety',
+    url: 'https://fortifiedhome.org/wp-content/uploads/FH-2024-04-Garage-Doors-in-High-Wind-Designations-v2.pdf',
+    note: 'What "pressure-rated" means, and an example rating of +23/-29 psf. It also says the door that goes in must match the one that was tested.',
+    checked: '2026-12-23',
+  },
+  tdiWho: {
+    id: 'tdiWho',
+    label: 'WPI-8 fact sheet',
+    publisher: 'Texas Department of Insurance',
+    url: 'https://www.tdi.texas.gov/wind/documents/WPI-8-fact-sheet-eng-sp.pdf',
+    note: 'The 14 coastal counties and the part of Harris County where homeowners may need a windstorm certificate, and the fact that not every repair needs an inspection.',
+    checked: '2026-12-23',
+  },
+  tdiWind: {
+    id: 'tdiWind',
+    label: 'What you need to know about windstorm inspections',
+    publisher: 'Texas Department of Insurance',
+    url: 'https://tdi.texas.gov/tips/need-windstorm-inspection.html',
+    note: 'Most homes need a certificate of compliance to buy a Texas Windstorm Insurance Association policy, and who can inspect the work during and after construction.',
+    checked: '2026-12-23',
+  },
+  tdiMaterials: {
+    id: 'tdiMaterials',
+    label: 'Building to resist windstorms: questions and answers',
+    publisher: 'Texas Department of Insurance',
+    url: 'https://tdi.texas.gov/WIND/faqbuild.html',
+    note: 'The two ways to strengthen a garage door, and the ASTM E330 test that garage doors in Texas must meet.',
+    checked: '2026-12-23',
+  },
+  floridaCode: {
+    id: 'floridaCode',
+    label: 'Product approval search',
+    publisher: 'Florida Building Commission',
+    url: 'https://floridabuilding.org/pr/pr_app_srch.aspx',
+    note: 'The state’s list of approved building products, searchable by FL number.',
+    checked: '2026-12-23',
+  },
+  flHb803: {
+    id: 'flHb803',
+    label: 'CS/CS/HB 803 (2026), chapter 2026-63: building permits and inspections',
+    publisher: 'Florida Legislature',
+    url: 'https://www.flsenate.gov/Session/Bill/2026/803',
+    note: 'In force July 1, 2026. Exempts some work under $7,500 on a single-family home from permits, but not structural, electrical, plumbing, mechanical or gas work, or property in a flood hazard area. It does not say how to class a garage door.',
+    checked: '2026-12-23',
+  },
 };
 
 // Resolve ids to entries, dropping unknown ids loudly rather than rendering

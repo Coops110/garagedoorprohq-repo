@@ -26,6 +26,7 @@
 
 import { guides, PLANNED, bodyWordCount } from '../src/lib/guides.js';
 import { glossary } from '../src/lib/glossary.js';
+import { JOBS } from '../src/lib/quote.js';
 
 const MIN_WORDS = 700;      // guides
 const MIN_TERM_WORDS = 350; // glossary terms: see the note at rule 6
@@ -128,6 +129,17 @@ for (const [label, hits] of ranges) {
   }
 }
 
+// ── 5b: the quote checker must match the tables ─────────────
+// The browser gets its own copy of each repair range (quote.js), so a price
+// changed in a guide and not there would give two answers on one page.
+for (const [id, j] of Object.entries(JOBS)) {
+  const key = j.row.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+  const hits = ranges.get(key);
+  const mine = `$${j.lo}–$${j.hi}`;
+  if (!hits) problems.push(`quote checker job "${id}" names the row "${j.row}", which no guide has`);
+  else if (hits[0].range !== mine) problems.push(`quote checker job "${id}" says ${mine}, but ${hits[0].slug} says ${hits[0].range}`);
+}
+
 // ── 6: thin-page floor ─────────────────────────────────────
 for (const g of guides) {
   const words = bodyWordCount(g);
@@ -178,7 +190,7 @@ const numOf = (s) => WORD_NUM[s.toLowerCase().trim()] ?? Number(s.replace(/,/g, 
 
 const prose = (g) => [
   g.quickAnswer,
-  ...(g.sections || []).flatMap((s) => s.body),
+  ...(g.sections || []).flatMap((s) => [...s.body, ...(s.list || []), ...(s.steps || [])]),
   ...(g.faqs || []).flatMap((f) => f.a),
 ].filter(Boolean).join(' ');
 

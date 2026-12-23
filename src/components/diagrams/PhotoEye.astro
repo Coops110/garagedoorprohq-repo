@@ -19,12 +19,12 @@ const { id = 'dg-photoeye' } = Astro.props;
   <rect x="0" y="0" width="560" height="300" fill="var(--paper)" />
 
   <!-- opening jambs -->
-  <rect x="40" y="20" width="18" height="230" fill="#EFEDE6" stroke="var(--line)" stroke-width="2" />
-  <rect x="502" y="20" width="18" height="230" fill="#EFEDE6" stroke="var(--line)" stroke-width="2" />
+  <rect x="40" y="20" width="18" height="230" fill="#E7F0EB" stroke="var(--line)" stroke-width="2" />
+  <rect x="502" y="20" width="18" height="230" fill="#E7F0EB" stroke="var(--line)" stroke-width="2" />
 
   <!-- part-closed door coming down -->
   {[0, 1].map((i) => (
-    <rect x="58" y={26 + i * 44} width="444" height="40" rx="3" fill="#F3F1EA" stroke="var(--ink-soft)" stroke-width="2" />
+    <rect x="58" y={26 + i * 44} width="444" height="40" rx="3" fill="#E7F0EB" stroke="var(--ink-soft)" stroke-width="2" />
   ))}
 
   <!-- travel arrow: door reversing back up -->

@@ -86,7 +86,7 @@ export const diagrams = {
     component: 'CostMap',
     dataDriven: true,
     caption:
-      'Prices are read from the table below this drawing rather than written into it, so the two cannot disagree. All are national 2026 estimates, not quotes.',
+      'Where the parts are, with the same prices as the table. These are US estimates for 2026, not quotes.',
   },
 
 
@@ -144,6 +144,28 @@ export const diagrams = {
     legend: [
       { n: 1, label: 'Fixed code: note the DIP switch bank inside older remotes' },
       { n: 2, label: 'Rolling code, on every current opener', href: '/glossary/rolling-code/' },
+    ],
+  },
+
+  'door-sizes': {
+    component: 'DoorSizes',
+    caption: 'The two sizes most homes have, drawn to the same scale. The dashed line is an 8 foot high door.',
+    legend: [
+      { n: 1, label: 'Single, 9 by 7 ft' },
+      { n: 2, label: 'Double, 16 by 7 ft' },
+      { n: 3, label: 'The extra foot on an 8 ft high door' },
+    ],
+  },
+
+  'door-clearance': {
+    component: 'DoorClearance',
+    caption: 'The five measurements, from the side and from the front. The figures in the list are for a door up to 7 feet high with a standard track and an opener.',
+    legend: [
+      { n: 1, label: 'Headroom, above the opening', value: '13.5 in' },
+      { n: 2, label: 'Depth, back into the garage', value: '125 in' },
+      { n: 3, label: 'Height of the opening' },
+      { n: 4, label: 'Width of the opening' },
+      { n: 5, label: 'Side room, on each side', value: '3.5 in' },
     ],
   },
 };
