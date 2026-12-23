@@ -60,7 +60,7 @@ export const diagrams = {
   'balance-test': {
     component: 'BalanceTest',
     caption:
-      'The free diagnostic, and the one that tells a spring fault from an opener fault. Pull the release cord, lift the door to waist height by hand, and let go.',
+      'The free diagnostic, and the one that tells a spring fault from an opener fault. With the door fully closed and the springs and cables looking normal, pull the release cord, lift the door to waist height by hand, and let go. Keep hands and feet clear.',
     legend: [
       { n: 1, label: 'Balanced: stays where you left it', href: '/glossary/door-balance/' },
       { n: 2, label: 'Too little tension: slides shut. Springs are the fault.' },

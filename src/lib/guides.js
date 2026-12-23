@@ -168,7 +168,7 @@ export const guides = [
         ['Extension springs, pair', '$120 – $300'],
         ['Torsion spring, one', '$180 – $350'],
         ['Torsion spring, pair', '$250 – $550'],
-        ['High-cycle torsion pair (25,000 cycle)', '$300 – $630'],
+        ['High-cycle torsion pair (25,000 cycle)', '$290 – $630'],
         ['Torsion pair, double-width door', '$350 – $600'],
         ['Spring pair plus cables and rollers', '$380 – $800'],
       ],
@@ -274,7 +274,7 @@ export const guides = [
     dateModified: '2026-12-23',
     readTime: 9,
     quickAnswer:
-      'Most garage door opener repairs cost $100–$300 in 2026. Sensor realignment is $85–$200, a drive gear or capacitor $120–$300, a logic board $150–$400. A replacement opener installed runs $300–$700, which splits into $150–$400 for the unit and $150–$300 of labor. If the repair exceeds half the replacement cost and the unit is over ten years old, replace it.',
+      'Most garage door opener repairs cost $100–$300 in 2026. Sensor realignment is $85–$200, a capacitor $120–$250, a drive gear $120–$300, a logic board $150–$400. A replacement opener installed runs $300–$700, which splits into $150–$400 for the unit and $150–$300 of labor. If the repair exceeds half the replacement cost and the unit is over ten years old, replace it.',
     costTable: {
       caption: 'Garage door opener repair, replacement and installation, installed cost 2026',
       rows: [
@@ -319,7 +319,7 @@ export const guides = [
         body: [
           'Two faults account for a large share of service calls and neither needs a technician. If the door closes a few inches then reverses and the opener light flashes, the photo-eye sensors near the floor are misaligned or blocked: a cobweb, a leaf, a bike wheel, or a bracket knocked out of line. They should face each other with a steady indicator light. Wipe both lenses and nudge one until the light is solid.',
           'If nothing responds to the remote but the wall button works, it is the remote: a battery or, at worst, a $40–$120 replacement. If nothing responds to anything and there is no light, check the outlet and the breaker before booking anyone.',
-          'Beyond that, stop. The next tier of faults involves stored spring tension and mains-connected boards, and a technician’s diagnostic fee of $75–$150 is normally credited against the repair anyway.',
+          'Beyond that, stop. The next tier of faults involves stored spring tension and wired to household power boards, and a technician’s diagnostic fee of $75–$150 is normally credited against the repair anyway.',
         ],
       },
       {
@@ -335,7 +335,7 @@ export const guides = [
         body: [
           'A burnt-out motor is the end. So is a cracked housing, a bent rail, or a second board failure on the same unit. Any of those on an opener over ten years old means the money belongs in a replacement.',
           'The rule that keeps this simple: if the quoted repair is more than half the installed price of a new opener, replace instead. At $300–$700 installed, that means a repair quote above roughly $200–$350 on an old unit deserves a direct comparison rather than an automatic yes.',
-          'There is also a safety floor. Any opener made before 1993 predates the federal requirement for photo-eye entrapment protection, and openers from that era should be replaced rather than repaired regardless of what has failed.',
+          'There is also a safety floor. Any opener made before 1993 predates the federal rule on entrapment protection, which most openers meet with photo-eyes, and openers from that era should be replaced rather than repaired regardless of what has failed.',
         ],
       },
       {
@@ -354,14 +354,14 @@ export const guides = [
         body: [
           'Chain drives are the cheapest at $300–$550 installed and the loudest. On a detached garage, the noise is irrelevant and the saving is real.',
           'Belt drives run $400–$700 installed and are markedly quieter, which is the whole argument if there is a bedroom above or beside the garage. Direct-drive and wall-mount jackshaft units sit at or above the top of that range; a jackshaft mounts beside the door rather than on the ceiling, which is the answer for a garage with a low ceiling or overhead storage.',
-          'All current openers include rolling-code remotes and Wi-Fi is now near-standard rather than a premium feature. Battery backup is worth specifying deliberately: without it, a power cut means lifting a heavy door by hand, and in California it is a legal requirement on any residential opener sold or installed. If you are pricing an opener with a new door, start with [the door price calculator](/guides/garage-door-replacement-cost/).',
+          'All current openers include rolling-code remotes and Wi-Fi is now near-standard rather than a premium feature. Battery backup is worth specifying deliberately: without it, a power outage means lifting a heavy door by hand, and in California it is a legal requirement on any residential opener sold or installed. If you are pricing an opener with a new door, start with [the door price calculator](/guides/garage-door-replacement-cost/).',
         ],
       },
       {
         h2: 'One thing to check before blaming the opener',
         diagram: 'balance-test',
         body: [
-          'An opener that strains, stalls partway or reverses under load is frequently a spring problem wearing the opener out, not an opener problem. Pull the release cord, disconnect the door from the opener and lift it by hand. A correctly balanced door lifts with modest effort and stays put when you let go halfway.',
+          'An opener that strains, stalls partway or reverses under load is frequently a spring problem wearing the opener out, not an opener problem. If the door is fully closed and the springs and cables look normal, pull the release cord and lift the door by hand, keeping hands and feet clear. If you can see a broken spring or a loose cable, leave it alone and call a technician. A correctly balanced door lifts with modest effort and stays put when you let go halfway.',
           'If it is heavy, or drops, the springs are the fault and the opener is the symptom. Replacing the opener without fixing that puts a new motor straight back under the same overload, and spring work runs $250–$550, which is money far better spent than $700 on an opener that will fail the same way.',
         ],
       },
@@ -369,7 +369,7 @@ export const guides = [
     faqs: [
       {
         q: 'How much does it cost to repair a garage door opener?',
-        a: 'Most opener repairs cost $100–$300 in 2026. Sensor realignment runs $85–$200, a drive gear or capacitor $120–$300, and a logic board $150–$400. A diagnostic fee of $75–$150 is usual and normally credited against the work.',
+        a: 'Most opener repairs cost $100–$300 in 2026. Sensor realignment runs $85–$200, a capacitor $120–$250, a drive gear $120–$300, and a logic board $150–$400. A diagnostic fee of $75–$150 is usual and normally credited against the work.',
       },
       {
         q: 'Is it worth repairing a garage door opener or should I replace it?',
@@ -423,13 +423,13 @@ export const guides = [
     // "can I replace a garage door spring myself" is a decision, not a
     // method.
     quickAnswer:
-      'No. A wound torsion spring on a standard double garage door holds roughly 150–300 pounds of stored force, released through winding bars that will swing violently if mishandled. The saving over a professional replacement is about $100–$250 of labor. This page does not explain how to do it, on purpose.',
+      'No. A wound torsion spring counterbalances a door that can weigh 300 pounds, and its tension is released through winding bars that will swing violently if mishandled. The saving over a professional replacement is about $100–$250 of labor. This page does not explain how to do it, on purpose.',
     sections: [
       {
         h2: 'What the stored energy actually is',
         diagram: 'torsion-system',
         body: [
-          'A torsion spring does not simply hold a door up. It is wound under tension so that it counterbalances the door’s entire weight: 150 pounds for a typical insulated single, well over 300 for a double. That energy is held in a coil of hardened steel on a bar above your head, and it stays there whether the door is open, closed, or already broken.',
+          'A torsion spring does not simply hold a door up. It is wound under tension so that it counterbalances the door’s entire weight: often around 150 pounds for a single and 300 for a double. That energy is held in a coil of steel on a bar above your head. A spring can hold dangerous tension in any door position, so never assume one is safe.',
           // "Hand and forearm fractures are the common outcome" was the one
           // sentence on this page making a claim about how OFTEN something
           // happens, and nothing cited supported it -- the 2026-11-02 audit's
@@ -462,14 +462,14 @@ export const guides = [
         diagram: 'balance-test',
         body: [
           'Plenty of garage door maintenance carries no stored-energy risk at all. Cleaning and realigning the photo-eye sensors near the floor. Replacing remote batteries. Wiping the tracks out: tracks are cleaned, not greased. Lubricating hinges, rollers and the spring coil itself with a garage-door-specific lubricant, which is the single maintenance job that most extends component life.',
-          'Testing the balance is also safe and worth doing twice a year: pull the release cord, lift the door by hand to waist height and let go. It should stay put. If it slides or slams, the springs need attention, from someone else.',
+          'Testing the balance is worth doing twice a year. Only do this with the door fully closed and the springs and cables looking normal, and keep hands and feet clear of the door. Pull the release cord, lift the door by hand to waist height and let go. It should stay put. If it slides or slams, the springs need attention, from someone else.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Can I replace a garage door spring myself?',
-        a: 'You should not. A wound torsion spring holds 150–300 pounds of stored force on a typical double door, released through winding bars that cause serious hand, arm and head injuries when mishandled. The saving is about $100–$250 of labor.',
+        a: 'You should not. A wound torsion spring counterbalances a door that can weigh 300 pounds, and its tension is released through winding bars that can cause serious injury when mishandled. The saving is about $100–$250 of labor.',
       },
       {
         q: 'Is a broken garage door spring still dangerous?',
@@ -516,7 +516,7 @@ export const guides = [
           // The working is in the header of src/lib/licensing.js.
           'Unlike HVAC or electrical work, garage door installation is not a licensed trade in most of the United States. Two states license it by name: California, through the Contractors State License Board as a C-61/D-28 limited specialty classification, and Florida, through the Department of Business and Professional Regulation as a Garage Door Installation Specialty Contractor.',
           'Arizona is the third state with a register worth checking, but it works differently and the difference matters when you are reading a quote. The Registrar of Contractors has no garage-door classification at all, so an Arizona garage door company holds a general residential or another specialty license. What Arizona does require is a license for any job over $1,000, and for any job needing a permit whatever it costs. So in Arizona the question is not "does this license cover garage doors" but "is this contractor licensed, and does the class cover residential work of this kind".',
-          'Everywhere else, the work either falls under a general contractor license, is licensed only at city or county level, or is not licensed at all. That is not a loophole a contractor is exploiting. It is simply how the trade is regulated, and it means "licensed" is a much weaker signal in most of the country than homeowners assume.',
+          'In most other places, the work either falls under a general contractor license, is licensed only at city or county level, or is not licensed at all. That is not a loophole a contractor is exploiting. It is simply how the trade is regulated, and it means "licensed" is a much weaker signal in most of the country than homeowners assume.',
           'The practical consequence: where there is no license for the trade, verify insurance rather than licensure, and treat a company’s answers about parts, ratings and warranties as your real screening tool.',
         ],
       },
@@ -548,7 +548,7 @@ export const guides = [
       {
         h2: 'Warning signs',
         body: [
-          'A price quoted over the phone for a fault nobody has seen is not a quote, it is a hook. Any honest answer to "how much to fix my garage door" is a range and a diagnostic fee.',
+          'A firm price given over the phone for a fault nobody has seen may not hold once they arrive. Any honest answer to "how much to fix my garage door" is a range and a diagnostic fee.',
           'Pressure to replace the whole door when one part has failed deserves a second opinion, particularly when the replacement is offered at a discount that expires today.',
           'Deep discounts advertised on a service call (a "$29 tune-up") are lead generation, and the profit has to reappear somewhere in the invoice. So does a demand for full payment in cash up front.',
           'For anything over about $1,000, such as [a whole new door](/guides/garage-door-replacement-cost/), get a second quote. The spread between garage door quotes on identical work is wide enough that one phone call regularly pays for itself several times over.',
@@ -558,7 +558,7 @@ export const guides = [
     faqs: [
       {
         q: 'Do garage door installers need a license?',
-        a: 'Two states license the trade by name: California (CSLB C-61/D-28) and Florida (DBPR Garage Door Installation Specialty Contractor). Arizona requires a contractor license for any job over $1,000 or needing a permit, but has no garage-door classification. Everywhere else the work falls under a general contractor license, is licensed locally, or is not licensed at all.',
+        a: 'Of the states we cover, two license the trade by name: California (CSLB C-61/D-28) and Florida (DBPR Garage Door Installation Specialty Contractor). Arizona requires a contractor license for any job over $1,000 or needing a permit, but has no garage-door classification. In most other places the work falls under a general contractor license, is licensed locally, or is not licensed at all.',
       },
       {
         q: 'How do I check if a garage door company is licensed?',
@@ -606,7 +606,7 @@ export const guides = [
     // owns those figures and restating them in a second table is how two
     // pages start disagreeing.
     quickAnswer:
-      'Three checks cost nothing and cover most opener service calls: mains power at the outlet, the photo-eye sensors near the floor, and the emergency release cord. Work through them in that order. If the door starts to close then reverses with the opener light flashing, it is the photo-eyes. If the motor runs but nothing moves, the release cord has been pulled. Beyond those, a diagnostic visit runs $75–$150 and is normally credited against the repair.',
+      'Three checks cost nothing and cover most opener service calls: power at the outlet, the photo-eye sensors near the floor, and the emergency release cord. Work through them in that order. If the door starts to close then reverses with the opener light flashing, it is the photo-eyes. If the motor runs but nothing moves, the release cord has been pulled. Beyond those, a diagnostic visit runs $75–$150 and is normally credited against the repair.',
     sections: [
       {
         h2: 'What should you check first when an opener stops working?',
@@ -630,7 +630,7 @@ export const guides = [
         body: [
           'Two causes, easily told apart by watching the trolley (the carriage that travels along the rail). If the trolley is moving and the door is not, the emergency release has been pulled and the door is simply disconnected. Re-latching is usually a matter of pulling the cord back toward the door and running the opener until the carriage clicks in, though the exact method varies between makes.',
           'One caution that matters more than it sounds: only re-latch, or unlatch, with the door fully closed. Doing it part way open puts the entire weight of the door on whatever is holding it up, and if a spring has already failed, that is nothing at all. A door in that state comes down fast.',
-          'If the trolley is not moving either, and the motor hums rather than turns, that is a failed capacitor or a stripped drive gear. Both run $120–$300 and both are genuine repairs rather than checks. The drive gear is worth knowing about: on chain-drive units it is a plastic part designed to be the one that fails, so a stripped gear usually means the motor is fine.',
+          'If the trolley is not moving either, and the motor hums rather than turns, that is a failed capacitor or a stripped drive gear. A capacitor runs $120–$250 and a drive gear $120–$300. Both are genuine repairs rather than checks. The drive gear is worth knowing about: on chain-drive units it is a plastic part designed to be the one that fails, so a stripped gear usually means the motor is fine.',
         ],
       },
       {
@@ -645,16 +645,16 @@ export const guides = [
       {
         h2: 'The door stops short, or touches down and bounces straight back up',
         body: [
-          'Both symptoms usually point at settings rather than failures. The limit switches tell the opener where the floor and the fully-open position are; the force setting tells it how much resistance should count as an obstruction. Either can drift after a power cut, a service visit, or simply over years.',
+          'Both symptoms usually point at settings rather than failures. The limit switches tell the opener where the floor and the fully-open position are; the force setting tells it how much resistance should count as an obstruction. Either can drift after a power outage, a service visit, or simply over years.',
           'A door that halts a foot short of closed, or that touches the floor and immediately reverses, is typically a limit set slightly wrong. Most openers expose the adjustment as two dials or buttons on the motor head, and professional adjustment runs $85–$175 if you would rather not.',
-          'There is one version of this symptom that is not a settings problem and deserves attention: if the door has also become noticeably harder to lift by hand, the opener is reading genuine resistance and doing exactly what it should. That points at the springs or the rollers, not the opener. Test the balance before touching anything electronic: an unbalanced door will defeat any force setting you choose, and raising the force to compensate removes the protection that setting exists to provide.',
+          'There is one version of this symptom that is not a settings problem and deserves attention: if the door has also become noticeably harder to lift by hand, the opener is reading genuine resistance and doing exactly what it should. That points at the springs or the rollers, not the opener. Have the balance checked before touching anything electronic, and don’t test it yourself if a spring or cable looks damaged: an unbalanced door will defeat any force setting you choose, and raising the force to compensate removes the protection that setting exists to provide.',
         ],
       },
       {
         h2: 'Where the free checks stop',
         body: [
           'The line is easy to state: anything you can see and reach from the floor is fair game. Anything involving the springs, the lift cables, or the inside of the motor head is not.',
-          'The springs above the door hold enough stored energy to cause serious injury, and they stay loaded whether the door is open, closed or already broken. The logic board inside the opener is mains-connected. Neither is a reasonable place to learn, and neither failure is common enough to be worth the risk of finding out.',
+          'The springs above the door hold enough stored energy to cause serious injury, and they can be under tension in any door position. The logic board inside the opener is wired to household power. Neither is a reasonable place to learn, and neither failure is common enough to be worth the risk of finding out.',
           'A diagnostic visit runs $75–$150 and is normally credited against the repair if you go ahead, so calling someone once the free checks are exhausted often costs nothing extra. Ask for the license number when you call, and [look it up yourself](/guides/hiring-a-garage-door-company/). If the door is shut and your car is inside, read [what is safe to try](/guides/car-stuck-in-garage/) first.',
         ],
       },
@@ -666,7 +666,7 @@ export const guides = [
       },
       {
         q: 'My garage door opener motor runs but the door does not move. Why?',
-        a: 'The emergency release cord has been pulled, disconnecting the trolley from the door. Re-latch it with the door fully closed, never part way open. If the trolley itself is not moving and the motor hums, it is usually a capacitor or a stripped drive gear at $120–$300.',
+        a: 'The emergency release cord has been pulled, disconnecting the trolley from the door. Re-latch it with the door fully closed, never part way open. If the trolley itself is not moving and the motor hums, it is usually a capacitor at $120–$250 or a stripped drive gear at $120–$300.',
       },
       {
         q: 'Why does my garage door reverse before it touches the ground?',
@@ -678,11 +678,11 @@ export const guides = [
       },
       {
         q: 'How much does it cost to fix a garage door opener that is not working?',
-        a: 'Most opener repairs run $100–$300. Sensor work is $85–$200, a capacitor or drive gear $120–$300, a logic board $150–$400. Expect a $75–$150 diagnostic fee, usually credited against the repair.',
+        a: 'Most opener repairs run $100–$300. Sensor work is $85–$200, a capacitor $120–$250, a drive gear $120–$300, a logic board $150–$400. Expect a $75–$150 diagnostic fee, usually credited against the repair.',
       },
       {
         q: 'Should I repair or replace an opener that keeps failing?',
-        a: 'If the quoted repair exceeds half the installed price of a replacement and the unit is over ten years old, replace it. Any opener made before 1993 predates the federal photo-eye requirement and should be replaced rather than repaired, whatever has actually failed.',
+        a: 'If the quoted repair exceeds half the installed price of a replacement and the unit is over ten years old, replace it. Any opener made before 1993 predates the federal rule on entrapment protection and should be replaced rather than repaired, whatever has actually failed.',
       },
     ],
     related: ['garage-door-opener-repair-cost', 'garage-door-repair-cost', 'garage-door-maintenance', 'car-stuck-in-garage'],
@@ -725,7 +725,7 @@ export const guides = [
         ['Extension springs, pair', '$120 – $300'],
         ['Torsion spring, one', '$180 – $350'],
         ['Torsion spring, pair', '$250 – $550'],
-        ['High-cycle torsion pair (25,000 cycle)', '$300 – $630'],
+        ['High-cycle torsion pair (25,000 cycle)', '$290 – $630'],
       ],
     },
     sections: [
@@ -775,8 +775,8 @@ export const guides = [
         h2: 'Why this page describes and does not instruct',
         body: [
           'Everything above exists so you can identify what you have, read a quote, and ask a question that gets a straight answer. None of it is a procedure, and that is deliberate rather than an oversight.',
-          'A wound torsion spring on a double door holds roughly 150–300 pounds of stored force, released through winding bars in a controlled sequence. An extension spring at rest in a closed door is a loaded line. Both stay loaded after a failure, and on a two-spring door the survivor is still fully wound after the first has gone. Against that, the labor saved by doing it yourself is around $100–$250. A 2023 ophthalmology case series of seven eye injuries from dislodged springs, every one during an attempted home repair, is in the sources at the end of this page.',
-          'The genuinely useful homeowner skill here is detection, not replacement. Twice a year, with the door closed, pull the release cord, lift the door by hand to waist height and let go. A balanced door stays where you put it. One that slides down or drifts up has a spring losing its rating, and that is the moment to call someone, not the moment to buy tools.',
+          'A wound torsion spring counterbalances a door that can weigh 300 pounds, and a technician releases that tension through winding bars in a controlled sequence. An extension spring at rest in a closed door is a loaded line. On a two-spring door, the second spring can still be fully wound after the first has gone. Against that, the labor saved by doing it yourself is around $100–$250. A 2023 ophthalmology case series of seven eye injuries from dislodged springs, every one during an attempted home repair, is in the sources at the end of this page.',
+          'The genuinely useful homeowner skill here is detection, not replacement. Twice a year, with the door fully closed and the springs and cables looking normal, pull the release cord, lift the door by hand to waist height and let go. A balanced door stays where you put it. One that slides down or drifts up has a spring losing its rating, and that is the moment to call someone, not the moment to buy tools.',
         ],
       },
     ],
@@ -822,13 +822,13 @@ export const guides = [
     title: 'Garage Door Maintenance: What and When',
     h1: 'Garage door maintenance: what to do, and how often',
     description:
-      'Garage door maintenance is four jobs and twenty minutes a year. What to lubricate, what to leave dry, what to test monthly, and what to pay someone for.',
+      'Garage door maintenance is four small jobs, about an hour a year. What to lubricate, what to leave dry, what to test monthly, and what to pay someone for.',
     keyword: 'garage door maintenance',
     datePublished: '2026-08-27',
     dateModified: '2026-12-23',
     readTime: 8,
     quickAnswer:
-      'Garage door maintenance is four jobs and about twenty minutes a year. Test the balance twice a year. Lubricate hinges, rollers and the spring coil twice a year with a garage-door lubricant. Check the photo-eyes and the auto-reverse monthly. Keep the tracks clean: tracks are wiped, never greased. Everything past that involves stored spring tension and belongs to a technician. A professional tune-up runs $75–$150.',
+      'Garage door maintenance is four small jobs that take about an hour a year. Test the balance twice a year. Lubricate hinges, rollers and the spring coil twice a year with a garage-door lubricant. Check the photo-eyes and the auto-reverse monthly. Keep the tracks clean: tracks are wiped, never greased. Everything past that involves stored spring tension and belongs to a technician. A professional tune-up runs $75–$150.',
     costTable: {
       caption: 'Maintenance jobs and common wear parts, installed cost 2026',
       rows: [
@@ -844,7 +844,7 @@ export const guides = [
       {
         h2: 'The balance test, which predicts almost everything else',
         body: [
-          'Twice a year, with the door fully closed, pull the emergency release cord to disconnect the opener. Lift the door by hand to about waist height and let go. A correctly balanced door stays exactly where you left it. If it slides down, or pulls itself upward, the springs are no longer carrying the door’s weight properly.',
+          'Twice a year, with the door fully closed and the springs and cables looking normal, pull the emergency release cord to disconnect the opener. Keep hands and feet clear. Lift the door by hand to about waist height and let go. A correctly balanced door stays exactly where you left it. If it slides down, or pulls itself upward, the springs are no longer carrying the door’s weight properly.',
           'This one test tells you more than any other thing you can do. An unbalanced door transfers its weight onto the opener (a $300–$700 unit designed to overcome friction, not to lift a door) so a spring problem left alone reliably becomes [an opener problem](/guides/garage-door-opener-wont-work/) within months. It is also the earliest warning you will get that a spring is reaching the end of its cycle rating, well before it snaps.',
           'While the door is disconnected, move it through its full travel by hand. It should run smoothly, without grinding, catching, or needing a shove at one particular point. A door that binds in one spot has a track, roller or hinge problem, and finding that while the door still works is far cheaper than finding it when the door jams half open.',
         ],
@@ -862,7 +862,7 @@ export const guides = [
         body: [
           'Once a month, two tests take about a minute each. First, the photo-eyes: with the door closing, wave a broom handle through the beam near the floor. The door should stop and reverse immediately. Then confirm both lenses are clean and both indicator lights are steady rather than blinking.',
           'Second, the auto-reverse on contact. Lay a flat length of timber, or a roll of kitchen towel, on the floor in the door’s path and close the door onto it. The door should touch, sense the resistance and reverse. If it presses down and keeps pressing, the force setting is too high, and raising force to solve a closing problem is exactly how this protection gets defeated.',
-          'Both of these are entrapment protections, and both have been federally required on openers made from 1993 onward. If your opener predates that and has no photo-eyes at all, it should be replaced rather than maintained, no matter how well the motor still runs.',
+          'Both of these protect people from being trapped. Federal rules have required entrapment protection on openers made from 1993 onward, and photo-eyes are the usual way to meet them. If your opener predates that and has no photo-eyes at all, it should be replaced rather than maintained, no matter how well the motor still runs.',
         ],
       },
       {
@@ -878,7 +878,7 @@ export const guides = [
         h2: 'Seals, rust and the bottom of the door',
         diagram: 'door-layers',
         body: [
-          'The bottom seal fails soonest and matters most day to day. It keeps out water, leaves, draughts and rodents, and it perishes from ultraviolet light and repeated compression. Replacement runs $50–$150, and it is one of the few wear parts a capable homeowner can genuinely change, because it slides into a retainer with no stored energy involved anywhere in the job.',
+          'The bottom seal fails soonest and matters most day to day. It keeps out water, leaves, drafts and rodents, and it perishes from ultraviolet light and repeated compression. Replacement runs $50–$150, and it is one of the few wear parts a capable homeowner can genuinely change, because it slides into a retainer with no stored energy involved anywhere in the job.',
           'Check the perimeter weatherstripping on the jambs and header at the same time. On an insulated door with a decent R-value, a gap around the frame gives back a good part of what the insulation is doing. This is usually the cheapest energy fix available on the whole building envelope.',
           'Rust is the slow one, and the one people notice too late. Look at the bottom two feet of a steel door, the bottom fixture, and anywhere water sits after rain. Touching up a chip before it spreads is a five-minute job. A rusted-through bottom section is a panel replacement at $250–$800, on the most visible elevation of most houses.',
         ],
@@ -907,7 +907,7 @@ export const guides = [
       },
       {
         q: 'How do I test if my garage door is balanced?',
-        a: 'With the door closed, pull the emergency release cord, lift the door by hand to waist height and let go. A balanced door stays put. If it slides down or drifts up, the springs need attention from a technician. That is not a homeowner adjustment.',
+        a: 'With the door fully closed and the springs and cables looking normal, pull the emergency release cord, lift the door by hand to waist height and let go. A balanced door stays put. If it slides down or drifts up, the springs need attention from a technician. That is not a homeowner adjustment.',
       },
       {
         q: 'How much does a garage door tune-up cost?',
@@ -1161,7 +1161,7 @@ export const guides = [
       {
         h2: 'What does the Texas coast ask for?',
         body: [
-          'If you want windstorm cover from the Texas Windstorm Insurance Association, most homes need a certificate showing the building work meets the wind code. It is called a WPI-8, and the Texas Department of Insurance issues it. It is easiest to arrange before the work starts. Once a door is up, only a Texas-licensed engineer can inspect it for one.',
+          'If you want windstorm insurance from the Texas Windstorm Insurance Association, most homes need a certificate showing the building work meets the wind code. It is called a WPI-8, and the Texas Department of Insurance issues it. It is easiest to arrange before the work starts. Once a door is up, only a Texas-licensed engineer can inspect it for one.',
           'It applies in 14 counties: Aransas, Brazoria, Calhoun, Cameron, Chambers, Galveston, Jefferson, Kenedy, Kleberg, Matagorda, Nueces, Refugio, San Patricio and Willacy. In Harris County it applies only east of Highway 146, in La Porte, Morgan’s Point, Pasadena, Seabrook and Shoreacres. Most of Houston is outside the line.',
           'Not every repair needs an inspection. The state’s advice is to [ask your local windstorm office before work starts](https://tdi.texas.gov/tips/need-windstorm-inspection.html), on 800-248-6032. An inspector can be a state one, which is free, or an engineer you pay.',
           'Texas says garage doors must be tested to ASTM E330. If you live near the line, start with the companies in [Pearland](/garage-door-repair/texas/pearland/) or [Pasadena](/garage-door-repair/texas/pasadena/) and ask each one how it handles the certificate.',
@@ -1221,7 +1221,7 @@ export const guides = [
     title: 'Car Stuck in the Garage? What to Do',
     h1: 'Car stuck in the garage? Check these before you touch the door',
     description:
-      'Garage door won’t open and your car is inside. How to tell a power cut from a broken spring, when the red cord is safe to pull, and when to call.',
+      'Garage door won’t open and your car is inside. How to tell a power outage from a broken spring, when the red cord is safe to pull, and when to call.',
     keyword: 'car stuck in garage',
     datePublished: '2026-12-23',
     dateModified: '2026-12-23',
@@ -1254,9 +1254,9 @@ export const guides = [
       {
         h2: 'If a spring, cable or track looks wrong',
         body: [
-          'Leave the door exactly where it is. Unplug the opener so nobody presses the button. The springs carry nearly all the weight, and without them the door can weigh 150 pounds or more.',
+          'Leave the door exactly where it is. Unplug the opener so nobody presses the button. If it has a battery backup it can still run, so tell everyone to leave it alone. The springs carry nearly all the weight, and without them the door can weigh 150 pounds or more.',
           'Don’t get friends to lift it. If someone slips, the door comes down on whoever is under it. Don’t try to unwind or replace the spring either. [People have lost their sight doing that](/guides/why-diy-spring-repair-is-dangerous/).',
-          'Call a company and say the car is trapped. Ask for a same-day price before they set off. It is usually the normal repair plus $50–$150.',
+          'Call a company and say the car is trapped. Ask for the service call fee and a likely price range before they set off. It is usually the normal repair plus $50–$150.',
         ],
       },
       {
@@ -1272,7 +1272,7 @@ export const guides = [
           'Only do this if the door is fully closed and the springs, cables and tracks look normal. Federal safety rules make opener makers print the same warning: use the emergency release only when the door is closed if you can, because weak or broken springs can let an open door fall fast.',
         ],
         steps: [
-          'Unplug the opener.',
+          'Unplug the opener. If it has a battery backup it can still run, so make sure nobody presses the button.',
           'Pull the red cord that hangs from the rail. That unhooks the door from the opener.',
           'Lift with both hands from the middle. A healthy door moves with little effort.',
           'If it feels heavy or stops, lower it and leave it. A spring has probably failed.',
