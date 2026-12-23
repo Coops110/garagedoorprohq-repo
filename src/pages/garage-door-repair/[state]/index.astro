@@ -9,7 +9,7 @@ import {
 import {
   licenceInfo, noLicenceGuidance, licenceIsCurrent, LICENCE_STATES,
 } from '../../../lib/licensing.js';
-import { breadcrumbSchema, itemListSchema, faqSchema } from '../../../lib/schema.js';
+import { breadcrumbSchema, itemListSchema } from '../../../lib/schema.js';
 import { fitTitle, fitDescription } from '../../../lib/seo.js';
 
 export function getStaticPaths() {
@@ -53,28 +53,10 @@ const crumbs = [
   { name: s.state, url },
 ];
 
-const faqs = [
-  {
-    q: `How many garage door companies are listed in ${s.state}?`,
-    a: `${CLAIMS.listingMeaning.replace(/\.$/, '')}. We list ${s.count} garage door ${s.count === 1 ? 'company' : 'companies'} across ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'} in ${s.state}${lic ? `, of which ${s.licensedCount} have a license number matched to an active record on the ${lic.authorityShort} register` : ''}.`,
-  },
-  {
-    q: `Do garage door installers need a license in ${s.state}?`,
-    a: lic
-      ? `${lic.licenceRule} You can check any license number yourself on the state register in about a minute.`
-      : `Not as a separate trade. ${s.state} has no garage-door-specific state license, so the work falls under a general contractor license, a local registration, or no license at all depending on the job. Ask for proof of liability insurance instead.`,
-  },
-  {
-    q: `How much does garage door repair cost in ${s.state}?`,
-    a: `Most garage door repairs run $150–$400 nationally, with springs at $250–$550 for a pair and a new opener at $300–$700 installed. Local labor rates move the figure. See our garage door repair cost guide for the full breakdown by job.`,
-  },
-];
-
 const schemas = [
   breadcrumbSchema(crumbs),
   itemListSchema(cities.map((c) => ({ name: `${c.city}, ${c.stateCode}`, ...c })),
     (c) => `/garage-door-repair/${c.stateSlug}/${c.citySlug}/`),
-  faqSchema(faqs),
 ];
 ---
 <BaseLayout
@@ -83,7 +65,7 @@ const schemas = [
     `${s.state} Garage Door Companies`,
   )}
   description={fitDescription(
-    `${s.count} garage door companies across ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'} in ${s.state}. Contact details, service categories${lic ? ` and ${lic.authorityShort} license checks` : ''}.`,
+    `${s.count} garage door ${s.count === 1 ? 'company' : 'companies'} in ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'} across ${s.state}. Phone numbers, what each company says it does${verified.length ? ', matched state licenses' : ''} and usual repair prices.`,
     `Garage door repair and installation companies across ${s.cityCount} cities in ${s.state}, with phone numbers, service categories and local cost guidance.`,
   )}
   canonical={url}
@@ -203,7 +185,7 @@ const schemas = [
             <li>Offered most often: {facts.services.map(([name, n]) => `${name} (${n})`).join(', ')}.</li>
           )}
           {facts.brands.length > 0 && (
-            <li>Opener brands named most often: {facts.brands.map(([name, n]) => `${name} (${n})`).join(', ')}.</li>
+            <li>Brands named most often: {facts.brands.map(([name, n]) => `${name} (${n})`).join(', ')}.</li>
           )}
           {facts.medianSince && (
             <li>

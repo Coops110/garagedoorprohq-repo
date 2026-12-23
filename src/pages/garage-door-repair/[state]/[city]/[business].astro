@@ -61,7 +61,10 @@ const streetToken = (x) => (x?.street || '')
 
 const sameName = getBusinessesByCity(b.stateSlug, b.citySlug).filter((x) => x.name === b.name);
 const myStreet = streetToken(b);
-const dq = sameName.length < 2
+const generic = /^garage door repair$/i.test(b.name.trim());
+const dq = generic
+  ? `${b.city}${b.postalCode ? ` ${b.postalCode}` : ''} Listing`
+  : sameName.length < 2
   ? null
   : b.postalCode && sameName.filter((x) => x.postalCode === b.postalCode).length === 1
     ? `${b.city} ${b.postalCode}`
@@ -165,7 +168,7 @@ const indexed = isIndexedListing(b);
     dq && b.street
       ? `${b.name} at ${b.street}, ${b.city}, ${b.stateCode}. Phone number, service categories and what local garage door repairs typically cost.`
       : null,
-    `${b.name} is a garage door company in ${b.city}, ${b.stateCode}. Contact details, service categories${b.licenceNumber ? ' and license verification' : ''} and local repair costs.`,
+    `${b.name} is a garage door company in ${b.city}, ${b.stateCode}. Contact details, services and local repair costs.`,
     `${b.name}: garage door company in ${b.city}, ${b.stateCode}. Phone number, services and what local garage door repairs typically cost.`,
     `Garage door company in ${b.city}, ${b.stateCode}. Phone number, service categories and what local garage door repair and installation typically costs.`,
   )}
@@ -295,7 +298,7 @@ const indexed = isIndexedListing(b);
                   {i > 0 && (i === nearby.length - 1 ? ' and ' : ', ')}
                   <a href={`/garage-door-repair/${n.stateSlug}/${n.citySlug}/${n.slug}/`}>{n.name}</a>
                 </>
-              ))}.{' '}
+              ))}{nearby[nearby.length - 1].name.endsWith('.') ? '' : '.'}{' '}
             </>
           )}
           You can also <a href={`/garage-door-repair/${state}/${city}/`}>see all {b.city} companies</a>.

@@ -41,7 +41,7 @@ const schemas = [
 ---
 <BaseLayout
   title={fitTitle(
-    `${s.state} Garage Door Companies by City`,
+    `Compare ${s.state} Cities for Garage Door Companies`,
     `Compare ${s.state} Cities`,
   )}
   description={fitDescription(
@@ -127,7 +127,7 @@ const schemas = [
           <strong>License matched</strong> counts the listings where we matched a license number to an active
           {' '}{lic.authority} record. {lic.tradeScope}
           {lic.namesTheTrade
-            ? ' A zero doesn’t mean the companies are unlicensed. It means we haven’t matched a number, often because the license is held under another name.'
+            ? ' A zero doesn’t mean the companies are unlicensed. It means we haven’t matched a number. A license may be held under another name.'
             : ' So every figure in this column is zero, and it will stay that way. It doesn’t mean the companies are unlicensed.'}
         </p>
       )}

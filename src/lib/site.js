@@ -106,7 +106,7 @@ export const LEGAL = {
   // there is a one-month deadline to answer data subject requests.
   contactEmail: SITE.email,
   // Business and tax residency are UK-based, so UK law governs the terms.
-  governingLaw: 'United Kingdom',
+  governingLaw: 'the United Kingdom',
   // Per page, not one shared date. A single `lastUpdated` was wrong the moment
   // /how-we-price/ shipped: that page was written on 2026-10-31 and displayed
   // "11 August 2026", a false freshness signal on the one page whose job is to

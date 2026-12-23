@@ -148,7 +148,7 @@ const schemas = [
         {bare.length > 0 && (
           <div id="bare">
             <h2>{plural(bare.length, 'company', 'companies')} we know less about</h2>
-            <p class="src">We have no website for these companies, or we found no details on it.</p>
+            <p class="src">{bare.length === 1 ? 'We have no website for this company, or its website gave us no details.' : 'We have no website for these companies, or their websites gave us no details.'}</p>
             <ul class="cos">{bare.map((b) => <Slip biz={b} bare dup={isDup(b)} />)}</ul>
           </div>
         )}
@@ -230,7 +230,7 @@ const schemas = [
             We read the websites of {summary.sampled} companies here. {summary.springs} say they repair
             springs, {summary.openers} say they repair openers and {summary.emergency} advertise 24/7 or
             emergency calls.
-            {summary.topBrand && ` ${summary.topBrand.name} is the opener brand named most, by ${summary.topBrand.n}.`}
+            {summary.topBrand && ` ${summary.topBrand.name} is the brand named most, by ${summary.topBrand.n}.`}
           </p>
         )}
       </div>

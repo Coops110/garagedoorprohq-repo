@@ -82,7 +82,7 @@ const newest = long(dated[dated.length - 1]);
           <strong>Arithmetic.</strong> Some figures are not estimates at all. A spring rated
           at 10,000 cycles, on a door opened four times a day, lasts 10,000 ÷ 4 ÷ 365 ≈ 6.8
           years, so the guides say roughly seven, and about three and a half at eight
-          openings a day. There is no judgement in that, and a build check now fails if any
+          openings a day. There is no judgment in that, and a build check now fails if any
           page states a cycle life that does not match the division.
         </p>
         <p>
@@ -125,7 +125,7 @@ const newest = long(dated[dated.length - 1]);
           <li><strong>Not a quote.</strong> Nobody on this site has seen your door. A real quote can sit outside our range for good reasons.</li>
           <li><strong>Not a price we negotiated.</strong> We have no commercial arrangement with any company listed, and no contractor sees these pages before they publish.</li>
           <li><strong>Not sourced from the listings.</strong> The figures are written in the cost guides and read from there by every city and business page. They are not derived from the businesses in the directory.</li>
-          <li><strong>Not a judgement on any company.</strong> A business quoting above our range is not overcharging. It may be more experienced, more insured, or faster.</li>
+          <li><strong>Not a judgment on any company.</strong> A business quoting above our range is not overcharging. It may be more experienced, more insured, or faster.</li>
         </ul>
 
         <h2>How they are kept consistent</h2>
@@ -138,17 +138,17 @@ const newest = long(dated[dated.length - 1]);
         </p>
         <p>
           Every guide carries a visible last-updated date. The current set was last updated
-          {oldest === newest ? `on ${newest}` : `between ${oldest} and ${newest}`}. When a figure changes, everywhere quoting it changes
+          {' '}{oldest === newest ? `on ${newest}` : `between ${oldest} and ${newest}`}. When a figure changes, everywhere quoting it changes
           in the same edit.
         </p>
 
         <h2>What we check, and what we cannot</h2>
         <p>
-          {CLAIMS.licenceMeaning} We can do that in California and Florida, because both license garage door work by name. Arizona licenses the contractor and has no garage door category, and other states have no register for this work. A listing with no license shown hasn’t failed a check.
+          {CLAIMS.licenceMeaning} We can do that in California and Florida, because both license garage door work by name. Every match so far is in California. Arizona licenses the contractor and has no garage door category, and we have no garage door register to check in the other states we list. A listing with no license shown hasn’t failed a check.
         </p>
         <p>
           Where a listing shows what a company offers, that is read from the company's own
-          website. {CLAIMS.siteFactsMeaning}
+          website. These are the company’s claims, not things we checked.
         </p>
         <p>
           The business records themselves come from {attribution.source}, under the

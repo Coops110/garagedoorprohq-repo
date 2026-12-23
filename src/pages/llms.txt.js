@@ -63,11 +63,11 @@ ${states.length === 0 ? `
 No listings are published yet. The directory is being rolled out metro by
 metro. ${base}/garage-door-repair/ explains the current state.
 ` : `
-${states.map((s) => `- [Garage door companies in ${s.state}](${base}/garage-door-repair/${s.stateSlug}/): ${s.count} listings across ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'}`).join('\n')}
+${states.map((s) => `- [Garage door companies in ${s.state}](${base}/garage-door-repair/${s.stateSlug}/): ${s.count} ${s.count === 1 ? 'listing' : 'listings'} across ${s.cityCount} ${s.cityCount === 1 ? 'city' : 'cities'}`).join('\n')}
 
 ### Cities
 
-${cities.map((c) => `- [Garage door repair in ${c.city}, ${c.stateCode}](${base}/garage-door-repair/${c.stateSlug}/${c.citySlug}/): ${c.count} listed${c.licensedCount ? `, ${c.licensedCount} license-verified` : ''}`).join('\n')}
+${cities.map((c) => `- [Garage door repair in ${c.city}, ${c.stateCode}](${base}/garage-door-repair/${c.stateSlug}/${c.citySlug}/): ${c.count} listed${c.licensedCount ? `, ${c.licensedCount} with a matched license` : ''}`).join('\n')}
 `}
 ## About
 
