@@ -279,6 +279,106 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-replacement-cost/",
+      "destination": "/guides/garage-door-replacement-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-replacement-cost-guide/",
+      "destination": "/guides/garage-door-replacement-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/cost-guides/garage-door-replacement-cost/",
+      "destination": "/guides/garage-door-replacement-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/garage-door-replacement-cost/",
+      "destination": "/guides/garage-door-replacement-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/garage-door-replacement-cost-guide/",
+      "destination": "/guides/garage-door-replacement-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-sizes/",
+      "destination": "/guides/garage-door-sizes/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-sizes-guide/",
+      "destination": "/guides/garage-door-sizes/",
+      "permanent": true
+    },
+    {
+      "source": "/cost-guides/garage-door-sizes/",
+      "destination": "/guides/garage-door-sizes/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/garage-door-sizes/",
+      "destination": "/guides/garage-door-sizes/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/garage-door-sizes-guide/",
+      "destination": "/guides/garage-door-sizes/",
+      "permanent": true
+    },
+    {
+      "source": "/wind-rated-garage-doors/",
+      "destination": "/guides/wind-rated-garage-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/wind-rated-garage-doors-guide/",
+      "destination": "/guides/wind-rated-garage-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/cost-guides/wind-rated-garage-doors/",
+      "destination": "/guides/wind-rated-garage-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/wind-rated-garage-doors/",
+      "destination": "/guides/wind-rated-garage-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/wind-rated-garage-doors-guide/",
+      "destination": "/guides/wind-rated-garage-doors/",
+      "permanent": true
+    },
+    {
+      "source": "/car-stuck-in-garage/",
+      "destination": "/guides/car-stuck-in-garage/",
+      "permanent": true
+    },
+    {
+      "source": "/car-stuck-in-garage-guide/",
+      "destination": "/guides/car-stuck-in-garage/",
+      "permanent": true
+    },
+    {
+      "source": "/cost-guides/car-stuck-in-garage/",
+      "destination": "/guides/car-stuck-in-garage/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/car-stuck-in-garage/",
+      "destination": "/guides/car-stuck-in-garage/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/car-stuck-in-garage-guide/",
+      "destination": "/guides/car-stuck-in-garage/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair-prices/",
       "destination": "/guides/garage-door-repair-cost/",
       "permanent": true
@@ -1439,21 +1539,6 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair/gilbert/",
-      "destination": "/garage-door-repair/arizona/gilbert/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-doors/arizona/gilbert/",
-      "destination": "/garage-door-repair/arizona/gilbert/",
-      "permanent": true
-    },
-    {
-      "source": "/arizona/gilbert/",
-      "destination": "/garage-door-repair/arizona/gilbert/",
-      "permanent": true
-    },
-    {
       "source": "/garage-door-repair/richmond/",
       "destination": "/garage-door-repair/texas/richmond/",
       "permanent": true
@@ -1484,21 +1569,6 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair/torrance/",
-      "destination": "/garage-door-repair/california/torrance/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-doors/california/torrance/",
-      "destination": "/garage-door-repair/california/torrance/",
-      "permanent": true
-    },
-    {
-      "source": "/california/torrance/",
-      "destination": "/garage-door-repair/california/torrance/",
-      "permanent": true
-    },
-    {
       "source": "/garage-door-repair/van-nuys/",
       "destination": "/garage-door-repair/california/van-nuys/",
       "permanent": true
@@ -1511,6 +1581,21 @@
     {
       "source": "/california/van-nuys/",
       "destination": "/garage-door-repair/california/van-nuys/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/gilbert/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-doors/arizona/gilbert/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
+      "permanent": true
+    },
+    {
+      "source": "/arizona/gilbert/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
       "permanent": true
     },
     {
@@ -1559,21 +1644,6 @@
       "permanent": true
     },
     {
-      "source": "/garage-door-repair/orange/",
-      "destination": "/garage-door-repair/california/orange/",
-      "permanent": true
-    },
-    {
-      "source": "/garage-doors/california/orange/",
-      "destination": "/garage-door-repair/california/orange/",
-      "permanent": true
-    },
-    {
-      "source": "/california/orange/",
-      "destination": "/garage-door-repair/california/orange/",
-      "permanent": true
-    },
-    {
       "source": "/garage-door-repair/surprise/",
       "destination": "/garage-door-repair/arizona/surprise/",
       "permanent": true
@@ -1586,6 +1656,21 @@
     {
       "source": "/arizona/surprise/",
       "destination": "/garage-door-repair/arizona/surprise/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/torrance/",
+      "destination": "/garage-door-repair/california/torrance/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-doors/california/torrance/",
+      "destination": "/garage-door-repair/california/torrance/",
+      "permanent": true
+    },
+    {
+      "source": "/california/torrance/",
+      "destination": "/garage-door-repair/california/torrance/",
       "permanent": true
     },
     {
@@ -1646,6 +1731,21 @@
     {
       "source": "/texas/la-porte/",
       "destination": "/garage-door-repair/texas/la-porte/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/orange/",
+      "destination": "/garage-door-repair/california/orange/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-doors/california/orange/",
+      "destination": "/garage-door-repair/california/orange/",
+      "permanent": true
+    },
+    {
+      "source": "/california/orange/",
+      "destination": "/garage-door-repair/california/orange/",
       "permanent": true
     },
     {
@@ -2469,6 +2569,11 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-repair/arizona/gilbert/the-painters-custom-finishes/",
+      "destination": "/garage-door-repair/arizona/gilbert/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair/arizona/glendale/aq-glass-arizona-shower-doors-phoenix/",
       "destination": "/garage-door-repair/arizona/glendale/",
       "permanent": true
@@ -2594,6 +2699,11 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-repair/arizona/tempe/renewal-by-andersen/",
+      "destination": "/garage-door-repair/arizona/tempe/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair/california/agoura-hills/aces-garage-door-repair-agoura-hills/",
       "destination": "/garage-door-repair/california/agoura-hills/",
       "permanent": true
@@ -2611,6 +2721,11 @@
     {
       "source": "/garage-door-repair/california/alhambra/garage-door-repair-san-marino/",
       "destination": "/garage-door-repair/california/alhambra/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/california/anaheim/assa-abloy-entrance-systems/",
+      "destination": "/garage-door-repair/california/anaheim/",
       "permanent": true
     },
     {
@@ -2924,6 +3039,11 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-repair/california/orange/precision-high-speed-doors/",
+      "destination": "/garage-door-repair/california/orange/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair/california/pasadena/pasadena-screens/",
       "destination": "/garage-door-repair/california/pasadena/",
       "permanent": true
@@ -3045,6 +3165,11 @@
     },
     {
       "source": "/garage-door-repair/california/torrance/james-price-windows-doors-inc/",
+      "destination": "/garage-door-repair/california/torrance/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/california/torrance/renewal-by-andersen-of-los-angeles/",
       "destination": "/garage-door-repair/california/torrance/",
       "permanent": true
     },
@@ -3174,6 +3299,11 @@
       "permanent": true
     },
     {
+      "source": "/garage-door-repair/texas/houston/laforce/",
+      "destination": "/garage-door-repair/texas/houston/",
+      "permanent": true
+    },
+    {
       "source": "/garage-door-repair/texas/houston/metro-steel-windows-doors/",
       "destination": "/garage-door-repair/texas/houston/",
       "permanent": true
@@ -3216,6 +3346,11 @@
     {
       "source": "/garage-door-repair/texas/houston/the-window-authority-of-houston/",
       "destination": "/garage-door-repair/texas/houston/",
+      "permanent": true
+    },
+    {
+      "source": "/garage-door-repair/texas/humble/commercial-doorways-llc/",
+      "destination": "/garage-door-repair/texas/humble/",
       "permanent": true
     },
     {

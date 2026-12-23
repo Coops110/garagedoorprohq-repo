@@ -33,6 +33,17 @@
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
   },
   {
+    "source": "/garage-door-repair/arizona/gilbert/the-painters-custom-finishes/",
+    "destination": "/garage-door-repair/arizona/gilbert/",
+    "id": "1fe37844-236d-437b-a414-e77f1d770268",
+    "name": "The Painters Custom Finishes",
+    "slug": "the-painters-custom-finishes",
+    "state": "Arizona",
+    "stateCode": "AZ",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it is a painting company. Removed on Chris's yes, 2026-12-23, after its own website was checked."
+  },
+  {
     "source": "/garage-door-repair/arizona/glendale/aq-glass-arizona-shower-doors-phoenix/",
     "destination": "/garage-door-repair/arizona/glendale/",
     "id": "3b24bfc7-324d-47e6-98f5-da39cd6109a2",
@@ -308,6 +319,17 @@
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
   },
   {
+    "source": "/garage-door-repair/arizona/tempe/renewal-by-andersen/",
+    "destination": "/garage-door-repair/arizona/tempe/",
+    "id": "d4972728-829e-41b7-9028-71cf6ffa1959",
+    "name": "Renewal By Andersen",
+    "slug": "renewal-by-andersen",
+    "state": "Arizona",
+    "stateCode": "AZ",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it replaces windows and house doors. Removed on Chris's yes, 2026-12-23, on the brand's Los Angeles site; its own Tempe page is dead."
+  },
+  {
     "source": "/garage-door-repair/california/agoura-hills/aces-garage-door-repair-agoura-hills/",
     "destination": "/garage-door-repair/california/agoura-hills/",
     "id": "08042112-9b70-44d0-b540-0be52bab8ba4",
@@ -350,6 +372,17 @@
     "stateCode": "CA",
     "removedOn": "2026-10-31",
     "reason": "Lead-generation spam: 7 listings on one website under 7 different business names (\"Mike's Garage Door Repair Anaheim\" alongside \"Local Garage Door Repair Calabasas\"). The site itself states services are \"available in ALL cities and states\" and runs a single toll-free number, while being listed here as seven separate local businesses."
+  },
+  {
+    "source": "/garage-door-repair/california/anaheim/assa-abloy-entrance-systems/",
+    "destination": "/garage-door-repair/california/anaheim/",
+    "id": "8ff5a97c-879d-4953-ab13-0d24964d5bea",
+    "name": "ASSA ABLOY Entrance Systems",
+    "slug": "assa-abloy-entrance-systems",
+    "state": "California",
+    "stateCode": "CA",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it sells door access systems to businesses. Removed on Chris's yes, 2026-12-23, after its own website was checked."
   },
   {
     "source": "/garage-door-repair/california/anaheim/local-garage-door-repair/",
@@ -1034,6 +1067,17 @@
     "reason": "Lead-generation spam, removed in the 2026-10-21 batch of 47 (commit 57581a4). That batch edited businesses.json directly and predates this log, so the URL served a bare 404 until this row was backfilled on 2026-10-31."
   },
   {
+    "source": "/garage-door-repair/california/orange/precision-high-speed-doors/",
+    "destination": "/garage-door-repair/california/orange/",
+    "id": "af9001a4-8fba-4423-8abd-1896d2cf9653",
+    "name": "Precision High Speed Doors",
+    "slug": "precision-high-speed-doors",
+    "state": "California",
+    "stateCode": "CA",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it sells automatic doors to businesses. Removed on Chris's yes, 2026-12-23, after its own website was checked."
+  },
+  {
     "source": "/garage-door-repair/california/pasadena/pasadena-screens/",
     "destination": "/garage-door-repair/california/pasadena/",
     "id": "71232ffb-45a2-491a-80cd-e3b3360bd9f7",
@@ -1373,6 +1417,17 @@
     "stateCode": "CA",
     "removedOn": "2026-10-31",
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
+  },
+  {
+    "source": "/garage-door-repair/california/torrance/renewal-by-andersen-of-los-angeles/",
+    "destination": "/garage-door-repair/california/torrance/",
+    "id": "520749dc-5a0a-4d7f-bf89-94509e9e166b",
+    "name": "Renewal by Andersen of Los Angeles",
+    "slug": "renewal-by-andersen-of-los-angeles",
+    "state": "California",
+    "stateCode": "CA",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it replaces windows and house doors. Removed on Chris's yes, 2026-12-23, after its own website was checked."
   },
   {
     "source": "/garage-door-repair/california/torrance/the-glass-guru/",
@@ -1738,6 +1793,17 @@
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
   },
   {
+    "source": "/garage-door-repair/texas/houston/laforce/",
+    "destination": "/garage-door-repair/texas/houston/",
+    "id": "c7a7b88e-14c5-45e1-a2b4-8374fe34eee9",
+    "name": "LAFORCE",
+    "slug": "laforce",
+    "state": "Texas",
+    "stateCode": "TX",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it supplies commercial door frames, doors and hardware. Removed on Chris's yes, 2026-12-23, after its own website was checked."
+  },
+  {
     "source": "/garage-door-repair/texas/houston/metro-steel-windows-doors/",
     "destination": "/garage-door-repair/texas/houston/",
     "id": "3f00ca1e-bc3f-44c8-b576-9970cd5c61d8",
@@ -1835,6 +1901,17 @@
     "stateCode": "TX",
     "removedOn": "2026-10-31",
     "reason": "Not a garage door company: business name identifies a different trade. Removed on Chris's instruction, 2026-10-31, after the audit found glass, window and shower firms listed as garage door businesses."
+  },
+  {
+    "source": "/garage-door-repair/texas/humble/commercial-doorways-llc/",
+    "destination": "/garage-door-repair/texas/humble/",
+    "id": "b4a18158-5db9-46d6-a015-b53ff51058d5",
+    "name": "Commercial Doorways LLC",
+    "slug": "commercial-doorways-llc",
+    "state": "Texas",
+    "stateCode": "TX",
+    "removedOn": "2026-12-23",
+    "reason": "Not a garage door company: it supplies commercial doors, frames and hardware. Removed on Chris's yes, 2026-12-23, after its own website was checked."
   },
   {
     "source": "/garage-door-repair/texas/katy/magnolia-nails-lash-in-katy-tx-77494/",
