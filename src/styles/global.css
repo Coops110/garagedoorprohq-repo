@@ -76,6 +76,7 @@ html {
   /* The calculator's price bar sticks to the bottom of a phone screen. This
      keeps a focused control from hiding behind it. */
   scroll-padding-bottom: 7rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -122,15 +123,24 @@ main > .wrap:last-child, main > .wrap-narrow:last-child { padding-bottom: 72px; 
 .skip-link:focus { left: 0; }
 
 /* ── HEADER ──────────────────────────────────────────────── */
-.site-header { background: #fff; }
+/* Sticky. On a phone the name scrolls away and only the links stay, which
+   the negative top does: 52px is the height of the name row. */
+.site-header { background: #fff; position: sticky; top: -52px; z-index: 20; border-bottom: 3px solid var(--ink); }
 .header-inner {
   max-width: var(--wrap); margin: 0 auto; padding: 10px var(--gut) 6px;
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 28px;
 }
 .brand { font-size: 1.25rem; text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.nav-links a { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; }
-.nav-links a:hover, .nav-links a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+.nav-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3px; width: 100%; }
+.nav-full { display: none; }
+.nav-links a { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; font-weight: 700; border-bottom: 4px solid transparent; }
+.nav-links a:hover, .nav-links a[aria-current] { border-bottom-color: var(--ink); }
+@media (min-width: 700px) {
+  .site-header { top: 0; }
+  .nav-links { width: auto; gap: 0 20px; }
+  .nav-full { display: inline; }
+  .nav-short { display: none; }
+}
 
 /* ── BUTTONS ─────────────────────────────────────────────── */
 .btn, .sheet button {
@@ -433,7 +443,8 @@ td { font-weight: 600; }
 
 @media (min-width: 861px) {
   :root { --gut: 28px; }
-  .nav-links { gap: 0 24px; }
+  .nav-links { gap: 0 28px; }
+  .nav-links a { font-size: 1.125rem; min-height: 56px; }
   .hero { padding-top: 56px; }
   .hero.slim { padding: 20px 0 44px; }
   .hero .say { padding-bottom: 36px; }

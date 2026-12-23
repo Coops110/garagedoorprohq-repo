@@ -1,20 +1,28 @@
 ---
 import { SITE } from '../lib/site.js';
-// Three links, always visible. With no menu button there is nothing to open,
+// The short label is what lets four links fit one row on a small phone.
+// Four links, always visible, and the bar stays on screen while you scroll. With no menu button there is nothing to open,
 // nothing to script and nothing hidden on a phone.
 const links = [
-  ['/', 'Check a quote'],
+  ['/', 'Check a quote', 'Quote'],
   ['/guides/garage-door-replacement-cost/', 'Door cost'],
-  ['/garage-door-repair/', 'Find a company'],
+  ['/garage-door-repair/', 'Companies'],
+  ['/guides/', 'Guides'],
 ];
 const here = Astro.url.pathname;
+// The page itself, or the section it sits in. The longest match wins, so the
+// door cost guide marks Door cost and not Guides.
+const current = links
+  .map(([href]) => href)
+  .filter((h) => (h === '/' ? here === '/' : here.startsWith(h)))
+  .sort((a, b) => b.length - a.length)[0];
 ---
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="brand">{SITE.name}</a>
     <nav class="nav-links" aria-label="Main">
-      {links.map(([href, text]) => (
-        <a href={href} aria-current={here === href ? 'page' : undefined}>{text}</a>
+      {links.map(([href, text, short]) => (
+        <a href={href} aria-current={href === current ? (here === href ? 'page' : 'true') : undefined}>{short ? <><span class="nav-full">{text}</span><span class="nav-short">{short}</span></> : text}</a>
       ))}
     </nav>
   </div>
