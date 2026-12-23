@@ -17,45 +17,30 @@
 #  there is no cairosvg/rsvg dependency: Pillow is already a local dev
 #  dependency for build-og-images.py and nothing here runs on Vercel.
 #  Keep this in step with public/favicon.svg by hand if that changes;
-#  they are the same four-panel sectional door under a header, on the
-#  same steel-to-signal gradient.
+#  they are the same white ticket and pink copy on green.
 #
 #  Usage: python scripts/build-icons.py
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path('public')
-STEEL = (44, 95, 124)    # --steel
-SIGNAL = (217, 72, 15)   # --signal
+INK = (11, 70, 54)       # --ink
+PINK = (251, 199, 210)   # --pink
+WHITE = (255, 255, 255)
 
 
 def draw(size):
     """The favicon mark at any size, drawn in a 64-unit space and scaled."""
-    s = size / 64
-    img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    k = 8                      # draw large, then shrink, so edges stay clean
+    s = size * k / 64
+    img = Image.new('RGBA', (size * k, size * k), INK + (255,))
     d = ImageDraw.Draw(img)
-
-    # Diagonal gradient, steel -> signal, drawn per-row across the diagonal.
-    for i in range(size * 2):
-        t = i / (size * 2 - 1)
-        c = tuple(round(a + (b - a) * t) for a, b in zip(STEEL, SIGNAL))
-        d.line([(i, 0), (0, i)], fill=c + (255,))
-
-    # Rounded-rect mask, matching the SVG's rx=14 at 64 units.
-    mask = Image.new('L', (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=round(14 * s), fill=255)
-    img.putalpha(mask)
-
-    # Four panels under a header, same rects and opacities as the SVG.
-    panels = [(15, 5, 0.95), (24, 6, 0.80), (33, 6, 0.65), (42, 6, 0.50)]
-    for y, h, op in panels:
-        layer = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-        ImageDraw.Draw(layer).rounded_rectangle(
-            [round(14 * s), round(y * s), round(50 * s), round((y + h) * s)],
-            radius=round(2 * s), fill=(255, 255, 255, round(255 * op)),
-        )
-        img = Image.alpha_composite(img, layer)
-    return img
+    for x0, y0, x1, y1, c in [
+        (12, 10, 52, 34, WHITE), (12, 38, 52, 54, PINK),
+        (18, 16, 46, 20, INK), (18, 24, 36, 28, INK), (18, 43.5, 46, 48.5, INK),
+    ]:
+        d.rectangle([x0 * s, y0 * s, x1 * s - 1, y1 * s - 1], fill=c)
+    return img.resize((size, size), Image.LANCZOS)
 
 
 written = []

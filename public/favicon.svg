@@ -1,14 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GarageDoorProHQ">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2C5F7C"/>
-      <stop offset="1" stop-color="#D9480F"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <!-- A sectional garage door: four panels under a header. -->
-  <rect x="14" y="15" width="36" height="5" rx="2" fill="#fff" opacity=".95"/>
-  <rect x="14" y="24" width="36" height="6" rx="2" fill="#fff" opacity=".8"/>
-  <rect x="14" y="33" width="36" height="6" rx="2" fill="#fff" opacity=".65"/>
-  <rect x="14" y="42" width="36" height="6" rx="2" fill="#fff" opacity=".5"/>
+  <!-- A white work ticket on green, torn along a dashed line, with the pink copy below. -->
+  <rect width="64" height="64" fill="#0B4636"/>
+  <rect x="12" y="10" width="40" height="24" fill="#fff"/>
+  <rect x="12" y="38" width="40" height="16" fill="#FBC7D2"/>
+  <path d="M18 18H46M18 26H36" stroke="#0B4636" stroke-width="4"/>
+  <path d="M18 46H46" stroke="#0B4636" stroke-width="5"/>
 </svg>
