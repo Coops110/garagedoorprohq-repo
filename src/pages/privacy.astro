@@ -23,22 +23,22 @@ const cookies = [
     {
       name: '_ga',
       type: 'Analytics',
-      purpose: 'Google Analytics. Distinguishes one visitor from another so we can count unique visitors rather than raw page loads. Only set if you accept analytics cookies.',
+      purpose: 'Google Analytics. Distinguishes one visitor from another so we can count unique visitors rather than raw page loads. Not set if you decline or your browser sends a Global Privacy Control signal. In the UK, the EEA and Switzerland, only set if you accept.',
       expiry: '2 years',
     },
     {
       name: `_ga_${GA_ID.replace(/^G-/, '')}`,
       type: 'Analytics',
-      purpose: 'Google Analytics. Keeps session state for our analytics property so one visit is not counted as several. Only set if you accept analytics cookies.',
+      purpose: 'Google Analytics. Keeps session state for our analytics property so one visit is not counted as several. Not set if you decline or your browser sends a Global Privacy Control signal. In the UK, the EEA and Switzerland, only set if you accept.',
       expiry: '2 years',
     },
   ] : []),
 ];
 
 const recipients = [
-  ['Google LLC', 'Web fonts on every page; embedded Google Maps on business profile pages' + (GA_ID ? '; Google Analytics' : ''), 'United States'],
-  ['Cloudflare, Inc.', 'Website hosting. Server logs may include IP addresses.', 'United States'],
-  ...(SITE.web3FormsKey ? [['Web3Forms', 'Delivers listing enquiries submitted through our form', 'United States']] : []),
+  ['Google LLC', 'Google Maps on company pages, only if you open the map' + (GA_ID ? '; Google Analytics' : ''), 'United States'],
+  ['Cloudflare, Inc.', 'Website hosting, and a page view count that uses no cookies. Server logs may include IP addresses.', 'United States'],
+  ...(SITE.web3FormsKey ? [['Web3Forms', 'Delivers listing inquiries submitted through our form', 'United States']] : []),
 ];
 ---
 <BaseLayout
@@ -96,7 +96,7 @@ const recipients = [
           contractors.
         </p>
         <p>
-          Where a listing shows a verified license, the license number and status come from
+          Where a listing shows a matched license, the license number and status come from
           a public state licensing register. That information is published by the state for
           exactly this purpose, so that consumers can check it.
         </p>
@@ -109,8 +109,8 @@ const recipients = [
 
         <h2>How we use your data, and our lawful basis</h2>
         <ul>
-          <li><strong>Analytics: consent.</strong> We use Google Analytics to see which guides are useful and how people find us. Analytics cookies are set only where you have consented, and you can withdraw consent at any time.</li>
-          <li><strong>Responding to enquiries: legitimate interests.</strong> If you ask to be listed or email us, we use your details to reply and to process the request.</li>
+          <li><strong>Analytics: consent where the law asks for it.</strong> We use Google Analytics to see which guides are useful and how people find us. In the UK, the EEA and Switzerland, analytics cookies are set only if you agree. Everywhere else they are on until you turn them off. You can change your choice at any time.</li>
+          <li><strong>Responding to inquiries: legitimate interests.</strong> If you ask to be listed or email us, we use your details to reply and to process the request.</li>
           <li><strong>Running and securing the site: legitimate interests.</strong> Our host keeps server logs to deliver pages and protect against abuse.</li>
           <li><strong>Directory listings: legitimate interests.</strong> As described above.</li>
         </ul>
@@ -118,8 +118,8 @@ const recipients = [
         <h2>Cookies and similar technologies</h2>
         {GA_ID ? (
           <p>
-            We show a consent banner the first time you visit. If you decline, no analytics
-            cookies are set and any existing ones are deleted; Google Analytics receives
+            If you visit from the UK, the EEA or Switzerland, we show a consent banner the first
+            time. Until you agree, or if you decline, no analytics cookies are set and any existing ones are deleted; Google Analytics receives
             only an anonymous, cookieless signal that a page was viewed, with nothing
             stored on your device. You can change your choice at any time using the
             {' '}<strong>Cookie settings</strong> link in our footer.
@@ -132,7 +132,7 @@ const recipients = [
             policy and the table below first, and ask for consent before setting anything.
           </p>
         )}
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Cookies table">
           <table class="cost-table">
             <caption>Cookies and browser storage used on this website</caption>
             <thead>
@@ -179,15 +179,15 @@ const recipients = [
 
         <h2>Embedded content</h2>
         <p>
-          Business profile pages embed a Google Map so you can see a location, and our
-          pages load fonts hosted by Google. When these load, Google receives your IP
+          Company pages can show a Google Map. It loads only if you choose to open it. When it
+          does, Google receives your IP
           address and may set its own cookies under
           {' '}<a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's privacy policy</a>.
           We do not control that processing.
         </p>
 
         <h2>Who we share data with</h2>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Table">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Companies that process data table">
           <table class="cost-table">
             <caption>Service providers who process data on our behalf</caption>
             <thead>
@@ -238,7 +238,7 @@ const recipients = [
               what the reader can do about it. */}
           This website is aimed at homeowners in the United States. Where the law
           requires your consent before analytics cookies are set: the UK, the EEA and
-          Switzerland. We ask first and set nothing until you agree. Everywhere else
+          Switzerland, we ask first and set nothing until you agree. Everywhere else
           analytics starts on, and you can turn it off at any time from
           <button type="button" class="linklike" onclick="window.garageDoorProHQOpenConsent && window.garageDoorProHQOpenConsent()">cookie settings</button>.
           If your browser sends a Global Privacy Control signal we honor it everywhere,
@@ -251,8 +251,8 @@ const recipients = [
           <li><strong>Analytics data</strong>: retained by Google Analytics for the period set in our account, then deleted automatically.</li>
           <li><strong>Analytics cookies</strong>: up to 2 years, or until you decline or clear them.</li>
           <li><strong>Your consent choice</strong>: stored in your browser until you clear it.</li>
-          <li><strong>Listing enquiries and correspondence</strong>: kept for as long as needed to deal with the request and a reasonable period afterwards, then deleted.</li>
-          <li><strong>Removal requests</strong>. We keep the business name and URL of a removed listing indefinitely, so the page redirects instead of erroring and so a later data refresh cannot re-add it. This is the minimum needed to honour the removal.</li>
+          <li><strong>Listing inquiries and correspondence</strong>: kept for as long as needed to deal with the request and a reasonable period afterwards, then deleted.</li>
+          <li><strong>Removal requests</strong>. We keep the business name and URL of a removed listing indefinitely, so the page redirects instead of erroring and so a later data refresh cannot re-add it. This is the minimum needed to honor the removal.</li>
         </ul>
 
         <h2>Your rights</h2>
@@ -290,7 +290,7 @@ const recipients = [
         <h2>Changes to this policy</h2>
         <p>
           We may update this policy as the site develops: in particular if we introduce
-          advertising or analytics. When we do, we will change the "last updated" date
+          advertising. When we do, we will change the "last updated" date
           above, and where the change affects how we use your data we will ask for your
           consent again.
         </p>

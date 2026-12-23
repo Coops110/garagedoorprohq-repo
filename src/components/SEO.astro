@@ -186,7 +186,9 @@ function safeJsonLd(obj) {
         wait_for_update: 500,
       });
 
-      // 2. Everywhere else: granted. A more specific region always wins
+      // 2. Everywhere else: analytics granted. Ad storage stays denied
+      //    everywhere, because the site runs no ads and the privacy policy
+      //    promises ad cookies only with consent. A more specific region always wins
       //    over this, regardless of command order.
       //
       //    Skipped entirely under GPC. Both this and the GPC block above are
@@ -196,9 +198,9 @@ function safeJsonLd(obj) {
       //    was about.
       if (!gpc) {
         gtag('consent', 'default', {
-          ad_storage: 'granted',
-          ad_user_data: 'granted',
-          ad_personalization: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
           analytics_storage: 'granted',
         });
       }
@@ -214,9 +216,9 @@ function safeJsonLd(obj) {
         if (saved && saved.choice && !(gpc && saved.choice === 'accepted')) {
           var state = saved.choice === 'accepted' ? 'granted' : 'denied';
           gtag('consent', 'update', {
-            ad_storage: state,
-            ad_user_data: state,
-            ad_personalization: state,
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
             analytics_storage: state,
           });
         }
@@ -242,7 +244,10 @@ function safeJsonLd(obj) {
       // run JavaScript (headless test browsers, Meta's link previewer,
       // Lighthouse) never load GA at all. Real people in the Facebook app
       // don't send these strings. (2026-12-21)
-      if (!navigator.webdriver && !/bot|crawler|spider|facebookexternalhit|meta-externalagent|HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) {
+      //
+      // Never loaded under GPC either: the cookie panel tells those visitors
+      // that analytics has not been loaded. (2026-12-23)
+      if (!gpc && !navigator.webdriver && !/bot|crawler|spider|facebookexternalhit|meta-externalagent|HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) {
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
