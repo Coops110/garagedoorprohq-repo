@@ -455,7 +455,7 @@ td { font-weight: 600; }
   .record { padding: 30px 32px; }
   .record + .record { border-top: 0; border-left: 3px dashed var(--ink); }
   .recs { padding-bottom: 64px; }
-  .footer-grid { grid-template-columns: 1.4fr 1.2fr 1fr; gap: 40px; }
+  .footer-grid { gap: 40px; }
   .dg-stack { grid-template-columns: 1fr 1fr; }
   .rows { display: block; }
   .rows label { min-height: var(--tap); }
