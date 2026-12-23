@@ -21,9 +21,9 @@ const index = [
     t: t.term, u: `/glossary/${t.slug}/`, k: 'Glossary', s: t.short,
   })),
   ...getAllCities().map((c) => ({
-    t: `Garage door repair in ${c.city}, ${c.stateCode}`,
+    t: `Garage door companies in ${c.city}, ${c.stateCode}`,
     u: `/garage-door-repair/${c.stateSlug}/${c.citySlug}/`,
-    k: 'City', s: `${c.city} ${c.state} ${c.count} listings`,
+    k: 'City', s: `${c.city} ${c.state} repair ${c.count} listings`,
   })),
   ...getAllBusinesses().map((b) => ({
     t: b.name,
@@ -37,24 +37,20 @@ const index = [
   description={`Search ${SITE.name} cost guides, glossary terms, cities and garage door companies.`}
   noindex={true}
 >
-  <div class="wrap-narrow" style="padding:2rem 1.1rem;">
-    <h1 style="margin-bottom:.75rem;">Search</h1>
+  <section class="hero slim"><div class="wrap-narrow"><h1>Search</h1></div></section>
+  <div class="wrap-narrow flow">
 
-    <form id="searchForm" role="search" style="margin-bottom:1.5rem;">
-      <label for="q" class="sr-only">Search {index.length} pages</label>
+    <form id="searchForm" role="search" class="field">
+      <label for="q">What are you looking for?</label>
       <input
         type="search"
         id="q"
         name="q"
-        placeholder="spring cost, opener, Houston…"
         autocomplete="off"
-        style="width:100%;min-height:var(--tap);padding:.7rem .9rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:1rem;"
       />
     </form>
 
-    <p id="searchStatus" class="muted" style="font-size:.88rem;">
-      Searching {index.length} pages. Type to begin.
-    </p>
+    <p id="searchStatus" role="status">Try “spring”, “opener” or “Houston”.</p>
     <ul class="link-list mt-2" id="searchResults"></ul>
 
     <noscript>
@@ -80,7 +76,7 @@ const index = [
     const needle = q.trim().toLowerCase();
     list.innerHTML = '';
     if (needle.length < 2) {
-      status.textContent = `Searching ${index.length} pages. Type to begin.`;
+      status.textContent = 'Try “spring”, “opener” or “Houston”.';
       return;
     }
     const words = needle.split(/\s+/);

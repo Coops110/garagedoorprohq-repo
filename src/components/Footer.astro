@@ -39,24 +39,17 @@ const _sisterSitesIntentionallyNotLinkedHere = SISTER_SITES.disclose;
 ---
 <footer class="site-footer">
   <div class="wrap">
+    <p>
+      <strong>{SITE.name}</strong> is an independent directory and price guide. We don’t
+      repair doors. Listing is free, anything paid for is labeled as advertising, and
+      paying never changes our prices or what a listing says. Read
+      {' '}<a href="/how-we-price/">how we work out prices</a> or
+      {' '}<a href="/editorial-guidelines/">how we choose listings</a>.
+    </p>
+
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">GarageDoor<em>Pro</em>HQ</div>
-        {/* NOT "ad-supported". The site has no revenue and shows no
-            advertising, so that claimed income it does not have. It survived
-            the 2026-10-31 pass that unified the funding answer on /about/,
-            /privacy/ and /get-listed/, because the footer is on every page
-            and so nobody read it. The full answer is CLAIMS.fundingMeaning
-            on /about/; this is a one-line description of the site, and the
-            honest version of it is shorter. */}
-        <p class="footer-note">
-          A free directory of local garage door contractors and honest repair
-          and installation cost guides for U.S. homeowners.
-        </p>
-      </div>
-
-      <div>
-        <h4>Cost Guides</h4>
+        <h2>Price and repair guides</h2>
         {guides.map((g) => (
           <a href={`/guides/${g.slug}/`}>{g.h1.replace(/:.*$/, '').replace(/ in 2026$/, '')}</a>
         ))}
@@ -65,7 +58,7 @@ const _sisterSitesIntentionallyNotLinkedHere = SISTER_SITES.disclose;
 
       {topCities.length > 0 && (
         <div>
-          <h4>Popular Cities</h4>
+          <h2>Companies by city</h2>
           {topCities.map((c) => (
             <a href={`/garage-door-repair/${c.stateSlug}/${c.citySlug}/`}>
               {`Garage door repair in ${c.city}, ${c.stateCode}`}
@@ -75,36 +68,31 @@ const _sisterSitesIntentionallyNotLinkedHere = SISTER_SITES.disclose;
       )}
 
       <div>
-        <h4>Site</h4>
-        <a href="/garage-door-repair/">Browse all states</a>
+        <h2>This site</h2>
+        <a href="/garage-door-repair/">All states and cities</a>
         {states.map((s) => (
           <a href={`/garage-door-repair/${s.stateSlug}/`}>{s.state}</a>
         ))}
         <a href="/glossary/">Glossary</a>
         <a href="/diagrams/">Free diagrams</a>
         <a href="/about/">About</a>
-        <a href="/editorial-guidelines/">Editorial guidelines</a>
         <a href="/get-listed/">Get listed</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <span>© {year} {SITE.legalName}. Information is provided free for homeowners.</span>
-      <span>
-        Listings compiled from openly licensed public business data · Not affiliated
-        with listed companies · A listing is not a recommendation.
-      </span>
-      <span class="footer-legal">
-        <a href="/privacy/">Privacy policy</a>
-        <a href="/terms/">Terms of service</a>
-        <!-- Consent must be withdrawable as easily as it was given. A real
-             <button>, so it is keyboard-reachable and honest about being an
-             action rather than a link to a page. -->
-        <button type="button" class="consent-reopen" onclick="window.garageDoorProHQOpenConsent && window.garageDoorProHQOpenConsent()">
-          Cookie settings
-        </button>
-      </span>
-    </div>
+    <p>
+      Listings come from openly licensed public business data. We are not affiliated with
+      the companies listed, and a listing is not a recommendation.
+      © {year} {SITE.legalName}.
+    </p>
+    <p class="footer-legal">
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/terms/">Terms of service</a>
+      <!-- Consent must be as easy to withdraw as it was to give. -->
+      <button type="button" class="consent-reopen" onclick="window.garageDoorProHQOpenConsent && window.garageDoorProHQOpenConsent()">
+        Cookie settings
+      </button>
+    </p>
   </div>
 </footer>

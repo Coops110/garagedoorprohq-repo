@@ -46,10 +46,13 @@ import DoorLayers from '../components/diagrams/DoorLayers.astro';
 import WindingCone from '../components/diagrams/WindingCone.astro';
 import TrolleyCord from '../components/diagrams/TrolleyCord.astro';
 import RollingCode from '../components/diagrams/RollingCode.astro';
+import DoorSizes from '../components/diagrams/DoorSizes.astro';
+import DoorClearance from '../components/diagrams/DoorClearance.astro';
 
 const COMPONENTS = {
   TorsionSystem, SpringTypes, PhotoEye, BalanceTest, OpenerTypes,
   SpringLife, DoorLayers, WindingCone, TrolleyCord, RollingCode,
+  DoorSizes, DoorClearance,
 };
 
 // The release set, in reading order rather than registry order: anatomy first,
@@ -72,6 +75,8 @@ const RELEASE = [
   { name: 'opener-types', panels: 2 },
   { name: 'trolley-cord', panels: 1 },
   { name: 'rolling-code', panels: 1 },
+  { name: 'door-sizes', panels: 1 },
+  { name: 'door-clearance', panels: 2 },
 ];
 
 // Same guard as the guide template: a name here with no component rendered as
@@ -105,14 +110,18 @@ const creditHtml =
 ---
 <BaseLayout
   title="Garage Door Diagrams, Free to Reuse"
-  description="Ten original garage door diagrams (springs, cables, safety sensors, openers and door anatomy) drawn in-house and free to reuse with credit."
+  description="Twelve original garage door diagrams (springs, cables, safety sensors, openers and door anatomy) drawn in-house and free to reuse with credit."
   canonical="/diagrams/"
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>Garage door diagrams, free to reuse</h1>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
 
-    <article style="margin-top:1rem;">
-      <h1 style="margin:1rem 0 .5rem;">Garage door diagrams, free to reuse</h1>
+    <article>
 
       <div class="prose">
         <p>
@@ -128,18 +137,18 @@ const creditHtml =
         </p>
 
         <div class="highlight-box">
-          <h2 style="margin-top:0;font-size:1.05rem;">The license, in plain terms</h2>
-          <p style="margin:.4rem 0;">
+          <h2>The license, in plain terms</h2>
+          <p>
             These diagrams are released under
             {' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">Creative Commons Attribution 4.0</a>.
             You may use them anywhere, including commercially, including on a competing
             site, and you may modify them. The single condition is credit with a link.
           </p>
-          <p style="margin:.4rem 0;">Copy this wherever you use one:</p>
-          <p style="margin:.4rem 0;">
-            <code style="display:block;padding:.6rem;background:var(--paper);border:1px solid var(--line);border-radius:4px;font-size:.82rem;overflow-wrap:anywhere;">{creditHtml}</code>
+          <p>Copy this wherever you use one:</p>
+          <p>
+            <code>{creditHtml}</code>
           </p>
-          <p style="margin:.4rem 0 0;font-size:.85rem;" class="muted">
+          <p class="muted">
             Plain text, if you cannot use a link: {credit}
           </p>
         </div>
@@ -153,14 +162,14 @@ const creditHtml =
 
       {items.map(({ name, d, Svg, files }) => (
         <section class="section-sm" data-diagram={name}>
-          <h2 style="font-size:1.2rem;">{d.caption.split(/[.:]/)[0]}</h2>
+          <h2>{d.caption.split(/[.:]/)[0]}</h2>
           <Figure caption={d.caption} legend={d.legend || []}>
             <Svg id={`dl-${name}`} />
           </Figure>
-          <p style="font-size:.85rem;">
+          <p>
             {files.map((f, i) => (
               <>
-                {i > 0 && <span class="muted"> · </span>}
+                {i > 0 && ', '}
                 <a href={`/diagrams/${f}.svg`} download>Download {f}.svg</a>
               </>
             ))}

@@ -1,0 +1,29 @@
+---
+import { telHref, formatPhone, claimRows, siteFactsFor } from '../lib/data.js';
+import { licenceIsCurrent } from '../lib/licensing.js';
+
+// One company on a city page. No star rating, and there must not be one: the
+// only data we may republish carries none (see src/lib/data.js).
+//
+// Every row in the list says who is speaking: "Says it does", "Brands it
+// names". The license line is the one thing we checked, and it goes the day
+// the register's expiry date passes, because a stale badge is a false one.
+// `dup` adds the street to the link for screen readers when two companies in
+// a city share a name.
+const { biz, bare = false, dup = false } = Astro.props;
+const url = `/garage-door-repair/${biz.stateSlug}/${biz.citySlug}/${biz.slug}/`;
+const tel = telHref(biz.phone);
+const rows = bare ? [] : claimRows(biz);
+const zip = /^\d{5}/.test(biz.postalCode || '') ? biz.postalCode.slice(0, 5) : '';
+const where = [biz.street, zip].filter(Boolean).join(', ');
+const services = (siteFactsFor(biz)?.services || []).join('|');
+---
+<li class={bare ? 'nb' : 'co'} data-s={bare ? undefined : services}>
+  <h3><a href={url}>{biz.name}{dup && <span class="sr-only">, {where || 'no street address given'}</span>}</a></h3>
+  {tel && <a class="tel" href={tel}>{formatPhone(biz.phone)}</a>}
+  {where && <p>{where}</p>}
+  {licenceIsCurrent(biz) && <p><strong>State license matched</strong>, number {biz.licenceNumber}</p>}
+  {rows.length > 0 && (
+    <dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  )}
+</li>

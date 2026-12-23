@@ -337,8 +337,8 @@ const active = Boolean(GA_ID);
   .consent-banner {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
     background: var(--ink); color: #fff;
-    box-shadow: 0 -8px 30px rgba(27, 34, 43, 0.22);
-    border-top: 3px solid var(--signal);
+    box-shadow: 0 -3px 0 rgba(0, 0, 0, 0.18);
+    border-top: 3px dashed var(--pink);
     opacity: 0; transform: translateY(100%);
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
@@ -358,34 +358,34 @@ const active = Boolean(GA_ID);
 
   .consent-copy, .consent-settings-body { min-width: 0; }
   .consent-copy h2, .consent-settings-body h2 {
-    font-family: Inter, sans-serif; font-size: 0.95rem; font-weight: 700;
+    font-family: inherit; font-size: 1.05rem; font-weight: 700;
     margin: 0 0 0.3rem; color: #fff; letter-spacing: 0;
   }
   .consent-copy p {
-    margin: 0; font-size: 0.85rem; line-height: 1.5;
-    color: rgba(255, 255, 255, 0.85); max-width: 62ch;
+    margin: 0; font-size: 1rem; line-height: 1.5;
+    color: #fff; max-width: 62ch;
   }
   .consent-copy a { color: #fff; text-decoration: underline; }
-  .consent-copy a:hover { color: var(--amber); }
+  .consent-copy a:hover { color: var(--pink); }
 
   /* The two categories inside the settings panel. Essential shows a fixed
      "Always on" label instead of a control: there is nothing to toggle,
      and a disabled-looking switch reads as broken rather than locked. */
   .consent-categories { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.6rem; }
   .consent-category {
-    padding: 0.7rem 0.85rem; border-radius: 8px;
+    padding: 0.7rem 0.85rem; 
     background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
   }
   .consent-category-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-  .consent-category-name { font-size: 0.88rem; font-weight: 600; color: #fff; cursor: default; }
+  .consent-category-name { font-size: 1rem; font-weight: 600; color: #fff; cursor: default; }
   label.consent-category-name { cursor: pointer; }
   .consent-category-lock {
-    font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.6); flex: 0 0 auto;
+    font-size: 1rem;
+    color: #fff; flex: 0 0 auto;
   }
   .consent-category-desc {
-    margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.45;
-    color: rgba(255, 255, 255, 0.7); max-width: 62ch;
+    margin: 0.35rem 0 0; font-size: 1rem; line-height: 1.45;
+    color: #fff; max-width: 62ch;
   }
 
   /* A real button with role="switch", not a checkbox: this repo's inputs
@@ -400,30 +400,30 @@ const active = Boolean(GA_ID);
     transition: background 0.15s ease, border-color 0.15s ease;
   }
   .consent-switch[aria-checked="true"] {
-    background: var(--signal-dark); border-color: var(--signal-dark);
+    background: var(--pen); border-color: #fff;
     justify-content: flex-end;
   }
   .consent-switch-thumb {
     width: 1rem; height: 1rem; border-radius: 50%; background: #fff;
     transition: transform 0.15s ease;
   }
-  .consent-switch:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .consent-switch:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 
   /* Identical footprint on both buttons in a given view: the reject-capable
      path (Manage settings, or Save with Analytics left off) must be no
      harder to reach or to read than the accept path. Only the fill differs. */
   .consent-actions { display: flex; gap: 0.5rem; }
   .consent-btn {
-    font: inherit; font-weight: 600; font-size: 0.9rem;
-    min-height: var(--tap); padding: 0.65rem 0.9rem; border-radius: 8px;
+    font: inherit; font-weight: 600; font-size: 1rem;
+    min-height: var(--tap); padding: 0.65rem 0.9rem; 
     cursor: pointer; flex: 1 1 0; min-width: 0;
     transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .consent-btn-solid { background: var(--signal-dark); color: #fff; border: 1.5px solid var(--signal-dark); }
-  .consent-btn-solid:hover { background: var(--signal-darker); border-color: var(--signal-darker); }
+  .consent-btn-solid { background: #fff; color: var(--ink); border: 1.5px solid #fff; }
+  .consent-btn-solid:hover { background: var(--pink); border-color: var(--pink); }
   .consent-btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.55); }
   .consent-btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
-  .consent-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .consent-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 
   @media (min-width: 48em) {
     .consent-inner { padding: 1.15rem var(--gut); }

@@ -18,6 +18,7 @@ import DoorLayers from '../../components/diagrams/DoorLayers.astro';
 import WindingCone from '../../components/diagrams/WindingCone.astro';
 import TrolleyCord from '../../components/diagrams/TrolleyCord.astro';
 import RollingCode from '../../components/diagrams/RollingCode.astro';
+import { rich } from '../../lib/text.js';
 
 const DIAGRAMS = {
   TorsionSystem, SpringTypes, PhotoEye, BalanceTest, OpenerTypes,
@@ -57,17 +58,15 @@ const schemas = [breadcrumbSchema(crumbs), definedTermSchema(t)];
   schemas={schemas}
   type="article"
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>{t.term}</h1>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
-
     <article class="prose">
-      <span class="eyebrow">Glossary</span>
-      <h1 style="margin:.5rem 0 .75rem;">{t.term}</h1>
-
-      <div class="answer-box">
-        <span class="eyebrow">Definition</span>
-        <p>{t.short}</p>
-      </div>
+      <div class="answer-box"><p>{t.short}</p></div>
 
       {DgSvg && (
         <Figure caption={dg.caption} legend={dg.legend || []}>
@@ -75,31 +74,27 @@ const schemas = [breadcrumbSchema(crumbs), definedTermSchema(t)];
         </Figure>
       )}
 
-      {t.body.map((p) => <p>{p}</p>)}
-
-      {also.length > 0 && (
-        <section>
-          <h2>Related terms</h2>
-          <ul class="link-list" style="margin-top:.75rem;">
-            {also.map((r) => (
-              <li><a href={`/glossary/${r.slug}/`}>{r.term}</a></li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {t.body.map((p) => <p set:html={rich(p)} />)}
 
       {guides.length > 0 && (
-        <section>
-          <h2>Guides that cover this</h2>
-          <ul class="link-list" style="margin-top:.75rem;">
-            {guides.map((g) => (
-              <li><a href={`/guides/${g.slug}/`}>{g.h1.replace(/:.*$/, '')}</a></li>
-            ))}
-          </ul>
-        </section>
+        <p>
+          We cover this in our {guides.length === 1 ? 'guide' : 'guides'} to
+          {' '}{guides.map((g, i) => (
+            <>{i > 0 && (i === guides.length - 1 ? ' and ' : ', ')}<a href={`/guides/${g.slug}/`}>{g.short}</a></>
+          ))}.
+        </p>
       )}
-
-      <p class="mt-3"><a href="/glossary/">← All garage door terms</a></p>
+      <p>
+        {also.length > 0 && (
+          <>
+            It often comes up with
+            {' '}{also.map((r, i) => (
+              <>{i > 0 && (i === also.length - 1 ? ' and ' : ', ')}<a href={`/glossary/${r.slug}/`}>{r.term}</a></>
+            ))}.{' '}
+          </>
+        )}
+        You can look up <a href="/glossary/">any other garage door term</a>.
+      </p>
     </article>
   </div>
 </BaseLayout>

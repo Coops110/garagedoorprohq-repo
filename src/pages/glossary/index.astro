@@ -28,29 +28,23 @@ const schemas = [breadcrumbSchema(crumbs), definedTermSetSchema(terms)];
   imageAlt="Garage door glossary: every term explained in plain English"
   schemas={schemas}
 >
-  <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
-
-    <span class="eyebrow">Glossary</span>
-    <h1 style="margin:.5rem 0 .75rem;">Garage door glossary</h1>
-    <p class="muted mb-3" style="max-width:60ch;">
-      {terms.length} terms you will hear from a garage door technician, defined in
-      plain English so you can tell what is on the quote.
-    </p>
-
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>Garage door glossary</h1>
+      <p>{terms.length} words you may hear from a technician, in plain English.</p>
+    </div>
+  </section>
+  <div class="wrap-narrow flow">
     <Figure caption={anchor.caption} legend={anchor.legend}>
       <TorsionSystem id="dg-glossary-index" />
     </Figure>
-
-    <h2 style="font-size:1.2rem;margin:2rem 0 .75rem;">All terms</h2>
-
-    <dl class="glossary-list" style="display:grid;gap:.85rem;">
+    <h2>All terms</h2>
+    <dl>
       {terms.map((t) => (
         <div class="faq-item">
-          <dt><h2 style="font-size:1.05rem;font-family:Inter,sans-serif;margin:0 0 .35rem;">
-            <a href={`/glossary/${t.slug}/`}>{t.term}</a>
-          </h2></dt>
-          <dd style="margin:0;font-size:.94rem;">{t.short}</dd>
+          <dt><h3><a href={`/glossary/${t.slug}/`}>{t.term}</a></h3></dt>
+          <dd>{t.short}</dd>
         </div>
       ))}
     </dl>

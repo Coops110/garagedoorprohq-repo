@@ -1,0 +1,49 @@
+---
+// New-door price calculator. Same rule as the quote checker: the default
+// answer is in the HTML, and every price is also in the table on the page.
+import { DOORS, estimate, total, totalLabel, doorSvg } from '../../lib/quote.js';
+const o = { size: 'd', type: 'ins', haul: false, opener: false, wind: false };
+const sizes = [['s', 'Single, 9 by 7 ft'], ['d', 'Double, 16 by 7 ft']];
+---
+<div class="ticket has-pic">
+  <form id="calc" class="sheet">
+    <fieldset class="opts">
+      <legend>Door size</legend>
+      {sizes.map(([v, t]) => <label><input type="radio" name="size" value={v} checked={v === o.size} /><span>{t}</span></label>)}
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Door type</legend>
+      {Object.entries(DOORS).map(([v, d]) => <label><input type="radio" name="type" value={v} checked={v === o.type} /><span>{d.n}</span></label>)}
+    </fieldset>
+    <fieldset>
+      <legend>What else is included?</legend>
+      <label class="tick"><input type="checkbox" name="haul" /><span>Take the old door away</span></label>
+      <label class="tick"><input type="checkbox" name="opener" /><span>New opener</span></label>
+      <label class="tick"><input type="checkbox" name="wind" /><span>Wind-rated door</span></label>
+    </fieldset>
+    <noscript><p>These choices need scripts turned on. Every price is in the table below.</p></noscript>
+  </form>
+  <div id="est" class="copy" set:html={estimate(o)} />
+  <div class="copy pic2"><div id="door" set:html={doorSvg(o)} /></div>
+  <p class="run"><span id="runl">{totalLabel(o)}</span> <b id="run">{total(o)}</b></p>
+</div>
+<p class="sr-only" role="status" id="say"></p>
+
+<script>
+  import { estimate, total, totalLabel, doorSvg } from '../../lib/quote.js';
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const el = (id: string) => document.getElementById(id)!;
+  const on = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).checked;
+  const val = (name: string) => (form.elements.namedItem(name) as unknown as RadioNodeList).value;
+
+  function run() {
+    const o = { size: val('size'), type: val('type'), haul: on('haul'), opener: on('opener'), wind: on('wind') };
+    el('est').innerHTML = estimate(o);
+    el('run').textContent = total(o);
+    el('runl').textContent = totalLabel(o);
+    el('say').textContent = `${totalLabel(o)} ${total(o)}`;
+    el('door').innerHTML = doorSvg(o);
+  }
+  form.addEventListener('change', run);
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+</script>

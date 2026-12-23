@@ -16,11 +16,15 @@ const schemas = [breadcrumbSchema(crumbs)];
   canonical="/contact/"
   schemas={schemas}
 >
+  <section class="hero slim">
+    <div class="wrap-narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>Contact us</h1>
+    </div>
+  </section>
   <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
 
-    <article style="margin-top:1rem;" class="prose">
-      <h1 style="margin:1rem 0 1rem;">Contact us</h1>
+    <article class="prose">
 
       <p>
         One address, monitored by a person:

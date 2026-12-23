@@ -93,211 +93,137 @@ const schemas = [
   noindex={thinState}
   followLinks={true}
 >
-  <div class="wrap">
-    <Breadcrumbs items={crumbs} />
-
-    <span class="eyebrow">{s.state}</span>
-    {/* Was "Garage door companies in {State}" while the <title> said
-        "Garage Door Repair in {State}: By City": the two most prominent
-        strings on the page disagreeing about what it is. Aligned on the
-        title's wording rather than the other way round: the August GSC
-        export shows "garage door repair {city}" carrying far more
-        impressions than the "companies" phrasing, and the title is the
-        version already competing for it. The city pages do not have this
-        problem: their title and h1 already agree. */}
-    <h1 style="margin:.5rem 0 .75rem;">Garage door repair in {s.state}, by city</h1>
-    <p class="muted mb-3">
-      {formatCount(s.count)} {s.count === 1 ? 'listing' : 'listings'} across
-      {' '}{s.cityCount} {s.cityCount === 1 ? 'city' : 'cities'}
-      {/* Linked, not stated. See the note on `verified` above. */}
-      {lic && verified.length > 0 && (
-        <>
-          {' · '}
-          <a href="#license-verified">{verified.length} license-verified</a>
-        </>
-      )}
-    </p>
-
-    <p class="claim-note">
-      {CLAIMS.listingMeaning}
-      {lic ? ` ${CLAIMS.licenceMeaning}` : ''}
-      {' '}<a href="/editorial-guidelines/">How listings are chosen</a>.
-    </p>
-
-    {cities.length > 1 && (
-      <p class="mb-3">
-        <a href={`/garage-door-repair/${state}/compare/`} class="btn btn-ghost">
-          Compare {s.cityCount} {s.state} cities side by side
-        </a>
+  <section class="hero slim">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Garage door repair in {s.state}, by city</h1>
+      <p>
+        {formatCount(s.count)} {s.count === 1 ? 'company' : 'companies'} in
+        {' '}{s.cityCount} {s.cityCount === 1 ? 'city' : 'cities'}.
+        {verified.length > 0 && (
+          <>{' '}<a href="#license-verified">{verified.length} have a state license we’ve matched</a>.</>
+        )}
       </p>
-    )}
+    </div>
+  </section>
 
-    <h2 style="font-size:1.2rem;">Cities</h2>
-    <ul class="link-list mt-2">
-      {cities.map((c) => (
-        <li>
-          <a href={`/garage-door-repair/${c.stateSlug}/${c.citySlug}/`}>
-            Garage door repair in {c.city}
-          </a>
-          <span class="n">{c.count}</span>
-        </li>
-      ))}
-    </ul>
+  <div class="wrap flow">
+    <section>
+      <h2>Cities</h2>
+      <ul class="link-list">
+        {cities.map((c) => (
+          <li>
+            <a href={`/garage-door-repair/${c.stateSlug}/${c.citySlug}/`}>{c.city}</a>
+            <span>{c.count} {c.count === 1 ? 'company' : 'companies'}</span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        {CLAIMS.listingMeaning} <a href="/editorial-guidelines/">How we choose listings</a>.
+        {cities.length > 1 && (
+          <>{' '}You can also <a href={`/garage-door-repair/${state}/compare/`}>compare the {s.cityCount} cities in a table</a>.</>
+        )}
+      </p>
+    </section>
 
-    <section class="section" id="licensing">
-      <h2 style="font-size:1.3rem;">
-        {lic ? `Garage door licensing in ${s.state}` : `Licensing in ${s.state}`}
-      </h2>
+    <section id="licensing">
+      <h2>{lic ? `Garage door licensing in ${s.state}` : `Licensing in ${s.state}`}</h2>
       {lic ? (
         <>
-          {/* Per-state sentence, NOT a shared one with the classification
-              slotted in. Arizona has no garage-door classification, and the
-              shared version printed one for two years. See licensing.js. */}
-          <p class="mt-2">
-            {lic.tradeScope} The {lic.authority} register is public, free and
-            searchable by license number or business name.
+          {/* Written per state, never one sentence with a classification
+              slotted in: Arizona has none. See licensing.js. */}
+          <p>{lic.tradeScope}</p>
+          <h3>Check a license in about a minute</h3>
+          <ol class="ask">{lic.verifySteps.map((step) => <li>{step}</li>)}</ol>
+          <p>
+            <a href={lic.searchUrl} rel="nofollow noopener" target="_blank">{lic.searchLabel}</a> is free.
+            {lic.namesTheTrade && ` ${CLAIMS.licenceMeaning}`}
           </p>
-          <div class="highlight-box">
-            <h3>Verify a license yourself, in about a minute</h3>
-            <ol style="margin:.6rem 0 0 1.2rem;">
-              {lic.verifySteps.map((step) => <li style="margin-bottom:.4rem;">{step}</li>)}
-            </ol>
-            <p class="mt-2">
-              <a href={lic.searchUrl} rel="nofollow noopener" target="_blank">{lic.searchLabel}</a>
-              {' '}(opens on the {lic.authorityShort} site)
-            </p>
-          </div>
-          <p>{CLAIMS.licenceMeaning}</p>
-
-          {/* The three registers side by side, so a reader who is checking a
-              licence can see what each state's actually covers.
-
-              Only on the three hubs that HAVE a register. The same table on
-              the Texas hub would be boilerplate on the one page where it is
-              least relevant, and "state hubs say nothing that is not equally
-              true of every other state" was its own audit finding. Texas
-              keeps noLicenceGuidance, which is about Texas.
-
-              Arizona's row is why this is a table and not a sentence: its
-              cell says no classification exists, which no shared phrasing
-              could carry. */}
-          <h3 style="margin-top:1.5rem;">The three state registers, side by side</h3>
+          <h3>The three state registers</h3>
           <div class="table-scroll">
-            <table class="cost-table">
-              <caption>Where garage door work is licensed at state level, and what each register covers</caption>
-              <thead>
-                <tr>
-                  <th scope="col">State</th>
-                  <th scope="col">What the register covers</th>
-                  <th scope="col">Look it up</th>
-                </tr>
-              </thead>
+            <table class="cost-table words">
+              <caption>States with a register you can check, and what each one covers</caption>
+              <thead><tr><th scope="col">State</th><th scope="col">What it covers</th><th scope="col">Look it up</th></tr></thead>
               <tbody>
                 {Object.values(LICENCE_STATES).map((r) => (
                   <tr>
-                    <th scope="row" style="font-weight:600;">{r.state}</th>
+                    <th scope="row">{r.state}</th>
                     <td>
                       {r.classification
-                        ? `${r.authorityShort} ${r.classification}`
-                        : `${r.authorityShort} licenses the contractor, not the trade. No garage-door classification exists; a license is required for any job over $1,000 or needing a permit.`}
+                        ? `Garage door work by name: ${r.authorityShort} ${r.classification}`
+                        : `The contractor, not the trade. ${r.authorityShort} has no garage door classification. A license is required for any job over $1,000 or needing a permit.`}
                     </td>
-                    <td>
-                      <a href={r.searchUrl} rel="nofollow noopener" target="_blank">{r.searchLabel}</a>
-                    </td>
+                    <td><a href={r.searchUrl} rel="nofollow noopener" target="_blank">{r.searchLabel}</a></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p class="claim-note">
-            Everywhere else there is no state garage door register to check, so a
-            listing without a badge has not failed a check. There was nothing to
-            check against. <a href="/guides/hiring-a-garage-door-company/">What to
-            ask instead</a>.
-          </p>
         </>
       ) : (
-        noLicenceGuidance(s.state).map((p) => <p class="mt-2">{p}</p>)
+        <>
+          {noLicenceGuidance(s.state).map((p) => <p>{p}</p>)}
+          {s.stateCode === 'TX' && (
+            <p>
+              Near the coast, a new door may also need
+              {' '}<a href="/guides/wind-rated-garage-doors/">a state windstorm inspection</a>.
+            </p>
+          )}
+        </>
       )}
     </section>
 
     {verified.length > 0 && (
-      <section class="section" id="license-verified">
-        <h2 style="font-size:1.3rem;">
-          The {formatCount(verified.length)} license-verified {verified.length === 1 ? 'listing' : 'listings'} in {s.state}
-        </h2>
-        <p class="claim-note">
-          {CLAIMS.licenceMeaning} Each number below was matched to an active record
-          on the {lic.authorityShort} register on the date shown on that listing, and
-          we do not re-check it afterwards, so confirm it yourself before you book.
-          {' '}<a href={lic.searchUrl} rel="nofollow noopener" target="_blank">{lic.searchLabel}</a>.
+      <section id="license-verified">
+        <h2>{formatCount(verified.length)} {s.state} {verified.length === 1 ? 'company' : 'companies'} with a license we’ve matched</h2>
+        <p>
+          Each number matched an active {lic.authorityShort} record on the date shown on that company’s page. We
+          don’t check it again afterwards, so look it up yourself before you book.
         </p>
-        <ul class="link-list mt-2">
+        <ul class="link-list">
           {verified.map((b) => (
             <li>
-              <a href={`/garage-door-repair/${b.stateSlug}/${b.citySlug}/${b.slug}/`}>
-                {b.name}
-              </a>
-              <span class="n">{b.city} · #{b.licenceNumber}</span>
+              <a href={`/garage-door-repair/${b.stateSlug}/${b.citySlug}/${b.slug}/`}>{b.name}</a>
+              <span>{b.city}, #{b.licenceNumber}</span>
             </li>
           ))}
         </ul>
       </section>
     )}
 
-    {/* State hubs were 121-194 words of prose and said nothing that was not
-        equally true of every other state: Arizona 276 words, Florida 251,
-        which is the audit's "state hubs are thin" finding. This is the part
-        that genuinely differs between them: LiftMaster leads in Arizona and
-        California, Overhead Door in Florida and Texas, and the median
-        founding year spans 1998 to 2006.
-
-        Aggregated from what the companies publish about themselves, so the
-        sample size is stated rather than implied: a reader can see it covers
-        101 of 157 Arizona listings and weigh it accordingly. */}
     {facts && (
-      <section class="section-sm">
-        <h2 style="font-size:1.3rem;">What {s.state} companies say they do</h2>
-        <p class="claim-note">
-          Aggregated from the websites of {formatCount(facts.sampled)} of the
-          {' '}{formatCount(facts.ofTotal)} companies listed here. These are their own
-          claims, not checks we made.
+      <section>
+        <h2>What {s.state} companies say they do</h2>
+        <p>
+          We read the websites of {formatCount(facts.sampled)} of the {formatCount(facts.ofTotal)} companies here.
+          These are their own claims. We haven’t checked them.
         </p>
-        <ul class="mt-2">
+        <ul class="ask">
           {facts.services.length > 0 && (
-            <li>
-              Most commonly advertised:
-              {' '}{facts.services.map(([name, n]) => `${name} (${n})`).join(', ')}.
-            </li>
+            <li>Offered most often: {facts.services.map(([name, n]) => `${name} (${n})`).join(', ')}.</li>
           )}
           {facts.brands.length > 0 && (
-            <li>
-              Opener brands named most often:
-              {' '}{facts.brands.map(([name, n]) => `${name} (${n})`).join(', ')}.
-            </li>
+            <li>Opener brands named most often: {facts.brands.map(([name, n]) => `${name} (${n})`).join(', ')}.</li>
           )}
           {facts.medianSince && (
             <li>
-              Of the {facts.sinceCount} that state a founding year, the median is
-              {' '}{facts.medianSince}. Some quote the founding date of a brand they
-              carry rather than their own, so treat it as a rough picture.
+              {facts.sinceCount} give a start year, and half of those started in {facts.medianSince} or earlier.
+              Some may be giving the start year of a brand they sell.
             </li>
           )}
-          {facts.familyOwned > 0 && (
-            <li>{facts.familyOwned} describe themselves as family-owned.</li>
-          )}
+          {facts.familyOwned > 0 && <li>{facts.familyOwned} say they are family-owned.</li>}
         </ul>
       </section>
     )}
 
-    <section class="section-sm">
-      <h2 style="font-size:1.3rem;">Before you call around</h2>
-      <p class="mt-2 mb-2">Know the fair price first, so nobody oversells you.</p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
-        <a href="/guides/garage-door-repair-cost/" class="btn btn-ink">Repair cost guide</a>
-        <a href="/guides/garage-door-spring-replacement-cost/" class="btn btn-ghost">Spring costs</a>
-        <a href="/guides/hiring-a-garage-door-company/" class="btn btn-ghost">How to hire</a>
-      </div>
+    <section>
+      <h2>Before you call</h2>
+      <p>
+        Most repairs cost $150–$400 across the US, and a pair of springs costs $250–$550.
+        {' '}<a href="/">Check your own quote</a>, see <a href="/guides/garage-door-repair-cost/">every common
+        repair price</a>, or <a href="/guides/garage-door-replacement-cost/">price a new door</a>. Then ask each
+        company <a href="/guides/hiring-a-garage-door-company/">the same questions</a>.
+      </p>
     </section>
   </div>
 </BaseLayout>

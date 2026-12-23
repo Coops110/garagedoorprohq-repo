@@ -5,7 +5,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import { SITE, LEGAL } from '../../lib/site.js';
 import { guides, getGuide, getClusters } from '../../lib/guides.js';
 import { getTerms } from '../../lib/glossary.js';
-import { getAllCities } from '../../lib/data.js';
+import { getAllCities, longDate } from '../../lib/data.js';
 import {
   articleSchema, breadcrumbSchema, faqSchema,
 } from '../../lib/schema.js';
@@ -15,6 +15,9 @@ import { costCallouts } from '../../lib/costmap.js';
 import { sourcesFor } from '../../lib/sources.js';
 import Figure from '../../components/Figure.astro';
 import FindAPro from '../../components/FindAPro.astro';
+import QuoteTool from '../../components/tools/QuoteTool.astro';
+import DoorCalc from '../../components/tools/DoorCalc.astro';
+import { rich, plain, termLinker } from '../../lib/text.js';
 import TorsionSystem from '../../components/diagrams/TorsionSystem.astro';
 import SpringTypes from '../../components/diagrams/SpringTypes.astro';
 import PhotoEye from '../../components/diagrams/PhotoEye.astro';
@@ -26,6 +29,8 @@ import DoorLayers from '../../components/diagrams/DoorLayers.astro';
 import WindingCone from '../../components/diagrams/WindingCone.astro';
 import TrolleyCord from '../../components/diagrams/TrolleyCord.astro';
 import RollingCode from '../../components/diagrams/RollingCode.astro';
+import DoorSizes from '../../components/diagrams/DoorSizes.astro';
+import DoorClearance from '../../components/diagrams/DoorClearance.astro';
 
 // Name -> component. Referenced by `diagram` on a guide section and by
 // `heroDiagram` at guide level; the words come from src/lib/diagrams.js.
@@ -35,7 +40,7 @@ import RollingCode from '../../components/diagrams/RollingCode.astro';
 // guard below turns that into a build failure; see the note there.
 const DIAGRAMS = {
   TorsionSystem, SpringTypes, PhotoEye, BalanceTest, OpenerTypes, CostMap,
-  SpringLife, DoorLayers, WindingCone, TrolleyCord, RollingCode,
+  SpringLife, DoorLayers, WindingCone, TrolleyCord, RollingCode, DoorSizes, DoorClearance,
 };
 
 export function getStaticPaths() {
@@ -122,71 +127,76 @@ const schemas = [
   ...(g.faqs?.length ? [faqSchema(g.faqs)] : []),
 ];
 
+// The first mention of each glossary term links to it, in the sentence where
+// it is used. `link` is stateful: call it on the bodies in page order.
+const link = termLinker(terms);
+// Every guide this page points at in its own prose. The closing line then
+// names only the related guides the reader has not already been offered.
+const prose = JSON.stringify([g.quickAnswer, g.sections, g.faqs, g.costTable?.note]);
+const more = [...clusters, ...related, ...siblings]
+  .filter((x, i, a) => a.findIndex((y) => y.slug === x.slug) === i)
+  .filter((x) => !prose.includes(`/guides/${x.slug}/`));
+const range = (v) => v.replace(/ – /g, '–');
+const cols = g.costTable?.cols || ['Job', 'Typical cost'];
+const wide = g.tool === 'calc' || g.tool === 'quote';
+
 const modified = new Date(g.dateModified || g.datePublished)
-  .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <BaseLayout
   title={fitTitle(g.title, g.h1.replace(/:.*$/, ''))}
-  description={fitDescription(g.description, g.quickAnswer)}
+  description={fitDescription(g.description, plain(g.quickAnswer))}
   canonical={url}
   image={`/og/guides/${g.slug}.png`}
   imageAlt={`${g.h1}: a ${SITE.name} cost guide`}
   schemas={schemas}
   type="article"
 >
-  <div class="wrap-narrow">
-    <Breadcrumbs items={crumbs} />
-
-    <article class="prose">
-      {/* Was `g.pillar ? 'Cost guide' : 'Guide'`, which labelled the hiring
-          CHECKLIST a cost guide because it happens to be a pillar: the
-          2026-11-02 audit's finding, and it cost the licence-checker persona
-          clarity on the page built for them. Deriving it from `costTable`
-          instead would have labelled the torsion comparison a cost guide
-          too, so the label is explicit per guide. */}
-      <span class="eyebrow">{g.eyebrow || 'Guide'}</span>
-      <h1 style="margin:.5rem 0 .75rem;">{g.h1}</h1>
-      <p class="muted" style="font-size:.85rem;margin-bottom:1.5rem;">
-        Updated {modified} · {g.readTime} min read · By <a href="/about/#who-writes-it">{LEGAL.founderName}</a>, {LEGAL.founderRole.toLowerCase()} of {SITE.name}
-      </p>
-
-      {/* Cluster pages announce their pillar in the intro, which is both the
-          internal-linking rule and genuinely useful orientation. */}
-      {parent && (
-        <p class="claim-note">
-          Part of our guide to <a href={`/guides/${parent.slug}/`}>{parent.h1.replace(/:.*$/, '')}</a>.
+  <section class={wide ? 'hero' : 'hero slim'}>
+    <div class={wide ? 'wrap' : 'wrap-narrow'}>
+      <Breadcrumbs items={crumbs} />
+      <div class="say">
+        <h1>{g.h1}</h1>
+        {wide && <p set:html={rich(g.quickAnswer)} />}
+        <p class="byline">
+          By <a href="/about/#who-writes-it">{LEGAL.founderName}</a>, {LEGAL.founderRole.toLowerCase()}. Updated {modified}.
         </p>
-      )}
-
-      <div class="answer-box">
-        <span class="eyebrow">Short answer</span>
-        <p>{g.quickAnswer}</p>
       </div>
+      {g.tool === 'calc' && <DoorCalc />}
+      {g.tool === 'quote' && <QuoteTool job={g.toolJob} radios />}
+    </div>
+  </section>
+
+  <div class="wrap-narrow">
+    <article class="prose">
+      {!wide && <div class="answer-box"><p set:html={rich(g.quickAnswer)} /></div>}
+      {parent && (
+        <p>This is part of our guide to <a href={`/guides/${parent.slug}/`}>{parent.short}</a>.</p>
+      )}
 
       {g.costTable && (
-        <div class="table-scroll">
-          <table class="cost-table">
-            <caption>{g.costTable.caption}</caption>
-            <thead>
-              <tr><th scope="col">Job</th><th scope="col" style="text-align:right;">Typical cost</th></tr>
-            </thead>
-            <tbody>
-              {g.costTable.rows.map(([job, cost]) => (
-                <tr><td>{job}</td><td class="num">{cost}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {/* Directly under the table, not in the footer. The 2026-10-21 audit's
-          E-E-A-T finding was that figures like these carry no stated method,
-          and a method nobody can find from the number it explains is no
-          better than none. */}
-      {g.costTable && (
-        <p class="muted" style="font-size:.85rem;margin-top:-.4rem;">
-          <a href="/how-we-price/">How we work these figures out</a>: what they are
-          based on, and what they are not.
-        </p>
+        <>
+          <div class="table-scroll">
+            <table class="cost-table">
+              <caption>{g.costTable.caption}</caption>
+              <thead>
+                <tr>{cols.map((c, i) => <th scope="col" class={i ? 'num-h' : undefined}>{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {g.costTable.rows.map(([job, ...costs]) => (
+                  <tr><th scope="row">{job}</th>{costs.map((v) => <td class="num">{range(v)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {g.costTable.note && <p set:html={rich(g.costTable.note)} />}
+          {JSON.stringify(g.costTable.rows).includes('$') && (
+            <p>
+              These are our own estimates for the whole US in 2026, not quotes. See
+              {' '}<a href="/how-we-price/">how we work them out</a>.
+            </p>
+          )}
+        </>
       )}
 
       {haveListings && proUnderTable && <FindAPro omitHiringLink={onHiringGuide} />}
@@ -205,7 +215,9 @@ const modified = new Date(g.dateModified || g.datePublished)
         return (
           <section>
             <h2>{s.h2}</h2>
-            {s.body.map((p) => <p>{p}</p>)}
+            {s.body.map((p) => <p set:html={link(p)} />)}
+            {s.list && <ul>{s.list.map((p) => <li set:html={link(p)} />)}</ul>}
+            {s.steps && <ol>{s.steps.map((p) => <li set:html={link(p)} />)}</ol>}
             {Svg && (
               <Figure caption={d.caption} legend={d.legend || []}>
                 <Svg />
@@ -215,80 +227,31 @@ const modified = new Date(g.dateModified || g.datePublished)
         );
       })}
 
-      {terms.length > 0 && (
-        <section>
-          <h2>Terms used on this page</h2>
-          <ul class="link-list" style="margin-top:.75rem;">
-            {terms.map((t) => (
-              <li><a href={`/glossary/${t.slug}/`}>{t.term}</a></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {g.faqs?.length > 0 && (
         <section>
-          <h2>Frequently asked questions</h2>
+          <h2>Common questions</h2>
           {g.faqs.map((f) => (
             <div class="faq-item">
               <h3>{f.q}</h3>
-              <p>{f.a}</p>
+              <p set:html={rich(f.a)} />
             </div>
           ))}
         </section>
       )}
 
-      {/* Sources. Placed after the FAQs and before the internal link lists,
-          so it closes the substance of the page rather than sitting among
-          navigation. A reader who wants to check a regulatory claim should not
-          have to scroll past three link lists to find the statute. */}
       {guideSources.length > 0 && (
         <section>
           <h2>Sources</h2>
-          <p class="muted" style="margin-top:.5rem;">
-            Where a claim on this page rests on a rule or a register rather than on our
-            own pricing work, this is the thing we read. Figures in the cost table are
-            our own estimates: see <a href="/how-we-price/">how we price</a>.
+          <p>
+            Where a claim on this page rests on a rule, a register or somebody else’s figures, this
+            is what we read. Prices without a source here are our own estimates.
           </p>
-          <ul class="link-list" style="margin-top:.75rem;">
+          <ul class="source-list">
             {guideSources.map((s) => (
               <li>
                 <a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a>
-                {': '}<span class="muted">{s.publisher}. {s.note} Checked {s.checked}.</span>
+                {': '}{s.publisher.replace(/\.$/, '')}. {s.note} Checked {longDate(s.checked)}.
               </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {clusters.length > 0 && (
-        <section>
-          <h2>In this series</h2>
-          <ul class="link-list" style="margin-top:.75rem;">
-            {clusters.map((c) => (
-              <li><a href={`/guides/${c.slug}/`}>{c.h1.replace(/:.*$/, '')}</a></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {siblings.length > 0 && (
-        <section>
-          <h2>Related in this series</h2>
-          <ul class="link-list" style="margin-top:.75rem;">
-            {siblings.map((s) => (
-              <li><a href={`/guides/${s.slug}/`}>{s.h1.replace(/:.*$/, '')}</a></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {related.length > 0 && (
-        <section>
-          <h2>Read next</h2>
-          <ul class="link-list" style="margin-top:.75rem;">
-            {related.map((r) => (
-              <li><a href={`/guides/${r.slug}/`}>{r.h1.replace(/:.*$/, '')}</a></li>
             ))}
           </ul>
         </section>
@@ -296,14 +259,22 @@ const modified = new Date(g.dateModified || g.datePublished)
 
       {haveListings && !proUnderTable && <FindAPro omitHiringLink={onHiringGuide} />}
 
-      {/* Every cost figure on the site is an estimate, and saying so once
-          per guide is the difference between a researched range and an
-          implied quote. */}
-      <p class="claim-note mt-4">
-        Figures are national 2026 estimates researched in-house and are not quotes.
-        Local labor rates, door size and access all move the price. {SITE.name} does not
-        endorse, recommend, certify or guarantee any contractor:
-        see our <a href="/editorial-guidelines/">editorial guidelines</a>.
+      {more.length > 0 && (
+        <p>
+          You may also want to read about
+          {' '}{more.map((m, i) => (
+            <>
+              {i > 0 && (i === more.length - 1 ? ' or ' : ', ')}
+              <a href={`/guides/${m.slug}/`}>{m.short}</a>
+            </>
+          ))}.
+        </p>
+      )}
+
+      <p>
+        Local labor rates, door size and access all move a price. {SITE.name} does not endorse,
+        recommend, certify or guarantee any contractor. See our
+        {' '}<a href="/editorial-guidelines/">editorial guidelines</a>.
       </p>
     </article>
   </div>

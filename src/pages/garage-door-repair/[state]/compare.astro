@@ -53,20 +53,18 @@ const schemas = [
   imageAlt={`${s.state} garage door companies compared by city`}
   schemas={schemas}
 >
-  <div class="wrap">
-    <Breadcrumbs items={crumbs} />
+  <section class="hero slim">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Compare {s.state} cities</h1>
+      <p>How many companies we list in each city, and how much we know about them.</p>
+    </div>
+  </section>
 
-    <span class="eyebrow">{s.state}</span>
-    <h1 style="margin:.5rem 0 .75rem;">Compare {s.state} cities</h1>
-    <p class="muted mb-3" style="max-width:62ch;">
-      How much choice there is in each {s.state} city, and how complete the listings
-      are. Sorted by number of listings, highest first.
-    </p>
-
-    <p class="claim-note">
-      These columns measure the <em>data</em>, not the contractors. A city with more
-      listings offers more choice; it does not have better companies. We do not rank
-      contractors by quality. <a href="/editorial-guidelines/">How listings are chosen</a>.
+  <div class="wrap flow">
+    <p>
+      More companies means more choice, not better companies. We don’t rank anyone by quality.
+      {' '}<a href="/editorial-guidelines/">How we choose listings</a>.
     </p>
 
     {/* Progressive enhancement: the controls are hidden by CSS and only
@@ -74,12 +72,12 @@ const schemas = [
         dead button. The table itself is complete and readable without any
         script at all. */}
     <div class="cmp-controls" id="cmpControls" role="group" aria-label="Sort the table">
-      <span class="muted" style="align-self:center;font-size:.85rem;">Sort by:</span>
+      <span>Sort by</span>
       <button type="button" class="cmp-sort" data-col="0" data-type="text">City</button>
       <button type="button" class="cmp-sort" data-col="1" data-type="num" aria-pressed="true">Listings</button>
-      <button type="button" class="cmp-sort" data-col="2" data-type="num">With address</button>
-      <button type="button" class="cmp-sort" data-col="3" data-type="num">With website</button>
-      {lic && <button type="button" class="cmp-sort" data-col="4" data-type="num">License-verified</button>}
+      <button type="button" class="cmp-sort" data-col="2" data-type="num">Address</button>
+      <button type="button" class="cmp-sort" data-col="3" data-type="num">Website</button>
+      {lic && <button type="button" class="cmp-sort" data-col="4" data-type="num">License matched</button>}
     </div>
 
     <div class="table-scroll">
@@ -88,10 +86,10 @@ const schemas = [
         <thead>
           <tr>
             <th scope="col">City</th>
-            <th scope="col" style="text-align:right;">Listings</th>
-            <th scope="col" style="text-align:right;">With address</th>
-            <th scope="col" style="text-align:right;">With website</th>
-            {lic && <th scope="col" style="text-align:right;">License-verified</th>}
+            <th scope="col" class="num-h">Listings</th>
+            <th scope="col" class="num-h">Address</th>
+            <th scope="col" class="num-h">Website</th>
+            {lic && <th scope="col" class="num-h">License matched</th>}
           </tr>
         </thead>
         <tbody>
@@ -110,83 +108,35 @@ const schemas = [
       </table>
     </div>
 
-    {/* A table on its own is a thin page, and this one is in the sitemap. The
-        sections below are the genuinely page-specific reading of the numbers:
-        what each column is actually measuring and what it is safe to conclude
-        from it: rather than boilerplate padding to clear a word count. */}
-    <section class="section-sm prose">
-      <h2>What each column means</h2>
+    <section>
+      <h2>What the columns mean</h2>
       <p>
-        <strong>Listings</strong> is how many garage door companies we publish in that
-        city. It is a measure of how much choice you have to call around, and it is
-        driven by two things: how many companies actually operate there, and how
-        completely the underlying open business data covers the area. A city with 8
-        listings is not necessarily better served than one with 5, but you do have more
-        numbers to ring before you accept a quote.
+        <strong>Listings</strong> is how many garage door companies we list there. It depends on how many
+        companies work in the city and on how well the public data covers it.
       </p>
       <p>
-        <strong>With address</strong> counts listings that carry a street address rather
-        than a city only. It matters more than it looks: many garage door companies are
-        mobile operations run from a van, and a recorded street address is often an office
-        or a yard rather than somewhere you can visit. A high figure here means the data
-        for that city is well filled in, not that the companies have showrooms.
+        <strong>Address</strong> counts the listings with a street address. Many companies work from a van,
+        so the address is often an office and not a place to visit.
       </p>
       <p>
-        <strong>With website</strong> counts listings we hold a website for. A website is
-        where you can usually check how long a company has traded, whether it names a
-        license number, and whether it makes a 24/7 claim: all things worth reading
-        before the first phone call.
+        <strong>Website</strong> counts the listings where we have a website. That is the quickest place to
+        check how long a company has been going and what it says it does.
       </p>
       {lic && (
         <p>
-          <strong>License-verified</strong> counts listings whose license number we matched
-          to an active record on the {lic.authority} register. {lic.tradeScope}
-          {/* The second half of this paragraph differs by state, because the
-              reason a figure is zero differs. In CA and FL a match could still
-              happen. In AZ it cannot, and tradeScope just above already states
-              that the register carries no garage-door classification, so the
-              AZ arm says what that means for the column rather than repeating
-              the fact. */}
-          {lic.namesTheTrade ? (
-            <>{' '}It is one of only three states with a register we can check a number against, so this column
-          exists here and does not exist on most other state pages. A zero does not mean
-          the companies are unlicensed. It means we have not matched a number yet, often
-          because the license is held under a different registered name.</>
-          ) : (
-            <>{' '}Every figure in this column is therefore zero, and it will stay that
-          way: with no such classification on the register, there is no number for us
-          to match. It does not mean these companies are unlicensed.</>
-          )}
+          <strong>License matched</strong> counts the listings where we matched a license number to an active
+          {' '}{lic.authority} record. {lic.tradeScope}
+          {lic.namesTheTrade
+            ? ' A zero doesn’t mean the companies are unlicensed. It means we haven’t matched a number, often because the license is held under another name.'
+            : ' So every figure in this column is zero, and it will stay that way. It doesn’t mean the companies are unlicensed.'}
         </p>
       )}
-
-      <h2>What this table cannot tell you</h2>
+      <h2>How to use this</h2>
       <p>
-        Nothing here ranks contractors, and nothing here is a quality signal. We publish
-        no ratings and no reviews, because the openly licensed dataset these listings come
-        from contains none and the datasets that do contain them forbid republishing them.
-        So a city at the top of this table has more companies listed, and that is the only
-        claim being made.
-      </p>
-      <p>
-        Use it the way it is meant to be used: find the nearest city with a healthy number
-        of listings, open it, and ring two or three. Then ask each of them for the price
-        split into parts and labor, and for the spring cycle rating in writing: the two
-        questions from our
-        {' '}<a href="/guides/hiring-a-garage-door-company/">hiring checklist</a> that do
-        the most to reveal whether a quote is fair.
-      </p>
-    </section>
-
-    <section class="section-sm">
-      <h2 style="font-size:1.3rem;">Know the price before you call</h2>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;">
-        <a href="/guides/garage-door-repair-cost/" class="btn btn-ink">Repair cost guide</a>
-        <a href="/guides/garage-door-spring-replacement-cost/" class="btn btn-ghost">Spring costs</a>
-        <a href="/guides/garage-door-opener-repair-cost/" class="btn btn-ghost">Opener costs</a>
-      </div>
-      <p class="mt-3">
-        <a href={`/garage-door-repair/${state}/`}>← All {s.state} cities</a>
+        Open the nearest city with a few companies and call two or three. Ask each for parts and labor as
+        separate prices, and the rest of <a href="/guides/hiring-a-garage-door-company/">the questions that show
+        whether a quote is fair</a>. Know <a href="/guides/garage-door-repair-cost/">the usual price of the
+        job</a> before you ring. You can also go back to <a href={`/garage-door-repair/${state}/`}>all of {s.state}</a>.
       </p>
     </section>
   </div>

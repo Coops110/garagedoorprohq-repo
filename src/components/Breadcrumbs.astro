@@ -7,11 +7,11 @@ const { items } = Astro.props;
 <nav class="crumbs" aria-label="Breadcrumb">
   {items.map((it, i) => (
     <>
-      {i > 0 && <span class="sep" aria-hidden="true">/</span>}
+      {i > 0 && <span class:list={['sep', i === items.length - 1 && 'here']} aria-hidden="true">/</span>}
       {i < items.length - 1 ? (
         <a href={it.url}>{it.name}</a>
       ) : (
-        <span aria-current="page" style="color:var(--ink-soft);">{it.name}</span>
+        <span class="here" aria-current="page">{it.name}</span>
       )}
     </>
   ))}

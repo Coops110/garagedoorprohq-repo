@@ -1,0 +1,72 @@
+---
+// The quote checker: a white sheet to fill in and the pink copy with our
+// answer. The default answer is rendered here, so the page still answers the
+// question with scripts off. `radios` lays the jobs out as a list, for
+// places with room; the home page uses the shorter select.
+import { JOBS, answer } from '../../lib/quote.js';
+const { job = 'spring2', radios = false } = Astro.props;
+const jobs = Object.entries(JOBS);
+---
+<div class="ticket">
+  <form id="quote" class="sheet">
+    {radios ? (
+      <fieldset class="rows">
+        <legend>What’s the job?</legend>
+        {jobs.map(([k, j]) => (
+          <label><input type="radio" name="job" value={k} checked={k === job} /><span>{j.n}</span></label>
+        ))}
+      </fieldset>
+    ) : (
+      <>
+        <label for="job">What’s the job?</label>
+        <select id="job" name="job">
+          {jobs.map(([k, j]) => <option value={k} selected={k === job}>{j.n}</option>)}
+        </select>
+      </>
+    )}
+    <div class="money">
+      <label for="price">What were you quoted?</label>
+      <div class="in">
+        <span aria-hidden="true">$</span>
+        <input id="price" name="price" inputmode="decimal" autocomplete="off" aria-describedby="perr" />
+      </div>
+      <button>Check this quote</button>
+      <noscript><p>This checker needs scripts turned on. Every usual price is on the <a href="/guides/garage-door-repair-cost/">repair cost page</a>.</p></noscript>
+      <p id="perr" role="alert"></p>
+    </div>
+  </form>
+  <div id="answer" class="copy" tabindex="-1" set:html={answer(job, 0)} />
+</div>
+<p class="sr-only" role="status" id="say"></p>
+
+<script>
+  import { answer } from '../../lib/quote.js';
+  const form = document.getElementById('quote') as HTMLFormElement;
+  const out = document.getElementById('answer')!;
+  const err = document.getElementById('perr')!;
+  const say = document.getElementById('say')!;
+  const price = form.elements.namedItem('price') as HTMLInputElement;
+
+  function run() {
+    const typed = price.value.trim();
+    // "around $1,250 plus tax" is one price; "300-400" is not.
+    const nums = typed.replace(/,/g, '').match(/-?\d+(\.\d+)?/g) || [];
+    const raw = nums.length === 1 ? nums[0] : typed;
+    const ok = !raw || (/^\d+(\.\d{1,2})?$/.test(raw) && +raw > 0 && +raw < 100000);
+    err.textContent = ok ? '' : 'Enter one price, like 400.';
+    price.setAttribute('aria-invalid', String(!ok));
+    if (!ok) {
+      out.innerHTML = '<p>Your answer will show here.</p>';
+      return false;
+    }
+    // `raw` is validated as a number above, so nothing typed reaches the HTML.
+    out.innerHTML = answer((form.elements.namedItem('job') as HTMLInputElement).value, +raw || 0);
+    say.textContent = out.querySelector('.verdict')!.textContent;
+    return true;
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (run() ? out : price).focus();
+  });
+  form.addEventListener('change', run);
+</script>

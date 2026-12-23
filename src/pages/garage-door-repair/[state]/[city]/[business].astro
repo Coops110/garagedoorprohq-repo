@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
-import BizCard from '../../../../components/BizCard.astro';
 import AdSlot from '../../../../components/AdSlot.astro';
+import QuoteTool from '../../../../components/tools/QuoteTool.astro';
 import { SITE, CLAIMS } from '../../../../lib/site.js';
 import {
   getAllBusinesses, getBusiness, getBusinessesByCity, nearbyInCity, telHref, formatPhone, siteFactsFor,
+  isIndexedListing, serviceWords, listSentence, longDate,
 } from '../../../../lib/data.js';
 import { licenceInfo, licenceIsCurrent } from '../../../../lib/licensing.js';
-import { getGuide } from '../../../../lib/guides.js';
 import { breadcrumbSchema, businessSchema } from '../../../../lib/schema.js';
 import { fitTitle, fitDescription, clamp } from '../../../../lib/seo.js';
 import attribution from '../../../../data/overture-attribution.json';
@@ -98,17 +98,30 @@ const crumbs = [
 
 const schemas = [breadcrumbSchema(crumbs), businessSchema(b, base + path)];
 
-// Cost context from our own guides, same figures as everywhere else.
-const repair = getGuide('garage-door-repair-cost');
-const costRows = (repair?.costTable?.rows || []).filter(([job]) =>
-  /service call|torsion spring \(pair\)|opener repair|opener replacement/i.test(job));
-
 // Map is embedded only when we actually have coordinates. An iframe pointing
 // at a query built from a partial address drops a pin in the wrong place,
 // which is worse than no map on a page whose whole job is "where are they".
 const mapEmbed = b.lat != null && b.lng != null
   ? `https://maps.google.com/maps?q=${b.lat},${b.lng}&z=14&output=embed`
   : null;
+
+// What the company says about itself, one row each. "24/7" gets its own row
+// so it reads as something advertised and never as opening hours.
+const EMERGENCY = 'emergency / 24-7';
+const work = (facts?.services || []).filter((x) => x !== EMERGENCY);
+const words = serviceWords(work);
+const says = facts ? [
+  work.length > 0 && ['Work it lists', words[0].toUpperCase() + words.slice(1)],
+  facts.brands?.length > 0 && ['Brands it names', listSentence(facts.brands)],
+  facts.since && ['Year it says it began', String(facts.since)],
+  facts.familyOwned && ['Family owned', 'Yes, it says'],
+  facts.claimsBondedInsured && ['Bonded and insured', 'Yes, it says. Ask for proof.'],
+  facts.services?.includes(EMERGENCY) && ['24/7 or emergency calls', 'Advertised'],
+].filter(Boolean) : [];
+
+const where = [b.street, `${b.city}, ${b.stateCode}${b.postalCode ? ` ${b.postalCode}` : ''}`].filter(Boolean).join(', ');
+const matchedOn = { phone: 'phone number', name: 'business name' }[b.licenceMatchedOn];
+const indexed = isIndexedListing(b);
 ---
 <BaseLayout
   title={fitTitle(
@@ -161,257 +174,167 @@ const mapEmbed = b.lat != null && b.lng != null
   imageAlt={`${b.name}: a garage door company listed in ${b.city}, ${b.stateCode}`}
   schemas={schemas}
   type="article"
+  noindex={!indexed}
+  followLinks={true}
 >
-  <div class="wrap">
-    <Breadcrumbs items={crumbs} />
-
-    <div class="biz-layout">
-      <div>
-        <div style="display:flex;gap:.4rem;margin-bottom:.6rem;flex-wrap:wrap;">
-          {licenceCurrent && <span class="badge badge-license">✓ State license verified</span>}
-          {b.services?.[0] && <span class="badge badge-cat">{b.services[0]}</span>}
-        </div>
-
-        <h1 style="margin-bottom:.5rem;">{b.name}</h1>
-        <p class="muted mb-3">
-          {b.street ? `${b.street}, ` : ''}{b.city}, {b.stateCode}{b.postalCode ? ` ${b.postalCode}` : ''}
-        </p>
-
-        {b.licenceNumber && !licenceCurrent ? (
-          /* The register showed this license expired. We keep the number and
-             the dates, because they are still facts we hold, and drop every
-             word that implies a current verification. */
-          <div class="claim-note">
-            <p style="margin:0 0 .5rem;">
-              <strong>License #{b.licenceNumber}</strong>: the
-              {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">{lic?.authorityShort}</a>
-              {' '}register showed this license expired on {b.licenceExpires}
-              {b.licenceCheckedOn ? ` when we last checked on ${b.licenceCheckedOn}` : ''}, so this
-              listing shows no verified-license badge.
-            </p>
-            <p style="margin:0;">
-              That is not a finding against the company. Licenses are renewed
-              routinely and our copy of the register is only as current as the date
-              above. Ask them for the current number and check it yourself on the
-              {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">{lic?.authorityShort} register</a>
-              {' '}before work starts. It takes about a minute.
-            </p>
-          </div>
-        ) : b.licenceNumber ? (
-          /* Everything asserted here is a fact from the register, plus the date
-             we read it. The expiry and classification are shown because they are
-             the two things that decide whether the badge still means anything
-             tomorrow: a license number alone invites the reader to assume more
-             than we checked. */
-          <div class="claim-note">
-            <p style="margin:0 0 .5rem;">
-              <strong>License #{b.licenceNumber}</strong>: matched to
-              {' '}{b.licenceStatus ? `an ${b.licenceStatus.toLowerCase()} record` : 'an active record'} on the
-              {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">{lic?.authority}</a>
-              {' '}register{b.licenceCheckedOn ? ` when we last checked on ${b.licenceCheckedOn}` : ''}.
-            </p>
-            <ul style="margin:0 0 .5rem 1.1rem;padding:0;font-size:.85rem;">
-              {b.licenceClass && <li>Classification: {b.licenceClass}</li>}
-              {b.licenceExpires && <li>Register shows it valid to {b.licenceExpires}</li>}
-            </ul>
-            <p style="margin:0;">
-              {CLAIMS.licenceMeaning} We do not re-check between data refreshes, so
-              confirm it yourself on the
-              {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">{lic?.authorityShort} register</a>
-              {' '}before work starts. It takes about a minute.
-            </p>
-          </div>
-        ) : (
-          <p class="claim-note">
-            {lic
-              ? lic.namesTheTrade
-                ? `We have not matched ${lic.article} ${lic.authorityShort} license number to this business. That is not a finding against the company. It may hold a license under a different registered name. Ask them for the number and check it yourself on the ${lic.authorityShort} register.`
-                : `${b.state} licenses the contractor rather than the trade, so the ${lic.authorityShort} register has no garage door classification for us to check a number against. That is not a finding against this company, which may well hold a current ${lic.authorityShort} license. Ask them for the number and check it yourself on the ${lic.authorityShort} register.`
-              : `${b.state} does not license garage door installation as a separate trade, so there is no state garage door register to check. Ask for a certificate of general liability insurance instead.`}
-          </p>
+  <section class="hero slim">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{b.name}</h1>
+      <p>{where}</p>
+      <div class="acts">
+        {tel && <a href={tel} class="btn">Call {formatPhone(b.phone)}</a>}
+        {b.website && (
+          <a href={b.website} data-track="website" rel="nofollow noopener" target="_blank">Visit its website</a>
         )}
+      </div>
+    </div>
+  </section>
 
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-          {tel && <a href={tel} class="btn btn-signal">Call {formatPhone(b.phone)}</a>}
-          {b.website && (
-            <a href={b.website} data-track="website" class="btn btn-ghost" rel="nofollow noopener" target="_blank">
-              Visit website
-            </a>
-          )}
-        </div>
-
-        {/* THE ONLY GENUINELY PER-BUSINESS SECTION ON THIS PAGE, which is why
-            it sits above the templated prose rather than below it. The
-            2026-10-21 audit's finding was that these pages are 291-430 words
-            at about 95% boilerplate and that two of them differed only by a
-            street address. Everything below this block is written from a
-            template; this is the part that is actually about this company.
-
-            The heading carries the provenance. "What X says about itself" is
-            not a stylistic choice: a reader must be able to tell this from
-            the license badge at a glance, because the badge means a number
-            was checked against a state register and this means nobody checked
-            anything. Burying that in a footnote would quietly borrow the
-            badge's credibility for marketing copy. */}
-        {facts && (
-          <section class="section-sm">
-            <h2 style="font-size:1.25rem;">What {b.name} says about itself</h2>
-            <p class="claim-note">
-              {CLAIMS.siteFactsMeaning} Read on {facts.capturedOn}.
-            </p>
-            <dl class="fact-list">
-              {facts.services?.length > 0 && (
-                <>
-                  <dt>Services it lists</dt>
-                  <dd>{facts.services.join(', ')}</dd>
-                </>
-              )}
-              {facts.brands?.length > 0 && (
-                <>
-                  <dt>Opener brands it names</dt>
-                  <dd>{facts.brands.join(', ')}</dd>
-                </>
-              )}
-              {facts.since && (
-                <>
-                  <dt>Says it has traded since</dt>
-                  <dd>{facts.since} ({new Date().getFullYear() - facts.since} years)</dd>
-                </>
-              )}
-              {(facts.familyOwned || facts.claimsBondedInsured) && (
-                <>
-                  <dt>Also describes itself as</dt>
-                  <dd>
-                    {[
-                      facts.familyOwned && 'family-owned',
-                      facts.claimsBondedInsured && 'bonded and insured',
-                    ].filter(Boolean).join(', ')}
-                  </dd>
-                </>
-              )}
+  {/* Two records side by side, and the split is the point: white is what the
+      state register says, green is what the company says about itself. */}
+  <section class="recs">
+    <div class="wrap split">
+      <div class="record">
+        <h2>On the state record</h2>
+        {b.licenceNumber ? (
+          <>
+            <dl class="lines">
+              <div><dt>{b.state} license</dt><dd>{b.licenceNumber}</dd></div>
+              {b.licenceClass && <div><dt>Covers</dt><dd>{b.licenceClass}</dd></div>}
+              {b.licenceStatus && <div><dt>Status when checked</dt><dd>{b.licenceStatus}</dd></div>}
+              {b.licenceExpires && <div><dt>{licenceCurrent ? 'Valid to' : 'Expiry date given'}</dt><dd>{longDate(b.licenceExpires)}</dd></div>}
+              {b.licenceCheckedOn && <div><dt>We checked</dt><dd>{longDate(b.licenceCheckedOn)}</dd></div>}
             </dl>
-            <p class="muted" style="font-size:.85rem;margin-top:.6rem;">
-              {lic
-                ? `A company can say it is insured; only the license number above can be checked against the ${lic.authority} register.`
-                : `Garage door work is not licensed as a separate trade in ${b.state}, so ask for proof of insurance in writing rather than taking a website’s word for it.`}
-            </p>
-          </section>
+            {licenceCurrent ? (
+              <p>
+                {CLAIMS.licenceMeaning}{matchedOn ? ` We matched this one by ${matchedOn}.` : ''} A
+                license can change after we check, so
+                {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">look it up on the state site</a>
+                {' '}before work starts.
+              </p>
+            ) : (
+              <p>
+                That expiry date has passed since we checked. The company may have renewed. Ask
+                for its current number and
+                {' '}<a href={lic?.searchUrl} rel="nofollow noopener" target="_blank">look it up on the state site</a>
+                {' '}before work starts.
+              </p>
+            )}
+          </>
+        ) : lic?.namesTheTrade ? (
+          <p>
+            We haven’t matched a {b.state} license to this company. That doesn’t mean it is
+            unlicensed. It may hold one under another name. Ask for the number and
+            {' '}<a href={lic.searchUrl} rel="nofollow noopener" target="_blank">look it up on the state site</a>.
+          </p>
+        ) : lic ? (
+          <p>
+            {b.state} licenses contractors, but its register has no garage door category for us
+            to check against. This company may well hold a license. A license is required for any
+            job over $1,000, so ask for the number and
+            {' '}<a href={lic.searchUrl} rel="nofollow noopener" target="_blank">look it up on the state site</a>.
+          </p>
+        ) : (
+          <p>
+            {b.state} has no state license for garage door work, so there is no record to check.
+            Ask for proof of liability insurance and a written price instead.
+          </p>
         )}
+      </div>
 
-        <section class="prose">
-          <h2>About this listing</h2>
-          <p>
-            <strong>{b.name}</strong> is listed as a garage door business in
-            {' '}{b.city}, {b.stateCode}
-            {b.services?.length > 1
-              ? `, categorized in our source data as ${b.services.slice(0, 3).join(', ').toLowerCase()}`
-              : ''}.
-            {' '}{CLAIMS.listingMeaning} We have not visited this business, inspected
-            its work, or spoken to its customers.
-          </p>
-          <p>
-            {lic
-              ? `${lic.tradeScope} That makes the license number the one credential you can verify yourself in about a minute, and it is worth doing before any work starts.`
-              : `Garage door work is not licensed as a separate trade in ${b.state}, so ask for proof of general liability insurance rather than a license number, and check whether ${b.city} requires a permit for your job.`}
-          </p>
-          <p>
-            Before you call, it helps to know the going rate. Our
-            {' '}<a href="/guides/garage-door-repair-cost/">garage door repair cost guide</a>
-            {' '}breaks down every common job, and the
-            {' '}<a href="/guides/hiring-a-garage-door-company/">hiring checklist</a>
-            {' '}covers the four questions that reveal whether a quote is fair.
-          </p>
-          {/* Every listing page linked the same two guides, 780 times. The
-              effect was not neutral: /guides/garage-door-repair-cost/ and
-              /guides/hiring-a-garage-door-company/ ended on 887 and 880
-              inbound links while garage-door-maintenance had 5,
-              torsion-vs-extension-springs 7 and garage-door-opener-wont-work
-              9: three guides published this week sitting as near-orphans
-              behind two that are also in the sitewide nav.
-
-              These extra links are chosen by what the company SAYS IT DOES,
-              not rotated to spread equity around. A business advertising
-              spring repair gets the springs guide because that is the useful
-              page for someone reading about them; the link distribution
-              improving is a consequence of relevance, not the reason for it.
-              A page built to move PageRank rather than to help a reader is
-              the thing the audit's helpful-content findings are about. */}
-          {relatedGuides.length > 0 && (
+      <div class="record">
+        <h2>What the company says</h2>
+        {says.length > 0 ? (
+          <>
+            <dl class="lines">{says.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <p>
-              {b.name} lists {relatedGuides.length > 1 ? 'work covered by these guides' : 'work covered by this guide'}:
-              {' '}{relatedGuides.map((g, i) => (
-                <>
-                  {i > 0 && (i === relatedGuides.length - 1 ? ' and ' : ', ')}
-                  <a href={`/guides/${g.slug}/`}>{g.label}</a>
-                </>
-              ))}.
+              {CLAIMS.siteFactsMeaning} We read it on {longDate(facts.capturedOn)}.
+              {facts.services?.includes(EMERGENCY) && ' The 24/7 claim is not verified opening hours.'}
             </p>
+          </>
+        ) : (
+          <p>
+            {b.website
+              ? 'We found no details on its website that we could list here.'
+              : 'We have no website for this company, so we have nothing in its own words.'}
+            {' '}Ask what it repairs, which brands it works on and how long it has been in business.
+          </p>
+        )}
+        {relatedGuides.length > 0 && (
+          <p>
+            Before you book, read about
+            {' '}{relatedGuides.map((g, i) => (
+              <>{i > 0 && ' and '}<a href={`/guides/${g.slug}/`}>{g.label}</a></>
+            ))}.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="band section">
+    <div class="wrap split">
+      <div>
+        <h2>Got a price from them?</h2>
+        <p>
+          See how it compares with what people usually pay across the US. We don’t hold this
+          company’s own prices.
+        </p>
+        <p>
+          The <a href="/guides/garage-door-repair-cost/">repair cost guide</a> lists every common
+          job, and the <a href="/guides/hiring-a-garage-door-company/">hiring checklist</a> covers
+          what to ask before you book.
+        </p>
+        <p>
+          {nearby.length > 0 && (
+            <>
+              Others in {b.city} are
+              {' '}{nearby.map((n, i) => (
+                <>
+                  {i > 0 && (i === nearby.length - 1 ? ' and ' : ', ')}
+                  <a href={`/garage-door-repair/${n.stateSlug}/${n.citySlug}/${n.slug}/`}>{n.name}</a>
+                </>
+              ))}.{' '}
+            </>
           )}
-        </section>
+          You can also <a href={`/garage-door-repair/${state}/${city}/`}>see all {b.city} companies</a>.
+        </p>
+      </div>
+      <QuoteTool />
+    </div>
+  </section>
 
-        <section class="section-sm">
-          <h2 style="font-size:1.25rem;">What to expect to pay</h2>
-          <div class="table-scroll">
-            <table class="cost-table">
-              <caption>National 2026 estimates from our own cost guides (<a href="/how-we-price/">how we work them out</a>), not quotes from {b.name}</caption>
-              <thead>
-                <tr><th scope="col">Job</th><th scope="col" style="text-align:right;">Typical cost</th></tr>
-              </thead>
-              <tbody>
-                {costRows.map(([job, cost]) => (
-                  <tr><td>{job}</td><td class="num">{cost}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {mapEmbed && (
-          <section class="section-sm">
-            <h2 style="font-size:1.25rem;">Location</h2>
-            {/* CLICK TO LOAD. The embedded Google map cost about 420 KB and
-                14 scripts on every listing page and drove total blocking
-                time to 570ms: the single worst performance item on the
-                site, on a page most visitors reach to find a phone number
-                rather than a map. loading="lazy" did not help: these pages
-                are short enough that the map is usually in or near the
-                viewport on arrival.
-
-                Progressive enhancement, same approach as the comparison
-                table: with JavaScript off this is a real link that opens
-                the map on Google. With JavaScript on, the click swaps in
-                the iframe in place. Nothing is fetched from Google until a
-                visitor asks for it, so the default page makes no
-                third-party request at all.
-
-                The placeholder reserves the same 300px the iframe occupies,
-                so the swap shifts nothing. CLS on these pages is 0 and this
-                keeps it there. */}
-            <a
-              class="map-stub"
-              href={`https://maps.google.com/maps?q=${b.lat},${b.lng}&z=14`}
-              data-map-src={mapEmbed}
-              rel="noopener"
-              target="_blank"
-            >
-              <span class="map-stub-icon">
-                {/* aria-hidden belongs on the <svg>, not the wrapping span:
-                    check-seo.py audits the svg element itself, and the
-                    adjacent text already says "Show map", so announcing the
-                    pin again would be noise. */}
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-              </span>
-              <span class="map-stub-text">
-                <strong>Show map</strong>
-                <span class="muted" style="font-size:.82rem;">
-                  {b.street ? `${b.street}, ` : ''}{b.city}, {b.stateCode}
-                </span>
-              </span>
-            </a>
-            <script is:inline>
+  <section class="wrap section two">
+    <div>
+      <h2>About this listing</h2>
+      <p>
+        {CLAIMS.listingMeaning} The name, address and phone number come from
+        {' '}{attribution.source}.
+      </p>
+      <p>Is this your business and something is wrong? <a href="/contact/">Tell us</a> and we will correct or remove it.</p>
+    </div>
+    {mapEmbed && (
+      <div>
+        {/* CLICK TO LOAD. An embedded map cost about 420 KB and 14 scripts on
+            every listing. With scripts off this is a plain link to the map. */}
+        <a
+          class="map-stub"
+          href={`https://maps.google.com/maps?q=${b.lat},${b.lng}&z=14`}
+          data-map-src={mapEmbed}
+          rel="noopener"
+          target="_blank"
+        >
+          <span class="map-stub-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+          </span>
+          <span class="map-stub-text"><strong>Show map</strong><span>{where}</span></span>
+        </a>
+        <p class="mt-2">The pin may be an office, not a place to visit.</p>
+        <script is:inline>
               document.querySelectorAll('.map-stub').forEach(function (stub) {
                 stub.addEventListener('click', function (e) {
                   var src = stub.getAttribute('data-map-src');
@@ -426,37 +349,9 @@ const mapEmbed = b.lat != null && b.lng != null
                   stub.replaceWith(f);
                 });
               });
-            </script>
-            <p class="muted mt-1" style="font-size:.8rem;">
-              Coordinates from {attribution.source}. The pin is the recorded business
-              location, which for a mobile service company may be an office rather
-              than a place to visit.
-            </p>
-          </section>
-        )}
-
-        <AdSlot label="Advertisement" />
+        </script>
       </div>
-
-      <aside>
-        {nearby.length > 0 && (
-          <>
-            <h2 style="font-size:1.1rem;margin-bottom:.75rem;">
-              Other garage door companies in {b.city}
-            </h2>
-            <div class="grid" style="gap:.75rem;">
-              {nearby.map((n) => <BizCard biz={n} />)}
-            </div>
-          </>
-        )}
-        <p class="mt-3">
-          <a href={`/garage-door-repair/${state}/${city}/`}>← All {b.city} companies</a>
-        </p>
-        <p class="claim-note mt-3">
-          Is this your business and something here is wrong?
-          {' '}<a href="/contact/">Tell us</a> and we will correct or remove it.
-        </p>
-      </aside>
-    </div>
-  </div>
+    )}
+  </section>
+  <AdSlot label="Advertisement" />
 </BaseLayout>
